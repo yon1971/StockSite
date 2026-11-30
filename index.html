@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paper Trader</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#111214">
+<meta name="apple-mobile-web-app-title" content="Paper Trader">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="/lightweight-charts.js"></script>
@@ -18,8 +23,10 @@ button,input,select{font:inherit;color:inherit}
 header{background:#111214;color:#eceef0}
 header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-block:14px}
 .brand{font-weight:700;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-basis:100%}
+.brand img{border-radius:7px;display:block}
 .brand i{width:10px;height:10px;background:var(--acc);display:inline-block;border-radius:2px}
-.figs{display:flex;flex-wrap:wrap;gap:6px 26px;margin-left:auto}
+.figs{display:flex;flex-wrap:wrap;gap:6px 26px}
 .fig1 small{display:block;color:#9a9fa7;font-size:12px}
 .fig1 b{font-size:17px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 nav{display:flex;gap:4px;padding-block:10px;flex-wrap:wrap}
@@ -130,7 +137,20 @@ td a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
 .pick .why{font-size:13px;color:var(--mute);line-height:1.4}
 .pick .sc{height:5px;background:var(--soft);border-radius:5px;overflow:hidden}.pick .sc i{display:block;height:100%;background:var(--up)}
 .pbar{height:4px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:6px}.pbar i{display:block;height:100%;background:var(--acc);transition:width .3s}
-@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+#pdetail{margin-top:10px}
+#pdetail .pick{cursor:default;border-color:var(--ink)}
+.pick .open-btn{display:none}
+@media(max-width:760px){
+.pick{padding:10px;gap:4px;align-items:flex-start}
+.pick .nm,.pick .sc,.pick .vline,.pick .why{display:none}
+.pick .rk{gap:6px}.pick .rk span{width:20px;height:20px;font-size:11px}.pick .rk b{font-size:15px}
+.pick .pp{flex-direction:column;gap:0;font-size:13px}
+.pick.sel{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+#pdetail .pick .nm,#pdetail .pick .sc,#pdetail .pick .vline,#pdetail .pick .why{display:block}
+#pdetail .pick .rk{gap:10px}#pdetail .pick .pp{flex-direction:row;gap:8px;justify-content:flex-start}
+#pdetail .pick .open-btn{display:block;margin-top:6px}
+#picksNote{flex-basis:100%;order:3}
+}
 #auth{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
 .authcard{width:min(400px,100%)}
 #authSeg button.on{background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.12)}
@@ -156,12 +176,15 @@ td a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
 .loading{opacity:.5;pointer-events:none}
 footer{padding:30px 0;color:var(--mute);font-size:12px}
 @media(max-width:980px){.top{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){#chart{height:320px}.figs{margin-left:0}.settings .item{grid-template-columns:minmax(0,1fr)}.ranges{margin-left:0}}
+@media(max-width:600px){.sia{display:none}#chart{height:240px}.ohlc{font-size:12px;gap:2px 10px;padding:6px 8px;min-height:0}.ohlc .d{min-width:0;font-size:13px;flex-basis:100%}.ohlc .xtra{display:none}.price{font-size:24px}h1{font-size:24px}#cstyle button{padding:4px 7px}.fig1 b{font-size:15px}header .wrap{gap:8px 16px;padding-block:10px}.figs{gap:4px 16px}.legend{font-size:11px;gap:4px 10px}.figs{margin-left:0}.settings .item{grid-template-columns:minmax(0,1fr)}.ranges{margin-left:0}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div class="brand"><i></i>Paper Trader</div>
+  <div class="toprow">
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader</div>
+    <div class="user" id="userBox" hidden><span><span class="sia">Signed in as </span><b id="userName"></b></span><button id="logoutBtn">Log out</button></div>
+  </div>
   <div class="figs">
     <div class="fig1"><small>Cash</small><b id="hCash">$0</b></div>
     <div class="fig1"><small>Holdings value</small><b id="hHold">$0</b></div>
@@ -169,7 +192,6 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
     <div class="fig1"><small>Realized profit after tax</small><b id="hProfit">$0</b></div>
     <div class="fig1"><small>USD/ILS now</small><b id="hFx">...</b></div>
   </div>
-  <div class="user" id="userBox" hidden><span>Signed in as <b id="userName"></b></span><button id="logoutBtn">Log out</button></div>
 </div></header>
 <div class="wrap">
 <nav id="tabs">
@@ -189,6 +211,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
   <div class="picks" id="picks">
     <div class="ph"><h2>Top 3 buys today</h2><span class="small mute" id="picksNote">Scanning popular stocks...</span><button class="btn2 small" id="picksRefresh" style="margin-left:auto">Rescan</button></div>
     <div class="pgrid" id="pgrid"></div>
+    <div id="pdetail" hidden></div>
   </div>
   <div id="rErr"></div>
   <div id="research">
@@ -591,8 +614,8 @@ function drawChart(c){
       <span class="${sign(ch)}">${ch==null?'':(ch>=0?'+':'')+(ch*100).toFixed(2)+'%'} <span class="mute">that ${range==='5y'?'week':'day'}</span></span>
       ${i>0?`<span class="${sign(x.close/c[0].close-1)}"><em>Since ${esc(new Date(c[0].time+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit',timeZone:'UTC'}))}</em>${fPct(x.close/c[0].close-1,1)}</span>`:''}
       <span><em>Open</em>${fUSD(x.open)}</span><span><em>High</em>${fUSD(x.high)}</span><span><em>Low</em>${fUSD(x.low)}</span>
-      <span><em>Volume</em>${x.volume>=1e6?(x.volume/1e6).toFixed(1)+'M':fNum(x.volume,0)}</span>
-      ${sm[50]&&range!=='5y'?`<span><em>50-day avg</em>${fUSD(sm[50])}</span>`:''}${sm[200]&&range!=='5y'?`<span><em>200-day avg</em>${fUSD(sm[200])}</span>`:''}`;
+      <span class="xtra"><em>Volume</em>${x.volume>=1e6?(x.volume/1e6).toFixed(1)+'M':fNum(x.volume,0)}</span>
+      ${sm[50]&&range!=='5y'?`<span class="xtra"><em>50-day avg</em>${fUSD(sm[50])}</span>`:''}${sm[200]&&range!=='5y'?`<span class="xtra"><em>200-day avg</em>${fUSD(sm[200])}</span>`:''}`;
   };
   const lastIdx = c.length - 1;
   showDay(lastIdx);
@@ -688,17 +711,33 @@ async function loadPicks(force){
   picksBusy = false; $('#picksRefresh').disabled = false;
   renderPicks(res);
 }
+let lastPicks = [];
+const pickCard = (p, i, detail) => `<${detail?'div':'button'} class="pick" data-s="${esc(p.sym)}">
+    <div class="rk"><span>${i+1}</span><b>${esc(p.sym)}</b><em class="nm">${esc(p.name)}</em></div>
+    <div class="pp"><b>${fUSD(p.price)}</b><span class="${sign(p.day)}">${fPct(p.day,2)}${detail?' today':''}</span></div>
+    <div class="sc"><i style="width:${Math.max(5,Math.min(100,(p.score+4)/8*100))}%"></i></div>
+    <div class="small vline"><b>${esc(p.verdict)}</b> <span class="mute">\u00B7 score ${p.score>=0?'+':''}${p.score.toFixed(1)}</span></div>
+    <div class="why">${p.why.map(esc).join(' ')}</div>
+    ${detail?`<button class="btn open-btn" data-open="${esc(p.sym)}">See chart and trade ${esc(p.sym)}</button>`:''}</${detail?'div':'button'}>`;
+const narrow = () => matchMedia('(max-width:760px)').matches;
 function renderPicks(res){
+  lastPicks = res.top; $('#pdetail').hidden = true;
   const tm = new Date(res.t).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
   $('#picksNote').textContent = res.top.length ? `Highest scores out of ${res.n} popular US and Israeli stocks, checked at ${tm}. Not advice.` : 'Could not score stocks right now.';
-  $('#pgrid').innerHTML = res.top.map((p,i)=>`<button class="pick" data-s="${esc(p.sym)}">
-    <div class="rk"><span>${i+1}</span><b>${esc(p.sym)}</b><em class="nm">${esc(p.name)}</em></div>
-    <div class="pp"><b>${fUSD(p.price)}</b><span class="${sign(p.day)}">${fPct(p.day,2)} today</span></div>
-    <div class="sc"><i style="width:${Math.max(5,Math.min(100,(p.score+4)/8*100))}%"></i></div>
-    <div class="small"><b>${esc(p.verdict)}</b> <span class="mute">· score ${p.score>=0?'+':''}${p.score.toFixed(1)}</span></div>
-    <div class="why">${p.why.map(esc).join(' ')}</div></button>`).join('');
+  $('#pgrid').innerHTML = res.top.map((p,i)=>pickCard(p,i,false)).join('');
 }
-$('#pgrid').addEventListener('click', e => { const b = e.target.closest('.pick[data-s]'); if (b) go(b.dataset.s); });
+$('#pgrid').addEventListener('click', e => {
+  const b = e.target.closest('.pick[data-s]'); if (!b) return;
+  if (!narrow()) return go(b.dataset.s);
+  // on phones: tap shows the details under the row; tap again to close
+  const wasSel = b.classList.contains('sel');
+  $('#pgrid').querySelectorAll('.pick').forEach(x => x.classList.remove('sel'));
+  if (wasSel) { $('#pdetail').hidden = true; return; }
+  b.classList.add('sel');
+  const i = lastPicks.findIndex(p => p.sym === b.dataset.s);
+  $('#pdetail').innerHTML = pickCard(lastPicks[i], i, true); $('#pdetail').hidden = false;
+});
+$('#pdetail').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) go(b.dataset.open); });
 $('#picksRefresh').addEventListener('click', () => loadPicks(true));
 function renderWatch(){
   $('#watch').innerHTML = S.watch.map(s=>`<button class="chip" data-s="${esc(s)}">${esc(s)}${prices[s]?.p?` <span class="mute">${fUSD(prices[s].p)}</span>`:''}</button>`).join('');

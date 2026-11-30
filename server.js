@@ -204,6 +204,12 @@ const files = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/index.html': ['index.html', 'text/html; charset=utf-8'],
   '/lightweight-charts.js': ['lightweight-charts.js', 'application/javascript; charset=utf-8'],
+  '/icon.svg': ['icon.svg', 'image/svg+xml'],
+  '/favicon.ico': ['icon-192.png', 'image/png'],
+  '/apple-touch-icon.png': ['apple-touch-icon.png', 'image/png'],
+  '/icon-192.png': ['icon-192.png', 'image/png'],
+  '/icon-512.png': ['icon-512.png', 'image/png'],
+  '/manifest.json': ['manifest.json', 'application/manifest+json'],
 };
 const fileCache = {};
 for (const [, [f]] of Object.entries(files)) fileCache[f] = fs.readFileSync(path.join(__dirname, f));
