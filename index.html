@@ -217,7 +217,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
 <body>
 <header><div class="wrap">
   <div class="toprow">
-    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v2.3</span></div>
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v2.4</span></div>
     <div class="user" id="userBox" hidden><span><span class="sia">Signed in as </span><b id="userName"></b></span><button id="logoutBtn">Log out</button></div>
   </div>
   <div class="hrow">
@@ -397,7 +397,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
   </div>
 </div>
 <div id="toast" hidden></div>
-<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 2.3 (30 Nov 2026).</span></footer>
+<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 2.4 (30 Nov 2026).</span></footer>
 </div>
 
 <script>
@@ -523,7 +523,9 @@ async function fxRate(date){
   }
   const r = await closeOn('ILS=X', date); return {rate: r.price, date: r.date};
 }
-async function quote(sym){ const d = await chart(sym, '5d'); return d.meta; }
+// yesterday's close: the candle before the latest one (chartPreviousClose is the close before the whole range)
+const dayPrev = d => d.candles.length>1 ? d.candles[d.candles.length-2].close : (d.meta.regularMarketPreviousClose ?? d.meta.previousClose ?? d.meta.chartPreviousClose);
+async function quote(sym){ const d = await chart(sym, '5d'); return Object.assign({}, d.meta, {dayPrev: dayPrev(d)}); }
 
 /* ---------- portfolio maths ---------- */
 const held = sym => (S.lots[sym]||[]).reduce((a,l)=>a+l.qty,0);
@@ -537,7 +539,7 @@ function realized(){
 const prices = {};
 async function refreshPrices(){
   const syms = Object.keys(S.lots).filter(s => held(s) > 1e-9);
-  await Promise.all(syms.map(async s => { try { const m = await quote(s); prices[s] = {p:m.regularMarketPrice, prev:m.chartPreviousClose ?? m.previousClose}; } catch(e) {} }));
+  await Promise.all(syms.map(async s => { try { const m = await quote(s); prices[s] = {p:m.regularMarketPrice, prev:m.dayPrev}; } catch(e) {} }));
   try { await fxRate(); } catch(e) {}
 }
 function holdingsValue(){ return Object.keys(S.lots).reduce((a,s)=>a + held(s)*(prices[s]?.p ?? avgCost(s)),0); }
@@ -689,8 +691,8 @@ async function research(sym){
     S.names[sym] = name;
     cur = {sym, name, meta:m, daily:d.candles, sum};
     const A = cur.A = analyze(d.candles, m, sum);
-    prices[sym] = {p:A.last, prev:m.chartPreviousClose};
-    const prevClose = d.candles.length>1 ? d.candles[d.candles.length-2].close : m.chartPreviousClose;
+    const prevClose = dayPrev(d);
+    prices[sym] = {p:A.last, prev:prevClose};
     const chg = A.last - prevClose;
     $('#sName').textContent = name;
     $('#sPrice').textContent = fUSD(A.last);
@@ -730,7 +732,7 @@ async function scorePick(sym){
     yahoo(`v10/finance/quoteSummary/${encodeURIComponent(sym)}?modules=price,summaryDetail,financialData,defaultKeyStatistics,assetProfile,calendarEvents`, 36e5).then(j=>j?.quoteSummary?.result?.[0]).catch(()=>null)
   ]);
   if (d.candles.length < 60) return null;
-  const A = analyze(d.candles, d.meta, sum), c = d.candles, prev = c.length>1 ? c[c.length-2].close : d.meta.chartPreviousClose;
+  const A = analyze(d.candles, d.meta, sum), c = d.candles, prev = dayPrev(d);
   const name = sum?.price?.shortName || sum?.price?.longName || d.meta.shortName || sym;
   S.names[sym] = S.names[sym] || name;
   const good = A.R.filter(x=>x.kind==='p').sort((a,b)=>b.pts-a.pts).slice(0,2).map(x=>x.text);
@@ -1264,7 +1266,7 @@ $('#tabs').addEventListener('click', e => { const b = e.target.closest('button')
   checkOrders();
   setTimeout(() => loadPicks(false), 1500);
   refreshPrices().then(()=>{ renderHeader(); renderWatch(); });
-  Promise.all(S.watch.map(s => quote(s).then(m => prices[s] = prices[s] || {p:m.regularMarketPrice, prev:m.chartPreviousClose}).catch(()=>{}))).then(renderWatch);
+  Promise.all(S.watch.map(s => quote(s).then(m => prices[s] = prices[s] || {p:m.regularMarketPrice, prev:m.dayPrev}).catch(()=>{}))).then(renderWatch);
 })();
 }
 </script>
