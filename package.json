@@ -1,0 +1,10 @@
+{
+  "name": "paper-trader",
+  "version": "1.0.0",
+  "description": "Virtual stock trading site with research, candle charts and USD/ILS profit tracking",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "pg": "^8.13.1" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Trader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="/lightweight-charts.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111214,#eceef0);--mute:light-dark(#5d6168,#9a9fa7);--line:light-dark(#d3d5d9,#2d3034);--acc:#ff4f00;--up:light-dark(#11804b,#2fbf74);--down:light-dark(#d23a1f,#ff6b4f);--soft:light-dark(#f4f5f6,#24272b)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Geist,system-ui,Segoe UI,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(3vw,16px)}
+header{background:#111214;color:#eceef0}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-block:14px}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.brand i{width:10px;height:10px;background:var(--acc);display:inline-block;border-radius:2px}
+.figs{display:flex;flex-wrap:wrap;gap:6px 26px;margin-left:auto}
+.fig1 small{display:block;color:#9a9fa7;font-size:12px}
+.fig1 b{font-size:17px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+nav{display:flex;gap:4px;padding-block:10px;flex-wrap:wrap}
+nav button{background:none;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:500;color:var(--mute)}
+nav button.on{background:var(--panel);color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:700}
+h2{font-size:18px;margin:0 0 12px;letter-spacing:-.01em}
+h3{font-size:15px;margin:0 0 6px}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.up{color:var(--up)}.down{color:var(--down)}
+.searchbox{position:relative;max-width:560px}
+.searchbox input{width:100%;padding:12px 14px 12px 40px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:16px}
+.searchbox svg{position:absolute;left:13px;top:14px}
+#sugg{position:absolute;z-index:20;left:0;right:0;top:100%;margin-top:4px;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#sugg button{display:flex;width:100%;gap:10px;text-align:left;background:none;border:0;padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--line)}
+#sugg button:hover,#sugg button.hi{background:var(--soft)}
+#sugg b{min-width:70px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:4px 12px;cursor:pointer;font-size:13px;font-weight:500}
+.chip:hover{border-color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin-top:16px}
+.quoteline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:4px 0 12px}
+.price{font-size:30px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ranges{display:flex;gap:2px;margin-left:auto}
+.ranges button{border:0;background:none;padding:4px 9px;border-radius:5px;cursor:pointer;font-size:13px;color:var(--mute);font-weight:500}
+.ranges button.on{background:var(--ink);color:var(--panel)}
+#chart{height:470px;position:relative}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
+.verdict{border-radius:10px;padding:18px;color:#fff}
+.verdict .v{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.verdict p{margin:8px 0 0}
+.meter{height:8px;background:rgba(255,255,255,.3);border-radius:9px;margin-top:12px;position:relative}
+.meter i{position:absolute;top:-4px;width:4px;height:16px;background:#fff;border-radius:2px}
+.v-good{background:#11804b}.v-ok{background:#3f6fb0}.v-wait{background:#b8740a}.v-bad{background:#c0341b}
+.side{display:flex;flex-direction:column;gap:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:8px;padding:3px;margin-bottom:12px}
+.seg button{border:0;background:none;padding:8px;border-radius:6px;cursor:pointer;font-weight:600}
+.seg button.on.buy{background:var(--up);color:#fff}.seg button.on.sell{background:var(--down);color:#fff}
+label.f{display:block;font-size:13px;color:var(--mute);margin:8px 0 4px}
+.inp{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:var(--panel);font-size:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.summ{margin:12px 0;font-size:14px;border-top:1px solid var(--line)}
+.summ div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+.summ span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500}
+.btn{width:100%;border:0;border-radius:8px;padding:12px;font-weight:600;cursor:pointer;background:var(--ink);color:var(--panel)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.buy{background:var(--up);color:#fff}.btn.sell{background:var(--down);color:#fff}
+.btn2{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:8px 14px;cursor:pointer;font-weight:500}
+.btn2:hover{border-color:var(--ink)}
+.btn2.danger{color:var(--down);border-color:var(--down)}
+.msg{font-size:13px;margin-top:8px;min-height:1em}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.reasons{list-style:none;padding:0;margin:0}
+.reasons li{padding:8px 0 8px 26px;border-bottom:1px solid var(--line);position:relative}
+.reasons li:last-child{border-bottom:0}
+.reasons li::before{position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;text-align:center;font-size:12px;line-height:18px;font-weight:700;color:#fff}
+.reasons li.p::before{content:"+";background:var(--up)}
+.reasons li.n::before{content:"\2212";background:var(--down)}
+.reasons li.z::before{content:"i";background:var(--mute)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.kv div small{display:block;color:var(--mute);font-size:12px}
+.kv div b{font-weight:600;font-variant-numeric:tabular-nums}
+.range52{height:6px;background:var(--soft);border-radius:6px;position:relative;margin:8px 0 2px}
+.range52 i{position:absolute;top:-4px;width:3px;height:14px;background:var(--acc)}
+.news a{display:block;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.news a:hover b{text-decoration:underline}
+.news a b{font-weight:500;display:block}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:12px;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+td.n,th.n{text-align:right}
+td a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
+.tag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px;color:#fff}
+.tag.b{background:var(--up)}.tag.s{background:var(--down)}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.tot{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tot small{color:var(--mute);font-size:12px;display:block}
+.tot b{font-size:22px;font-weight:600;letter-spacing:-.01em;display:block;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tot span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.alloc{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:4px 0 8px;background:var(--soft)}
+.alloc i{display:block;height:100%}
+.empty{padding:36px 10px;text-align:center;color:var(--mute)}
+.note{font-size:12px;color:var(--mute);margin-top:12px}
+.settings{max-width:620px}
+.settings .item{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.settings .item p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.confirm{background:var(--soft);border-radius:8px;padding:12px;margin-top:10px}
+.err{background:var(--down);color:#fff;padding:12px 16px;border-radius:8px;margin-top:16px}
+.loading{opacity:.5;pointer-events:none}
+footer{padding:30px 0;color:var(--mute);font-size:12px}
+@media(max-width:980px){.top{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#chart{height:320px}.figs{margin-left:0}.settings .item{grid-template-columns:minmax(0,1fr)}.ranges{margin-left:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><i></i>Paper Trader</div>
+  <div class="figs">
+    <div class="fig1"><small>Cash</small><b id="hCash">$0</b></div>
+    <div class="fig1"><small>Holdings value</small><b id="hHold">$0</b></div>
+    <div class="fig1"><small>Account total</small><b id="hTotal">$0</b></div>
+    <div class="fig1"><small>Realized profit after tax</small><b id="hProfit">$0</b></div>
+    <div class="fig1"><small>USD/ILS now</small><b id="hFx">...</b></div>
+  </div>
+</div></header>
+<div class="wrap">
+<nav id="tabs">
+  <button data-v="research" class="on">Research &amp; trade</button>
+  <button data-v="portfolio">Portfolio</button>
+  <button data-v="history">Trade history</button>
+  <button data-v="settings">Settings</button>
+</nav>
+
+<section id="v-research">
+  <div class="searchbox">
+    <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.8"/></svg>
+    <input id="q" placeholder="Search a stock: name or ticker (Apple, TSLA, Teva...)" autocomplete="off" spellcheck="false">
+    <div id="sugg" hidden></div>
+  </div>
+  <div class="chips" id="watch"></div>
+  <div id="rErr"></div>
+  <div id="research">
+    <div class="top">
+      <div class="panel">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <h1 id="sName">Loading...</h1>
+          <button class="btn2 small" id="starBtn" style="margin-left:auto">+ Watchlist</button>
+        </div>
+        <div class="quoteline">
+          <span class="price" id="sPrice"></span>
+          <span id="sChg"></span>
+          <span class="mute small" id="sMeta"></span>
+          <div class="ranges" id="ranges">
+            <button data-r="1mo">1M</button><button data-r="3mo">3M</button><button data-r="6mo" class="on">6M</button><button data-r="1y">1Y</button><button data-r="2y">2Y</button><button data-r="5y">5Y</button>
+          </div>
+        </div>
+        <div id="chart"></div>
+        <div class="legend"><span><i style="background:var(--acc)"></i>50-day average</span><span><i style="background:#3f6fb0"></i>200-day average</span><span>Bars at the bottom: daily volume</span></div>
+      </div>
+      <div class="side">
+        <div class="verdict" id="verdict"><div class="v">Analyzing...</div></div>
+        <div class="panel" id="tradeBox">
+          <div class="seg"><button class="buy on" data-side="buy">Buy</button><button class="sell" data-side="sell">Sell</button></div>
+          <div class="row2">
+            <div><label class="f" for="tMode">Order by</label>
+              <select id="tMode" class="inp"><option value="qty">Shares</option><option value="usd">Dollar amount</option></select></div>
+            <div><label class="f" for="tAmt"><span id="tAmtL">Shares</span> <a href="#" id="sellAll" hidden style="float:right;color:var(--down)">Sell all</a></label><input id="tAmt" class="inp" type="number" min="0" step="any" value="1"></div>
+          </div>
+          <label class="f" for="tDate">Trade date (past dates use that day's closing price and exchange rate)</label>
+          <input id="tDate" class="inp" type="date">
+          <div class="summ" id="tSumm"></div>
+          <button class="btn buy" id="tGo">Buy</button>
+          <div class="msg" id="tMsg"></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="panel"><h2>Why this verdict</h2><ul class="reasons" id="reasons"></ul></div>
+      <div class="panel"><h2>Key facts</h2><div id="facts"></div></div>
+      <div class="panel"><h2>Tips before you buy</h2><ul class="reasons" id="tips"></ul></div>
+    </div>
+    <div class="grid3">
+      <div class="panel" style="grid-column:span 2"><h2>About the company</h2><div id="about" class="mute"></div></div>
+      <div class="panel"><h2>Latest news</h2><div class="news" id="news"></div></div>
+    </div>
+    <p class="note">This is a learning tool with virtual money, not financial advice. The verdict is an automatic reading of price trends and company numbers, and it can be wrong. Prices come from Yahoo Finance and can be delayed by about 15 minutes.</p>
+  </div>
+</section>
+
+<section id="v-portfolio" hidden>
+  <div class="totals" id="pTotals"></div>
+  <div class="panel">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><h2 style="margin:0">Holdings</h2><button class="btn2 small" id="pRefresh" style="margin-left:auto">Refresh prices</button></div>
+    <div class="alloc" id="alloc" style="margin-top:12px"></div>
+    <div class="scroll"><table id="pTable"></table></div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <h2>Profit by stock (closed trades)</h2>
+    <div class="scroll"><table id="pBySym"></table></div>
+  </div>
+</section>
+
+<section id="v-history" hidden>
+  <div class="panel">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><h2 style="margin:0">Every trade</h2>
+      <select id="hFilter" class="inp" style="width:auto;margin-left:auto;font-size:14px"><option value="">All trades</option><option value="buy">Buys only</option><option value="sell">Sells only</option></select>
+      <button class="btn2 small" id="csvBtn">Download CSV</button></div>
+    <div class="scroll" style="margin-top:12px"><table id="hTable"></table></div>
+    <p class="note">ILS amounts use the USD/ILS rate on the trade date. Profit in ILS compares what you paid in shekels with what you got in shekels, so it includes currency moves. Tax is shown at the rate set when the sale was made.</p>
+  </div>
+</section>
+
+<section id="v-settings" hidden>
+  <div class="panel settings">
+    <h2>Settings</h2>
+    <div class="item"><div><b>Tax on profit (%)</b><p>Israeli capital gains tax is 25% for most people. Used for new sales and for the totals.</p></div><input id="sTax" class="inp" type="number" min="0" max="100" step="0.5"></div>
+    <div class="item"><div><b>Commission per trade ($)</b><p>A flat fee taken on each buy and sell, like a real broker.</p></div><input id="sFee" class="inp" type="number" min="0" step="0.5"></div>
+    <div class="item"><div><b>Starting cash ($)</b><p>Virtual money you started with. Changing it adjusts your cash by the difference.</p></div><input id="sStart" class="inp" type="number" min="0" step="100"></div>
+    <div class="item"><div><b>Add or remove cash ($)</b><p>Deposit (positive) or withdraw (negative) virtual money.</p></div><div style="display:flex;gap:6px"><input id="sDep" class="inp" type="number" step="100" placeholder="1000"><button class="btn2" id="sDepBtn">Apply</button></div></div>
+    <div class="item"><div><b>Backup</b><p id="bkNote">Your data is saved automatically in data.json next to this site. You can also download a copy or restore one.</p></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn2" id="bkDown">Download</button><label class="btn2">Restore<input type="file" id="bkUp" accept=".json" hidden></label></div></div>
+    <div class="item"><div><b>Reset account</b><p>Deletes all trades and holdings and starts over with your starting cash.</p></div><button class="btn2 danger" id="resetBtn">Reset...</button></div>
+    <div id="resetConfirm" hidden class="confirm">This deletes every trade and holding. <button class="btn2 danger" id="resetYes">Yes, reset everything</button> <button class="btn2" id="resetNo">Cancel</button></div>
+    <div class="msg" id="sMsg"></div>
+  </div>
+</section>
+<div id="lock" hidden style="position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px">
+  <form id="lockForm" class="panel" style="width:min(360px,100%)">
+    <div class="brand" style="margin-bottom:12px"><i></i>Paper Trader</div>
+    <label class="f" for="lockPw">Password</label>
+    <input id="lockPw" class="inp" type="password" autocomplete="current-password">
+    <button class="btn" style="margin-top:12px">Open</button>
+    <div class="msg down" id="lockMsg"></div>
+  </form>
+</div>
+<footer id="foot">Virtual money only, not financial advice.</footer>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fUSD = (n, d=2) => (n==null||isNaN(n)) ? '-' : n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:d,maximumFractionDigits:d});
+const fILS = (n) => (n==null||isNaN(n)) ? '-' : '₪' + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fPct = (n, d=1) => (n==null||isNaN(n)) ? '-' : (n>=0?'+':'') + (n*100).toFixed(d) + '%';
+const fNum = (n, d=2) => (n==null||isNaN(n)) ? '-' : n.toLocaleString('en-US',{maximumFractionDigits:d});
+const fBig = n => n==null ? '-' : n>=1e12 ? '$'+(n/1e12).toFixed(2)+'T' : n>=1e9 ? '$'+(n/1e9).toFixed(1)+'B' : n>=1e6 ? '$'+(n/1e6).toFixed(0)+'M' : fUSD(n,0);
+const sign = n => n>0 ? 'up' : n<0 ? 'down' : '';
+const signed = (n, f) => `<span class="${sign(n)}">${n>0?'+':''}${f(n)}</span>`;
+const today = () => new Date().toLocaleDateString('en-CA');
+const raw = x => x && typeof x === 'object' ? x.raw : x;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const round = (n, d=6) => Math.round(n * 10**d) / 10**d;
+
+/* ---------- state ---------- */
+const DEFAULT = () => ({v:1, settings:{tax:25, fee:0, start:10000}, cash:10000, lots:{}, trades:[], names:{}, watch:['AAPL','MSFT','NVDA','TEVA','CHKP','SPY'], last:'AAPL'});
+let S = DEFAULT(), webMode = false;
+const keyGet = () => { try { return localStorage.getItem('papertrader-key') || ''; } catch(e) { return ''; } };
+const hdr = () => ({'Content-Type':'application/json', 'X-App-Key': keyGet()});
+function askPassword(){
+  return new Promise(resolve => {
+    $('#lock').hidden = false; $('#lockPw').focus();
+    $('#lockForm').onsubmit = async e => {
+      e.preventDefault();
+      try { localStorage.setItem('papertrader-key', $('#lockPw').value); } catch(err) {}
+      const r = await fetch('/api/state', {headers: hdr()});
+      if (r.status === 401) { $('#lockMsg').textContent = 'Wrong password, try again.'; return; }
+      $('#lock').hidden = true; resolve(await r.json());
+    };
+  });
+}
+let saveTimer;
+function save(){
+  try { localStorage.setItem('papertrader', JSON.stringify(S)); } catch(e) {}
+  clearTimeout(saveTimer);
+  if (!webMode) saveTimer = setTimeout(() => fetch('/api/state', {method:'POST', headers: hdr(), body: JSON.stringify(S)}).catch(()=>{}), 300);
+}
+async function load(){
+  let d = null;
+  try {
+    const r = await fetch('/api/state', {headers: hdr()});
+    d = r.status === 401 ? await askPassword() : await r.json();
+    if (d && d._mode === 'browser') { webMode = true; d = null; }
+  } catch(e) {}
+  if (!d || !d.settings) { try { d = JSON.parse(localStorage.getItem('papertrader')); } catch(e) {} }
+  if (d && d.settings) S = Object.assign(DEFAULT(), d);
+}
+
+/* ---------- data ---------- */
+const cache = new Map();
+async function yahoo(u, ttl=60000){
+  const hit = cache.get(u);
+  if (hit && Date.now() - hit.t < ttl) return hit.v;
+  const r = await fetch('/api/yahoo?u=' + encodeURIComponent(u));
+  if (!r.ok) { let m=''; try { m = (await r.json()).error } catch(e){} throw new Error(m || ('HTTP ' + r.status)); }
+  const v = await r.json();
+  cache.set(u, {t:Date.now(), v});
+  return v;
+}
+function parseChart(j){
+  const res = j?.chart?.result?.[0];
+  if (!res) throw new Error(j?.chart?.error?.description || 'No data for this symbol');
+  const q = res.indicators?.quote?.[0] || {}; const ts = res.timestamp || []; const off = res.meta?.gmtoffset || 0;
+  const c = [];
+  ts.forEach((t,i) => { if (q.open?.[i]!=null && q.close?.[i]!=null) c.push({time: new Date((t+off)*1000).toISOString().slice(0,10), open:q.open[i], high:q.high[i], low:q.low[i], close:q.close[i], volume:q.volume?.[i]||0}); });
+  const dedup = []; c.forEach(x => { if (dedup.length && dedup[dedup.length-1].time === x.time) dedup[dedup.length-1] = x; else dedup.push(x); });
+  return {meta: res.meta, candles: dedup};
+}
+const chart = (sym, range, interval='1d') => yahoo(`v8/finance/chart/${encodeURIComponent(sym)}?range=${range}&interval=${interval}&includePrePost=false`).then(parseChart);
+async function closeOn(sym, date){
+  const t = Math.floor(new Date(date+'T00:00:00Z').getTime()/1000);
+  const d = parseChart(await yahoo(`v8/finance/chart/${encodeURIComponent(sym)}?period1=${t-12*86400}&period2=${t+2*86400}&interval=1d`, 864e5));
+  const c = d.candles.filter(x => x.time <= date);
+  if (!c.length) throw new Error('No price for ' + sym + ' on ' + date);
+  const last = c[c.length-1];
+  return {price: last.close, date: last.time};
+}
+let fxNow = null;
+async function fxRate(date){
+  if (!date || date >= today()) {
+    const d = await chart('ILS=X', '5d');
+    fxNow = d.meta.regularMarketPrice; $('#hFx').textContent = '₪' + fxNow.toFixed(4);
+    return {rate: fxNow, date: today()};
+  }
+  const r = await closeOn('ILS=X', date); return {rate: r.price, date: r.date};
+}
+async function quote(sym){ const d = await chart(sym, '5d'); return d.meta; }
+
+/* ---------- portfolio maths ---------- */
+const held = sym => (S.lots[sym]||[]).reduce((a,l)=>a+l.qty,0);
+function realized(){
+  const sells = S.trades.filter(t=>t.type==='sell');
+  const pU = sells.reduce((a,t)=>a+t.profitUsd,0), pI = sells.reduce((a,t)=>a+t.profitIls,0);
+  const r = S.settings.tax/100;
+  const taxU = Math.max(0,pU)*r, taxI = Math.max(0,pI)*r;
+  return {pU, pI, taxU, taxI, aU:pU-taxU, aI:pI-taxI, n:sells.length};
+}
+const prices = {};
+async function refreshPrices(){
+  const syms = Object.keys(S.lots).filter(s => held(s) > 1e-9);
+  await Promise.all(syms.map(async s => { try { const m = await quote(s); prices[s] = {p:m.regularMarketPrice, prev:m.chartPreviousClose ?? m.previousClose}; } catch(e) {} }));
+  try { await fxRate(); } catch(e) {}
+}
+function holdingsValue(){ return Object.keys(S.lots).reduce((a,s)=>a + held(s)*(prices[s]?.p ?? avgCost(s)),0); }
+function avgCost(s){ const L=S.lots[s]||[]; const q=held(s); return q ? L.reduce((a,l)=>a+l.qty*l.price,0)/q : 0; }
+function renderHeader(){
+  const hv = holdingsValue(), r = realized();
+  $('#hCash').textContent = fUSD(S.cash); $('#hHold').textContent = fUSD(hv); $('#hTotal').textContent = fUSD(S.cash+hv);
+  $('#hProfit').innerHTML = `<span style="color:${r.aU>=0?'#2fbf74':'#ff6b4f'}">${r.aU>=0?'+':''}${fUSD(r.aU)}</span>`;
+}
+
+/* ---------- research ---------- */
+let cur = null, range = '6mo', lwChart = null, side = 'buy';
+const sma = (a, n, i) => { if (i < n-1) return null; let s=0; for (let k=i-n+1;k<=i;k++) s+=a[k]; return s/n; };
+function rsi(cl, n=14){
+  if (cl.length < n+1) return null; let g=0,l=0;
+  for (let i=1;i<=n;i++){ const d=cl[i]-cl[i-1]; d>0?g+=d:l-=d; }
+  g/=n; l/=n;
+  for (let i=n+1;i<cl.length;i++){ const d=cl[i]-cl[i-1]; g=(g*(n-1)+Math.max(d,0))/n; l=(l*(n-1)+Math.max(-d,0))/n; }
+  return l===0 ? 100 : 100 - 100/(1+g/l);
+}
+function analyze(c, meta, sum){
+  const cl = c.map(x=>x.close), n = cl.length, last = meta.regularMarketPrice ?? cl[n-1];
+  const ret = k => n > k ? last/cl[n-1-k]-1 : null;
+  const yr = c.slice(-252), hi = Math.max(...yr.map(x=>x.high)), lo = Math.min(...yr.map(x=>x.low));
+  const s50 = sma(cl,50,n-1), s200 = sma(cl,200,n-1), r = rsi(cl.slice(-120));
+  const lr = []; for (let i=Math.max(1,n-252); i<n; i++) lr.push(Math.log(cl[i]/cl[i-1]));
+  const mean = lr.reduce((a,b)=>a+b,0)/lr.length, vol = Math.sqrt(lr.reduce((a,b)=>a+(b-mean)**2,0)/lr.length*252);
+  let peak = -Infinity, dd = 0; yr.forEach(x => { peak = Math.max(peak, x.close); dd = Math.min(dd, x.close/peak-1); });
+  const atr = c.slice(-14).reduce((a,x,i,arr)=>a+(x.high-x.low),0)/Math.min(14,c.length);
+  const R = []; let score = 0;
+  const add = (pts, kind, text) => { score += pts; R.push({kind, text, pts}); };
+  if (s200) { last > s200 ? add(1,'p',`The price is above its 200-day average (${fUSD(s200)}), so the long-term trend is up.`) : add(-1,'n',`The price is below its 200-day average (${fUSD(s200)}), so the long-term trend is down.`); }
+  if (s50 && s200) { s50 > s200 ? add(0.75,'p','The 50-day average is above the 200-day average, a classic healthy-trend sign.') : add(-0.75,'n','The 50-day average is under the 200-day average, which traders read as weakness.'); }
+  else if (s50) { last > s50 ? add(0.5,'p','The price is above its 50-day average.') : add(-0.5,'n','The price is below its 50-day average.'); }
+  const r6 = ret(126), r1 = ret(21), r12 = ret(252);
+  if (r6 != null) { r6 > 0.05 ? add(0.5,'p',`It gained ${fPct(r6)} over the last 6 months.`) : r6 < -0.15 ? add(-0.75,'n',`It lost ${fPct(r6)} over the last 6 months.`) : add(0,'z',`Roughly flat over 6 months (${fPct(r6)}).`); }
+  if (r != null) { r > 72 ? add(-0.75,'n',`RSI is ${r.toFixed(0)}: it rose fast lately and is "overheated", so a pullback is common.`) : r < 30 ? add(0.25,'p',`RSI is ${r.toFixed(0)}: it fell hard lately and is "oversold", sometimes a bounce follows.`) : add(0,'z',`RSI is ${r.toFixed(0)}: no extreme buying or selling right now.`); }
+  const fromHi = last/hi-1;
+  if (fromHi > -0.04) add(0,'z',`It trades near its 1-year high (${fUSD(hi)}).`);
+  else if (fromHi < -0.35) add(-0.5,'n',`It is ${fPct(fromHi,0)} below its 1-year high: cheap, or falling for a reason.`);
+  if (vol > 0.55) add(-0.5,'n',`Very bumpy: typical yearly swings around ${(vol*100).toFixed(0)}%. Expect big ups and downs.`);
+  else if (vol < 0.25) add(0.25,'p',`Fairly steady: yearly swings around ${(vol*100).toFixed(0)}%.`);
+  const F = {};
+  if (sum) {
+    const sd = sum.summaryDetail||{}, fd = sum.financialData||{}, ks = sum.defaultKeyStatistics||{}, pr = sum.price||{};
+    Object.assign(F, {pe:raw(sd.trailingPE), fpe:raw(sd.forwardPE)??raw(ks.forwardPE), mcap:raw(pr.marketCap)??raw(sd.marketCap), div:raw(sd.dividendYield)??raw(sd.yield), beta:raw(sd.beta)??raw(ks.beta),
+      peg:raw(ks.pegRatio), margin:raw(fd.profitMargins)??raw(ks.profitMargins), rg:raw(fd.revenueGrowth), eg:raw(fd.earningsGrowth), de:raw(fd.debtToEquity), rec:raw(fd.recommendationMean), recKey:fd.recommendationKey,
+      target:raw(fd.targetMeanPrice), analysts:raw(fd.numberOfAnalystOpinions), type:pr.quoteType, eps:raw(ks.trailingEps)});
+    const isFund = F.type === 'ETF' || F.type === 'MUTUALFUND';
+    if (isFund) add(0,'z','This is a fund (ETF), a basket of many stocks, so it spreads your risk.');
+    else {
+      if (F.pe == null && F.eps != null && F.eps < 0) add(-0.75,'n','The company is currently losing money (negative earnings).');
+      else if (F.pe != null) { F.pe > 45 ? add(-0.5,'n',`P/E of ${F.pe.toFixed(1)}: investors pay a lot for each dollar of profit, so it is priced for big growth.`) : F.pe < 25 && F.pe > 5 ? add(0.5,'p',`P/E of ${F.pe.toFixed(1)}: a reasonable price for its profits.`) : add(0,'z',`P/E of ${F.pe.toFixed(1)}: a middle-of-the-road valuation.`); }
+      if (F.fpe != null && F.pe != null && F.fpe > 0 && F.fpe < F.pe*0.9) add(0.5,'p','Profits are expected to grow next year (forward P/E is lower than today\'s).');
+      if (F.rg != null) { F.rg > 0.1 ? add(0.5,'p',`Sales are growing fast (${fPct(F.rg,0)} vs last year).`) : F.rg < 0 ? add(-0.5,'n',`Sales are shrinking (${fPct(F.rg,0)} vs last year).`) : add(0,'z',`Sales are growing slowly (${fPct(F.rg,0)}).`); }
+      if (F.margin != null) { F.margin > 0.15 ? add(0.5,'p',`Very profitable: keeps ${(F.margin*100).toFixed(0)} cents of every dollar of sales.`) : F.margin < 0 ? add(-0.5,'n','Spends more than it earns (negative profit margin).') : null; }
+      if (F.de != null && F.de > 200) add(-0.5,'n','Carries a lot of debt compared with what it owns.');
+    }
+    if (F.rec != null && F.analysts) { F.rec <= 2 ? add(0.5,'p',`${F.analysts} Wall Street analysts mostly rate it a buy.`) : F.rec >= 3.2 ? add(-0.5,'n',`${F.analysts} analysts are lukewarm or negative on it.`) : add(0,'z',`${F.analysts} analysts mostly say hold.`); }
+    if (F.target && last) { const up = F.target/last-1; up > 0.15 ? add(0.5,'p',`Analysts' average price target is ${fUSD(F.target)}, about ${fPct(up,0)} above today.`) : up < 0 ? add(-0.5,'n',`Analysts' average target (${fUSD(F.target)}) is below today's price.`) : add(0,'z',`Analysts' average target is ${fUSD(F.target)} (${fPct(up,0)}).`); }
+  }
+  let v;
+  if (score >= 2.75) v = {cls:'v-good', t:'Looks like a good buy', p:'Strong trend and solid numbers. Most signals point the same way.'};
+  else if (score >= 0.75) v = {cls:'v-ok', t:'Decent, but not a bargain', p:'More good signs than bad. Fine to buy a small amount, or buy in parts.'};
+  else if (score >= -1.25) v = {cls:'v-wait', t:'Wait for now', p:'Mixed signals. Better to watch it and wait for a clearer trend.'};
+  else v = {cls:'v-bad', t:'Not a good buy right now', p:'Weak trend and warning signs. Risky at this moment.'};
+  const tips = [];
+  if (r != null && r > 70) tips.push(['z','It ran up quickly. Consider buying half now and half after a dip.']);
+  if (s200 && last < s200) tips.push(['n','Falling stocks can keep falling. Waiting until it climbs back above its 200-day average is a common rule.']);
+  tips.push(['z',`A day's normal move is about ${fUSD(atr)}. A "mental stop" near ${fUSD(last-2.5*atr)} (about ${fPct(-2.5*atr/last,0)}) limits a bad loss.`]);
+  tips.push(['z','Keep any single stock under about 10% of your money. Spreading out is the easiest protection.']);
+  if (F.div > 0.005) tips.push(['p',`It pays a dividend of about ${(F.div*100).toFixed(1)}% a year.`]);
+  const ed = raw(sum?.calendarEvents?.earnings?.earningsDate?.[0]);
+  if (ed) { const d = new Date(ed*1000); if (d > new Date()) tips.push(['z',`Next earnings report around ${d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}. Prices often jump or drop on that day.`]); }
+  if (dd < -0.25) tips.push(['n',`In the last year it once fell ${fPct(dd,0)} from a peak. Make sure you could sit through a drop like that.`]);
+  return {score, v, R, tips, F, s50, s200, r, hi, lo, last, vol, r1, r6, r12, dd};
+}
+function drawChart(c){
+  const el = $('#chart'); el.innerHTML = '';
+  if (!window.LightweightCharts) { el.innerHTML = '<div class="empty">The chart library could not load (no internet?).</div>'; return; }
+  const cs = getComputedStyle(document.body), ink = cs.color;
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const up = dark ? '#2fbf74' : '#11804b', dn = dark ? '#ff6b4f' : '#d23a1f', grid = dark ? '#26292d' : '#eef0f2';
+  if (lwChart) { lwChart.remove(); lwChart = null; }
+  lwChart = LightweightCharts.createChart(el, {autoSize:true, layout:{background:{color:'transparent'}, textColor:ink, fontFamily:'Geist, system-ui, sans-serif'}, grid:{vertLines:{color:grid}, horzLines:{color:grid}}, rightPriceScale:{borderVisible:false}, timeScale:{borderVisible:false}, crosshair:{mode:0}});
+  const vol = lwChart.addHistogramSeries({priceFormat:{type:'volume'}, priceScaleId:'', lastValueVisible:false, priceLineVisible:false});
+  vol.priceScale().applyOptions({scaleMargins:{top:0.82, bottom:0}});
+  vol.setData(c.map(x=>({time:x.time, value:x.volume, color: x.close>=x.open ? up+'55' : dn+'55'})));
+  const cand = lwChart.addCandlestickSeries({upColor:up, downColor:dn, wickUpColor:up, wickDownColor:dn, borderVisible:false});
+  cand.setData(c.map(({time,open,high,low,close})=>({time,open,high,low,close})));
+  cand.priceScale().applyOptions({scaleMargins:{top:0.08, bottom:0.22}});
+  const all = cur.daily, cl = all.map(x=>x.close), first = c[0]?.time;
+  [[50,'#ff4f00'],[200,'#3f6fb0']].forEach(([n,col]) => {
+    if (range === '5y') return;
+    const line = lwChart.addLineSeries({color:col, lineWidth:2, priceLineVisible:false, lastValueVisible:false, crosshairMarkerVisible:false});
+    line.setData(all.map((x,i)=>({time:x.time, value:sma(cl,n,i)})).filter(p=>p.value!=null && p.time>=first));
+  });
+  const buys = S.trades.filter(t=>t.symbol===cur.sym && t.date>=first).map(t=>({time:t.date, position:t.type==='buy'?'belowBar':'aboveBar', color:t.type==='buy'?up:dn, shape:t.type==='buy'?'arrowUp':'arrowDown', text:t.type==='buy'?'You bought':'You sold'}));
+  const tset = new Set(c.map(x=>x.time)); const mk = buys.filter(m=>tset.has(m.time)).sort((a,b)=>a.time<b.time?-1:1);
+  if (mk.length) cand.setMarkers(mk);
+  lwChart.timeScale().fitContent();
+}
+async function showRange(){
+  if (!cur) return;
+  const sl = {'1mo':21,'3mo':63,'6mo':126,'1y':252,'2y':9999};
+  if (range === '5y') { try { const d = await chart(cur.sym,'5y','1wk'); drawChart(d.candles); } catch(e) { drawChart(cur.daily); } }
+  else drawChart(cur.daily.slice(-sl[range]));
+}
+async function research(sym){
+  sym = sym.toUpperCase().trim(); if (!sym) return;
+  S.last = sym; save();
+  $('#rErr').innerHTML = ''; $('#research').classList.add('loading'); $('#sName').textContent = sym;
+  try {
+    const [d, sum, news] = await Promise.all([
+      chart(sym, '2y', '1d'),
+      yahoo(`v10/finance/quoteSummary/${encodeURIComponent(sym)}?modules=price,summaryDetail,financialData,defaultKeyStatistics,assetProfile,calendarEvents`, 3e5).then(j=>j?.quoteSummary?.result?.[0]).catch(()=>null),
+      yahoo(`v1/finance/search?q=${encodeURIComponent(sym)}&quotesCount=0&newsCount=6`, 3e5).then(j=>j.news||[]).catch(()=>[])
+    ]);
+    if (!d.candles.length) throw new Error('No price history');
+    const m = d.meta;
+    const name = sum?.price?.longName || sum?.price?.shortName || m.longName || m.shortName || S.names[sym] || sym;
+    S.names[sym] = name;
+    cur = {sym, name, meta:m, daily:d.candles, sum};
+    const A = cur.A = analyze(d.candles, m, sum);
+    prices[sym] = {p:A.last, prev:m.chartPreviousClose};
+    const prevClose = d.candles.length>1 ? d.candles[d.candles.length-2].close : m.chartPreviousClose;
+    const chg = A.last - prevClose;
+    $('#sName').textContent = name;
+    $('#sPrice').textContent = fUSD(A.last);
+    $('#sChg').innerHTML = `<span class="${sign(chg)}">${chg>=0?'+':'-'}${fUSD(Math.abs(chg))} (${fPct(chg/prevClose,2)})</span> <span class="mute small">today</span>`;
+    $('#sMeta').textContent = `${sym} · ${m.exchangeName || ''} · ${m.currency || 'USD'}`;
+    if (m.currency && m.currency !== 'USD') $('#sMeta').textContent += ' (prices not in dollars: trading treats them as USD)';
+    const pos = Math.max(0, Math.min(100, (A.score+4)/8*100));
+    $('#verdict').className = 'verdict ' + A.v.cls;
+    $('#verdict').innerHTML = `<div class="small" style="opacity:.85">Our verdict</div><div class="v">${A.v.t}</div><p>${A.v.p}</p><div class="meter"><i style="left:calc(${pos}% - 2px)"></i></div><div class="small" style="display:flex;justify-content:space-between;opacity:.85;margin-top:6px"><span>Avoid</span><span>Score ${A.score>=0?'+':''}${A.score.toFixed(1)}</span><span>Buy</span></div>`;
+    $('#reasons').innerHTML = A.R.map(x=>`<li class="${x.kind}">${esc(x.text)}</li>`).join('');
+    $('#tips').innerHTML = A.tips.map(([k,t])=>`<li class="${k}">${esc(t)}</li>`).join('');
+    const F = A.F, pos52 = A.hi>A.lo ? (A.last-A.lo)/(A.hi-A.lo)*100 : 50;
+    $('#facts').innerHTML = `<div class="small mute">1-year range</div><div class="range52"><i style="left:calc(${pos52}% - 1px)"></i></div><div class="small" style="display:flex;justify-content:space-between"><span>${fUSD(A.lo)}</span><span>${fUSD(A.hi)}</span></div>
+      <div class="kv" style="margin-top:14px">
+      <div><small>1 month</small><b class="${sign(A.r1)}">${fPct(A.r1)}</b></div><div><small>1 year</small><b class="${sign(A.r12)}">${fPct(A.r12)}</b></div>
+      <div><small>Market value</small><b>${fBig(F.mcap)}</b></div><div><small>P/E ratio</small><b>${F.pe?F.pe.toFixed(1):'-'}</b></div>
+      <div><small>Dividend yield</small><b>${F.div?(F.div*100).toFixed(2)+'%':'-'}</b></div><div><small>Beta (vs market)</small><b>${F.beta?F.beta.toFixed(2):'-'}</b></div>
+      <div><small>Analyst view</small><b>${esc(F.recKey ? F.recKey.replace('_',' ') : '-')}</b></div><div><small>Analyst target</small><b>${F.target?fUSD(F.target):'-'}</b></div>
+      <div><small>You own</small><b>${fNum(held(sym),4)} sh</b></div><div><small>Your avg cost</small><b>${held(sym)?fUSD(avgCost(sym)):'-'}</b></div></div>
+      ${sum?'':'<p class="note">Company figures were unavailable, so the verdict uses price data only.</p>'}`;
+    const ap = sum?.assetProfile;
+    $('#about').innerHTML = ap ? `<p style="margin:0 0 8px;color:var(--ink)"><b>${esc(ap.sector||'')}</b>${ap.industry?' · '+esc(ap.industry):''}${ap.country?' · '+esc(ap.country):''}${ap.fullTimeEmployees?' · '+fNum(ap.fullTimeEmployees,0)+' employees':''}</p><p style="margin:0">${esc((ap.longBusinessSummary||'').slice(0,900))}${(ap.longBusinessSummary||'').length>900?'...':''}</p>` : 'No company description available.';
+    $('#news').innerHTML = news.length ? news.slice(0,6).map(n=>`<a href="${/^https:\/\//.test(n.link)?esc(n.link):'#'}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><span class="small mute">${esc(n.publisher||'')} · ${n.providerPublishTime?new Date(n.providerPublishTime*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''}</span></a>`).join('') : '<div class="mute">No recent news found.</div>';
+    $('#starBtn').textContent = S.watch.includes(sym) ? '★ On watchlist' : '+ Watchlist';
+    showRange(); renderWatch(); updateTrade();
+  } catch(e) {
+    $('#rErr').innerHTML = `<div class="err">Could not load ${esc(sym)}: ${esc(e.message)}. Check the ticker${webMode?'':', and that the "Paper Trader" window is still open'}.</div>`;
+  } finally { $('#research').classList.remove('loading'); }
+}
+function renderWatch(){
+  $('#watch').innerHTML = S.watch.map(s=>`<button class="chip" data-s="${esc(s)}">${esc(s)}${prices[s]?.p?` <span class="mute">${fUSD(prices[s].p)}</span>`:''}</button>`).join('');
+}
+
+/* ---------- search ---------- */
+let sTimer, sItems = [], sHi = -1;
+$('#q').addEventListener('input', e => {
+  clearTimeout(sTimer); const v = e.target.value.trim();
+  if (!v) { $('#sugg').hidden = true; return; }
+  sTimer = setTimeout(async () => {
+    try {
+      const j = await yahoo(`v1/finance/search?q=${encodeURIComponent(v)}&quotesCount=7&newsCount=0`, 3e5);
+      sItems = (j.quotes||[]).filter(x=>x.symbol && x.quoteType !== 'OPTION'); sHi = -1;
+      $('#sugg').innerHTML = sItems.map((x,i)=>`<button data-i="${i}"><b>${esc(x.symbol)}</b><span>${esc(x.longname||x.shortname||'')}</span><span class="mute small" style="margin-left:auto">${esc(x.exchDisp||'')}</span></button>`).join('') || '<div class="mute" style="padding:10px 14px">No matches. Press Enter to try it as a ticker.</div>';
+      $('#sugg').hidden = false;
+    } catch(err) {}
+  }, 250);
+});
+$('#q').addEventListener('keydown', e => {
+  const btns = [...$('#sugg').querySelectorAll('button')];
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sHi = Math.max(0, Math.min(btns.length-1, sHi + (e.key==='ArrowDown'?1:-1))); btns.forEach((b,i)=>b.classList.toggle('hi', i===sHi)); }
+  if (e.key === 'Enter') { e.preventDefault(); const pick = sItems[sHi] || (sItems[0] && sItems[0].symbol.toUpperCase()===e.target.value.trim().toUpperCase() ? sItems[0] : null); go(pick ? pick.symbol : e.target.value); }
+  if (e.key === 'Escape') $('#sugg').hidden = true;
+});
+$('#sugg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(sItems[+b.dataset.i].symbol); });
+document.addEventListener('click', e => { if (!e.target.closest('.searchbox')) $('#sugg').hidden = true; });
+function go(sym){ $('#q').value = ''; $('#sugg').hidden = true; view('research'); research(sym); }
+$('#watch').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) go(b.dataset.s); });
+$('#starBtn').addEventListener('click', () => { if (!cur) return; const i = S.watch.indexOf(cur.sym); i>=0 ? S.watch.splice(i,1) : S.watch.push(cur.sym); save(); renderWatch(); $('#starBtn').textContent = S.watch.includes(cur.sym) ? '★ On watchlist' : '+ Watchlist'; });
+$('#ranges').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; range = b.dataset.r; [...$('#ranges').children].forEach(x=>x.classList.toggle('on', x===b)); showRange(); });
+
+/* ---------- trading ---------- */
+let pending = null, tSeq = 0, doneMsg = '';
+$('#tDate').value = today(); $('#tDate').max = today();
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { side = b.dataset.side; document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on', x===b)); $('#tGo').className = 'btn ' + side; updateTrade(); }));
+$('#sellAll').addEventListener('click', e => { e.preventDefault(); if (!cur) return; $('#tMode').value = 'qty'; $('#tAmtL').textContent = 'Shares'; $('#tAmt').value = held(cur.sym); updateTrade(); });
+$('#tMode').addEventListener('change', () => { $('#tAmtL').textContent = $('#tMode').value==='qty' ? 'Shares' : 'Amount in $'; $('#tAmt').value = $('#tMode').value==='qty' ? 1 : 1000; updateTrade(); });
+['input','change'].forEach(ev => { $('#tAmt').addEventListener(ev, updateTrade); $('#tDate').addEventListener(ev, updateTrade); });
+function fifoCost(sym, qty){
+  let left = qty, cu = 0, ci = 0;
+  for (const l of (S.lots[sym]||[])) { if (left <= 1e-9) break; const q = Math.min(l.qty, left); cu += q*l.price; ci += q*l.price*l.rate; left -= q; }
+  return {cu, ci};
+}
+async function updateTrade(){
+  if (!cur) return;
+  const my = ++tSeq, sym = cur.sym, fee = +S.settings.fee || 0;
+  const date = $('#tDate').value || today();
+  $('#sellAll').hidden = side !== 'sell' || !held(sym);
+  $('#tGo').textContent = (side==='buy'?'Buy ':'Sell ') + sym; $('#tGo').disabled = true; $('#tMsg').textContent = '';
+  $('#tSumm').innerHTML = '<div><span class="mute">Getting price...</span><span></span></div>';
+  try {
+    let px, pxDate = date;
+    if (date >= today()) px = cur.A.last; else { const r = await closeOn(sym, date); px = r.price; pxDate = r.date; }
+    const fx = await fxRate(date);
+    if (my !== tSeq) return;
+    const amt = +$('#tAmt').value || 0;
+    const qty = round($('#tMode').value==='qty' ? amt : (side==='buy' ? Math.max(0,amt-fee)/px : amt/px), 6);
+    const gross = qty*px, usd = side==='buy' ? gross+fee : gross-fee, ils = usd*fx.rate;
+    const rows = [['Price per share', fUSD(px) + (pxDate!==date?` (close ${pxDate})`:'')], ['Shares', fNum(qty,6)], ['USD/ILS rate', fx.rate.toFixed(4) + (fx.date!==date&&date<today()?` (${fx.date})`:'')]];
+    if (fee) rows.push(['Commission', fUSD(fee)]);
+    rows.push([side==='buy'?'You pay':'You receive', fUSD(usd)], ['In shekels', fILS(ils)]);
+    let ok = qty > 0, why = '';
+    if (side === 'buy') { if (usd > S.cash + 1e-6) { ok = false; why = `Not enough cash (you have ${fUSD(S.cash)}).`; } }
+    else {
+      const h = held(sym);
+      if (qty > h + 1e-9) { ok = false; why = h ? `You only own ${fNum(h,6)} shares.` : `You don't own any ${sym}.`; }
+      else if (qty > 0) {
+        const first = (S.lots[sym]||[])[0];
+        if (first && date < first.date) { ok = false; why = `Sell date is before your first buy (${first.date}).`; }
+        const {cu, ci} = fifoCost(sym, qty), pU = usd - cu, pI = ils - ci, tr = S.settings.tax/100;
+        rows.push(['Profit', signed(pU, x=>fUSD(Math.abs(x)).replace('$', x<0?'-$':'$'))], ['Profit in shekels', signed(pI, x=>(x<0?'-':'')+fILS(Math.abs(x)))], [`After ${S.settings.tax}% tax`, `${fUSD(pU - Math.max(0,pU)*tr)} / ${fILS(pI - Math.max(0,pI)*tr)}`]);
+      }
+    }
+    $('#tSumm').innerHTML = rows.map(([a,b])=>`<div><span class="mute">${a}</span><span>${b}</span></div>`).join('');
+    $('#tMsg').innerHTML = doneMsg || (why ? `<span class="down">${esc(why)}</span>` : (date<today() ? '<span class="mute">Recording a past trade at that day\'s closing price.</span>' : ''));
+    doneMsg = '';
+    $('#tGo').disabled = !ok;
+    pending = ok ? {sym, side, qty, px, date:pxDate, rate:fx.rate, usd, ils, fee} : null;
+  } catch(e) { if (my === tSeq) { $('#tSumm').innerHTML = ''; $('#tMsg').innerHTML = `<span class="down">${esc(e.message)}</span>`; } }
+}
+$('#tGo').addEventListener('click', () => {
+  const p = pending; if (!p) return;
+  const base = {id:uid(), type:p.side, symbol:p.sym, name:S.names[p.sym]||p.sym, date:p.date, qty:p.qty, price:p.px, rate:p.rate, usd:round(p.usd,4), ils:round(p.ils,4), fee:p.fee, at:new Date().toISOString()};
+  if (p.side === 'buy') {
+    S.cash = round(S.cash - p.usd, 4);
+    (S.lots[p.sym] ||= []).push({id:base.id, qty:p.qty, price:(p.usd)/p.qty, rate:p.rate, date:p.date});
+    S.lots[p.sym].sort((a,b)=>a.date<b.date?-1:1);
+    S.trades.push(base);
+  } else {
+    const {cu, ci} = fifoCost(p.sym, p.qty);
+    let left = p.qty; const L = S.lots[p.sym];
+    while (left > 1e-9 && L.length) { const q = Math.min(L[0].qty, left); L[0].qty = round(L[0].qty - q); left = round(left - q); if (L[0].qty <= 1e-9) L.shift(); }
+    if (!L.length) delete S.lots[p.sym];
+    S.cash = round(S.cash + p.usd, 4);
+    const tr = S.settings.tax/100, pU = p.usd - cu, pI = p.ils - ci;
+    S.trades.push(Object.assign(base, {costUsd:round(cu,4), costIls:round(ci,4), profitUsd:round(pU,4), profitIls:round(pI,4), taxRate:S.settings.tax, afterTaxUsd:round(pU-Math.max(0,pU)*tr,4), afterTaxIls:round(pI-Math.max(0,pI)*tr,4)}));
+  }
+  save(); renderHeader();
+  doneMsg = `<span class="up">Done: ${p.side==='buy'?'bought':'sold'} ${fNum(p.qty,6)} ${esc(p.sym)} for ${fUSD(p.usd)} (${fILS(p.ils)}).</span>`;
+  $('#tMsg').innerHTML = doneMsg; pending = null; $('#tGo').disabled = true;
+  research(p.sym);
+});
+
+/* ---------- portfolio view ---------- */
+const COLORS = ['#ff4f00','#3f6fb0','#11804b','#b8740a','#8a4fd1','#c0341b','#2a9d8f','#6b7280'];
+async function renderPortfolio(fetchPrices){
+  if (fetchPrices) { $('#v-portfolio').classList.add('loading'); await refreshPrices(); $('#v-portfolio').classList.remove('loading'); }
+  const syms = Object.keys(S.lots).filter(s=>held(s)>1e-9);
+  const rate = fxNow; let tv = 0, tc = 0, tcI = 0, tvI = 0;
+  const rows = syms.map(s => {
+    const q = held(s), L = S.lots[s], cost = L.reduce((a,l)=>a+l.qty*l.price,0), costI = L.reduce((a,l)=>a+l.qty*l.price*l.rate,0);
+    const p = prices[s]?.p, val = p!=null ? q*p : cost, valI = rate ? val*rate : null, day = p!=null && prices[s].prev ? p/prices[s].prev-1 : null;
+    tv += val; tc += cost; tcI += costI; tvI += valI ?? costI;
+    return {s, q, cost, costI, p, val, valI, day};
+  }).sort((a,b)=>b.val-a.val);
+  const r = realized(), uU = tv-tc, uI = tvI-tcI, tr = S.settings.tax/100;
+  const net = S.cash + tv, startAll = S.settings.start + (S.deposits||0);
+  $('#pTotals').innerHTML = [
+    ['Account total', fUSD(net), `${signed(net-startAll, fUSD)} since start`],
+    ['Cash', fUSD(S.cash), `${fILS(rate? S.cash*rate : null)}`],
+    ['Realized profit (sold)', signed(r.pU, fUSD), `${signed(r.pI, fILS)} · ${r.n} sale${r.n===1?'':'s'}`],
+    [`After ${S.settings.tax}% tax`, signed(r.aU, fUSD), `${signed(r.aI, fILS)} · tax ${fUSD(r.taxU)}`],
+    ['Unrealized (still held)', signed(uU, fUSD), `${signed(uI, fILS)} · after tax ${fUSD(uU - Math.max(0,uU)*tr)}`]
+  ].map(([a,b,c])=>`<div class="tot"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('');
+  $('#alloc').innerHTML = rows.map((x,i)=>`<i title="${esc(x.s)}" style="width:${x.val/(tv+S.cash)*100}%;background:${COLORS[i%COLORS.length]}"></i>`).join('') + `<i title="Cash" style="width:${S.cash/(tv+S.cash||1)*100}%;background:var(--line)"></i>`;
+  $('#pTable').innerHTML = rows.length ? `<thead><tr><th>Stock</th><th class="n">Shares</th><th class="n">Avg cost</th><th class="n">Price</th><th class="n">Today</th><th class="n">Value</th><th class="n">Profit $</th><th class="n">Profit ₪</th><th class="n">% of account</th></tr></thead><tbody>` +
+    rows.map((x,i)=>`<tr><td><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${COLORS[i%COLORS.length]};margin-right:6px"></i><a data-s="${esc(x.s)}">${esc(x.s)}</a> <span class="mute small">${esc((S.names[x.s]||'').slice(0,22))}</span></td><td class="n">${fNum(x.q,4)}</td><td class="n">${fUSD(x.cost/x.q)}</td><td class="n">${x.p!=null?fUSD(x.p):'-'}</td><td class="n ${sign(x.day)}">${fPct(x.day,2)}</td><td class="n">${fUSD(x.val)}</td><td class="n">${signed(x.val-x.cost, fUSD)} <span class="small ${sign(x.val-x.cost)}">${fPct((x.val-x.cost)/x.cost)}</span></td><td class="n">${x.valI!=null?signed(x.valI-x.costI, fILS):'-'}</td><td class="n">${((x.val/(net||1))*100).toFixed(1)}%</td></tr>`).join('') + '</tbody>'
+    : '<tr><td class="empty">No stocks yet. Search for a stock on the Research tab and buy some virtual shares.</td></tr>';
+  const by = {}; S.trades.filter(t=>t.type==='sell').forEach(t => { const b = by[t.symbol] ||= {n:0, u:0, i:0, au:0, ai:0, proceeds:0}; b.n++; b.u+=t.profitUsd; b.i+=t.profitIls; b.au+=t.afterTaxUsd; b.ai+=t.afterTaxIls; b.proceeds+=t.usd; });
+  const bk = Object.keys(by).sort((a,b)=>by[b].u-by[a].u);
+  $('#pBySym').innerHTML = bk.length ? `<thead><tr><th>Stock</th><th class="n">Sales</th><th class="n">Profit $</th><th class="n">Profit ₪</th><th class="n">After tax $</th><th class="n">After tax ₪</th></tr></thead><tbody>` +
+    bk.map(s=>`<tr><td><a data-s="${esc(s)}">${esc(s)}</a></td><td class="n">${by[s].n}</td><td class="n">${signed(by[s].u,fUSD)}</td><td class="n">${signed(by[s].i,fILS)}</td><td class="n">${signed(by[s].au,fUSD)}</td><td class="n">${signed(by[s].ai,fILS)}</td></tr>`).join('') +
+    `<tr style="font-weight:600"><td>Total</td><td class="n">${r.n}</td><td class="n">${signed(r.pU,fUSD)}</td><td class="n">${signed(r.pI,fILS)}</td><td class="n">${signed(r.aU,fUSD)}</td><td class="n">${signed(r.aI,fILS)}</td></tr></tbody>`
+    : '<tr><td class="empty">Profit appears here after your first sale.</td></tr>';
+  renderHeader();
+}
+$('#pRefresh').addEventListener('click', () => { cache.clear(); renderPortfolio(true); });
+document.addEventListener('click', e => { const a = e.target.closest('td a[data-s]'); if (a) go(a.dataset.s); });
+
+/* ---------- history ---------- */
+function renderHistory(){
+  const f = $('#hFilter').value, T = S.trades.map((t,i)=>[t,i]).filter(([t])=>!f || t.type===f).sort((a,b)=>a[0].date===b[0].date ? b[1]-a[1] : (a[0].date<b[0].date?1:-1)).map(x=>x[0]);
+  $('#hTable').innerHTML = T.length ? `<thead><tr><th>Date</th><th></th><th>Stock</th><th class="n">Shares</th><th class="n">Price</th><th class="n">Amount $</th><th class="n">USD/ILS</th><th class="n">Amount ₪</th><th class="n">Profit $</th><th class="n">Profit ₪</th><th class="n">After tax $</th><th class="n">After tax ₪</th></tr></thead><tbody>` +
+    T.map(t=>`<tr><td>${esc(t.date)}</td><td><span class="tag ${t.type==='buy'?'b':'s'}">${t.type==='buy'?'BUY':'SELL'}</span></td><td><a data-s="${esc(t.symbol)}">${esc(t.symbol)}</a></td><td class="n">${fNum(t.qty,6)}</td><td class="n">${fUSD(t.price)}</td><td class="n">${fUSD(t.usd)}</td><td class="n">${(+t.rate).toFixed(4)}</td><td class="n">${fILS(t.ils)}</td>` +
+      (t.type==='sell' ? `<td class="n">${signed(t.profitUsd,fUSD)}</td><td class="n">${signed(t.profitIls,fILS)}</td><td class="n">${signed(t.afterTaxUsd,fUSD)}</td><td class="n">${signed(t.afterTaxIls,fILS)}</td>` : '<td class="n mute">-</td><td class="n mute">-</td><td class="n mute">-</td><td class="n mute">-</td>') + '</tr>').join('') + '</tbody>'
+    : '<tr><td class="empty">No trades yet.</td></tr>';
+}
+$('#hFilter').addEventListener('change', renderHistory);
+function dl(name, text, type){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 500); }
+$('#csvBtn').addEventListener('click', () => {
+  const H = ['date','type','symbol','name','shares','price_usd','amount_usd','usd_ils_rate','amount_ils','commission_usd','cost_usd','cost_ils','profit_usd','profit_ils','tax_rate','after_tax_usd','after_tax_ils'];
+  const q = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; };
+  const rows = S.trades.map(t=>[t.date,t.type,t.symbol,t.name,t.qty,t.price,t.usd,t.rate,t.ils,t.fee,t.costUsd,t.costIls,t.profitUsd,t.profitIls,t.taxRate,t.afterTaxUsd,t.afterTaxIls].map(q).join(','));
+  dl('paper-trader-trades.csv', '﻿' + [H.join(','), ...rows].join('\r\n'), 'text/csv');
+});
+
+/* ---------- settings ---------- */
+function renderSettings(){ $('#sTax').value = S.settings.tax; $('#sFee').value = S.settings.fee; $('#sStart').value = S.settings.start; }
+const flash = t => { $('#sMsg').innerHTML = `<span class="up">${esc(t)}</span>`; setTimeout(()=>$('#sMsg').textContent='', 2500); };
+$('#sTax').addEventListener('change', e => { const v = Math.min(100, Math.max(0, +e.target.value||0)); S.settings.tax = v; save(); renderHeader(); flash(`Tax set to ${v}%.`); });
+$('#sFee').addEventListener('change', e => { S.settings.fee = Math.max(0, +e.target.value||0); save(); flash('Commission saved.'); });
+$('#sStart').addEventListener('change', e => { const v = Math.max(0, +e.target.value||0); S.cash = round(S.cash + v - S.settings.start, 4); S.settings.start = v; save(); renderHeader(); flash('Starting cash updated.'); });
+$('#sDepBtn').addEventListener('click', () => { const v = +$('#sDep').value||0; if (!v) return; if (S.cash + v < 0) { $('#sMsg').innerHTML = '<span class="down">You cannot withdraw more than your cash.</span>'; return; } S.cash = round(S.cash+v,4); S.deposits = (S.deposits||0) + v; $('#sDep').value=''; save(); renderHeader(); flash(v>0?`Added ${fUSD(v)}.`:`Withdrew ${fUSD(-v)}.`); });
+$('#bkDown').addEventListener('click', () => dl('paper-trader-backup-' + today() + '.json', JSON.stringify(S, null, 1), 'application/json'));
+$('#bkUp').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!d.settings || !Array.isArray(d.trades)) throw 0; S = Object.assign(DEFAULT(), d); save(); renderSettings(); renderHeader(); flash('Backup restored.'); } catch(err) { $('#sMsg').innerHTML = '<span class="down">That file is not a Paper Trader backup.</span>'; } e.target.value=''; });
+$('#resetBtn').addEventListener('click', () => $('#resetConfirm').hidden = false);
+$('#resetNo').addEventListener('click', () => $('#resetConfirm').hidden = true);
+$('#resetYes').addEventListener('click', () => { const keep = {settings:S.settings, watch:S.watch, names:S.names}; S = Object.assign(DEFAULT(), keep, {cash:S.settings.start}); save(); renderHeader(); $('#resetConfirm').hidden = true; flash('Account reset.'); });
+
+/* ---------- views ---------- */
+function view(v){
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  ['research','portfolio','history','settings'].forEach(x => $('#v-'+x).hidden = x!==v);
+  if (v==='portfolio') renderPortfolio(true);
+  if (v==='history') renderHistory();
+  if (v==='settings') renderSettings();
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) view(b.dataset.v); });
+
+(async () => {
+  await load();
+  if (!webMode && location.hostname !== 'localhost') $('#bkNote').textContent = 'Your trades are saved in your online database and show up on any device. You can also download a backup.';
+  if (webMode) { $('#bkNote').textContent = 'Your trades are saved in this browser. Download a backup now and then, and restore it to use another device or browser.'; }
+  else if (location.hostname === 'localhost') $('#foot').textContent = 'Paper Trader runs on your computer. Keep the "Paper Trader" black window open while you use it. Virtual money only, not financial advice.';
+  renderHeader(); renderWatch();
+  fxRate().catch(()=>{ $('#hFx').textContent = '-'; });
+  research(S.last || 'AAPL');
+  refreshPrices().then(()=>{ renderHeader(); renderWatch(); });
+  Promise.all(S.watch.map(s => quote(s).then(m => prices[s] = prices[s] || {p:m.regularMarketPrice, prev:m.chartPreviousClose}).catch(()=>{}))).then(renderWatch);
+})();
+}
+</script>
+</body>
+</html>
