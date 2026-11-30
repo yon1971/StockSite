@@ -64,11 +64,13 @@ h3{font-size:15px;margin:0 0 6px}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px;flex-wrap:wrap}
 .legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
 .top{align-items:start}
-.verdict{grid-column:1/-1;border-radius:10px;padding:12px 18px;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.verdict{grid-column:1;grid-row:1;border-radius:10px;padding:9px 16px;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
 .verdict .vl{opacity:.85;font-size:13px;white-space:nowrap}
-.verdict .v{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
-.verdict p{margin:0;flex:1 1 260px;font-size:14px}
-.verdict .vm{width:200px;flex:none}
+.verdict .v{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
+.verdict p{margin:0;flex:1 1 220px;font-size:13px;line-height:1.35}
+.verdict .vm{width:150px;flex:none;font-size:11px}
+.chartpanel{grid-column:1;grid-row:2}
+.side{grid-column:2;grid-row:1/span 2}
 .verdict .vm .meter{margin-top:4px}
 .meter{height:8px;background:rgba(255,255,255,.3);border-radius:9px;margin-top:12px;position:relative}
 .meter i{position:absolute;top:-4px;width:4px;height:16px;background:#fff;border-radius:2px}
@@ -154,13 +156,33 @@ td a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
 #pdetail .pick .rk{gap:10px}#pdetail .pick .rk span{width:26px;height:26px;font-size:13px}#pdetail .pick .rk b{font-size:17px}
 #pdetail .pick .pp{flex-direction:row;gap:8px;justify-content:flex-start;font-size:15px}
 #picksNote{margin-top:6px;font-size:12px;line-height:1.35}
-.searchrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:12px 24px;align-items:start}
+.searchrow{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 24px;align-items:start}
 .searchrow .searchbox{max-width:none}
 .picks{margin-top:0}
 .picks .ph{align-items:center;margin-bottom:6px}
 .picks .ph h2{font-size:15px}
 #picksRefresh{margin-left:auto;padding:4px 10px}
 @media(max-width:900px){.searchrow{grid-template-columns:minmax(0,1fr)}}
+.hrow{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 28px}
+.hpicks{width:min(560px,100%);display:flex;align-items:center;gap:14px}
+.hpicks .ph{flex-direction:column;align-items:flex-start;gap:4px;margin:0;flex:none}
+.hpicks .ph h2{font-size:13px;line-height:1.2;max-width:70px}
+.hpicks #picksRefresh{margin:0;padding:2px 8px;font-size:12px}
+.hpicks .pgrid{flex:1;gap:8px}
+.hpicks #picksNote{display:none}
+.hpicks .pick{padding:7px 10px}
+.hpicks .ph h2{color:#eceef0}
+.hpicks .pick{background:#1d1f22;border-color:#33363b;color:#eceef0}
+.hpicks .pick:hover{border-color:#eceef0}
+.hpicks .pick.sel{border-color:var(--acc)}
+.hpicks .pick .up{color:#2fbf74}.hpicks .pick .down{color:#ff6b4f}
+.hpicks #picksNote{color:#9a9fa7}
+.hpicks #picksRefresh{background:none;border-color:#3a3d42;color:#eceef0}
+.hpicks .pbar{background:#33363b}
+.hpicks .pick .mute{color:#9a9fa7}
+@media(max-width:900px){.hpicks{width:100%}}
+@media(max-width:600px){.hpicks{flex-direction:column;align-items:stretch;gap:6px}.hpicks .ph{flex-direction:row;align-items:center;justify-content:space-between}.hpicks .ph h2{max-width:none}.hpicks .pick .rk b{font-size:14px}.hpicks .pick{padding:7px 8px}}
+.hrow{align-items:center}
 .ver{font-size:11px;font-weight:500;color:#9a9fa7;margin-left:2px;align-self:flex-end;margin-bottom:3px}
 #auth{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
 .authcard{width:min(400px,100%)}
@@ -186,22 +208,29 @@ td a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
 .err{background:var(--down);color:#fff;padding:12px 16px;border-radius:8px;margin-top:16px}
 .loading{opacity:.5;pointer-events:none}
 footer{padding:30px 0;color:var(--mute);font-size:12px}
-@media(max-width:980px){.top{grid-template-columns:minmax(0,1fr)}.chartpanel{order:-1}.verdict .vm{width:100%}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.top{grid-template-columns:minmax(0,1fr)}.verdict,.chartpanel,.side{grid-column:auto;grid-row:auto}.chartpanel{order:-1}.verdict .vm{width:100%}.grid3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.sia{display:none}#chart{height:240px}.ohlc{font-size:12px;gap:2px 10px;padding:6px 8px;min-height:0}.ohlc .d{min-width:0;font-size:13px;flex-basis:100%}.ohlc .xtra{display:none}.price{font-size:24px}h1{font-size:24px}#cstyle button{padding:4px 7px}.fig1 b{font-size:15px}header .wrap{gap:8px 16px;padding-block:10px}.figs{gap:4px 16px}.legend{font-size:11px;gap:4px 10px}.figs{margin-left:0}.settings .item{grid-template-columns:minmax(0,1fr)}.ranges{margin-left:0}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="toprow">
-    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v2.0</span></div>
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v2.1</span></div>
     <div class="user" id="userBox" hidden><span><span class="sia">Signed in as </span><b id="userName"></b></span><button id="logoutBtn">Log out</button></div>
   </div>
+  <div class="hrow">
   <div class="figs">
     <div class="fig1"><small>Cash</small><b id="hCash">$0</b></div>
     <div class="fig1"><small>Holdings value</small><b id="hHold">$0</b></div>
     <div class="fig1"><small>Account total</small><b id="hTotal">$0</b></div>
     <div class="fig1"><small>Realized profit after tax</small><b id="hProfit">$0</b></div>
     <div class="fig1"><small>USD/ILS now</small><b id="hFx">...</b></div>
+  </div>
+  <div class="picks hpicks" id="picks">
+    <div class="ph"><h2>Top 3 buys today</h2><button class="btn2 small" id="picksRefresh" title="Check again">Rescan</button></div>
+    <div class="pgrid" id="pgrid"></div>
+    <div class="small mute" id="picksNote">Scanning popular stocks...</div>
+  </div>
   </div>
 </div></header>
 <div class="wrap">
@@ -221,11 +250,6 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
     <div id="sugg" hidden></div>
   </div>
   <div class="chips" id="watch"></div>
-  </div>
-  <div class="picks" id="picks">
-    <div class="ph"><h2>Top 3 buys today</h2><button class="btn2 small" id="picksRefresh" title="Check again">Rescan</button></div>
-    <div class="pgrid" id="pgrid"></div>
-    <div class="small mute" id="picksNote">Scanning popular stocks...</div>
   </div>
   </div>
   <div id="pdetail" hidden></div>
@@ -371,7 +395,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
   </div>
 </div>
 <div id="toast" hidden></div>
-<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 2.0 (30 Nov 2026).</span></footer>
+<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 2.1 (30 Nov 2026).</span></footer>
 </div>
 
 <script>
@@ -727,18 +751,21 @@ async function loadPicks(force){
   picksBusy = false; $('#picksRefresh').disabled = false;
   renderPicks(res);
 }
-let lastPicks = [];
+let lastPicks = [], picksNoteText = '';
 const pickCard = (p, i, detail) => `<${detail?'div':'button'} class="pick" data-s="${esc(p.sym)}">
     <div class="rk"><span>${i+1}</span><b>${esc(p.sym)}</b><em class="nm">${esc(p.name)}</em></div>
     <div class="pp"><b>${fUSD(p.price)}</b><span class="${sign(p.day)}">${fPct(p.day,2)}${detail?' today':''}</span></div>
     <div class="sc"><i style="width:${Math.max(5,Math.min(100,(p.score+4)/8*100))}%"></i></div>
     <div class="small vline"><b>${esc(p.verdict)}</b> <span class="mute">\u00B7 score ${p.score>=0?'+':''}${p.score.toFixed(1)}</span></div>
     <div class="why">${p.why.map(esc).join(' ')}</div>
+    ${detail?`<div class="small mute" style="margin-top:4px">${esc(picksNoteText)}</div>`:''}
     </${detail?'div':'button'}>`;
 const narrow = () => true;
 function renderPicks(res){
   lastPicks = res.top; $('#pdetail').hidden = true;
   const tm = new Date(res.t).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  picksNoteText = res.top.length ? `Picked from the best scores of ${res.n} popular US and Israeli stocks, checked at ${tm}. Not advice.` : '';
+  $('#picks').title = picksNoteText;
   $('#picksNote').textContent = res.top.length ? `Best scores of ${res.n} popular US and Israeli stocks, checked at ${tm}. Tap one for details. Not advice.` : 'Could not score stocks right now.';
   $('#pgrid').innerHTML = res.top.map((p,i)=>pickCard(p,i,false)).join('');
 }
@@ -752,6 +779,7 @@ $('#pgrid').addEventListener('click', e => {
   b.classList.add('sel');
   const i = lastPicks.findIndex(p => p.sym === b.dataset.s);
   $('#pdetail').innerHTML = pickCard(lastPicks[i], i, true); $('#pdetail').hidden = false;
+  view('research');
   if (!cur || cur.sym !== b.dataset.s) research(b.dataset.s);
 });
 $('#picksRefresh').addEventListener('click', () => loadPicks(true));
