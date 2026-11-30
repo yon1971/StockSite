@@ -126,6 +126,13 @@ td a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
 .pick .sc{height:5px;background:var(--soft);border-radius:5px;overflow:hidden}.pick .sc i{display:block;height:100%;background:var(--up)}
 .pbar{height:4px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:6px}.pbar i{display:block;height:100%;background:var(--acc);transition:width .3s}
 @media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+#auth{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
+.authcard{width:min(400px,100%)}
+#authSeg button.on{background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.user{display:flex;align-items:center;gap:8px;font-size:13px;color:#c9ccd1}
+.user b{color:#fff;font-weight:600}
+.user button{background:none;border:1px solid #3a3d42;color:#eceef0;border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;font-size:12px}
+.user button:hover{border-color:#eceef0}
 .err{background:var(--down);color:#fff;padding:12px 16px;border-radius:8px;margin-top:16px}
 .loading{opacity:.5;pointer-events:none}
 footer{padding:30px 0;color:var(--mute);font-size:12px}
@@ -143,6 +150,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
     <div class="fig1"><small>Realized profit after tax</small><b id="hProfit">$0</b></div>
     <div class="fig1"><small>USD/ILS now</small><b id="hFx">...</b></div>
   </div>
+  <div class="user" id="userBox" hidden><span>Signed in as <b id="userName"></b></span><button id="logoutBtn">Log out</button></div>
 </div></header>
 <div class="wrap">
 <nav id="tabs">
@@ -248,14 +256,23 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
     <div class="msg" id="sMsg"></div>
   </div>
 </section>
-<div id="lock" hidden style="position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px">
-  <form id="lockForm" class="panel" style="width:min(360px,100%)">
-    <div class="brand" style="margin-bottom:12px"><i></i>Paper Trader</div>
-    <label class="f" for="lockPw">Password</label>
-    <input id="lockPw" class="inp" type="password" autocomplete="current-password">
-    <button class="btn" style="margin-top:12px">Open</button>
-    <div class="msg down" id="lockMsg"></div>
-  </form>
+<div id="auth" hidden>
+  <div class="authcard panel">
+    <div class="brand" style="margin-bottom:6px"><i></i>Paper Trader</div>
+    <p class="mute small" style="margin:0 0 14px">Practice trading stocks with virtual money. Each account has its own portfolio.</p>
+    <div class="seg" id="authSeg"><button type="button" data-m="login" class="on">Log in</button><button type="button" data-m="signup">Create account</button></div>
+    <form id="authForm">
+      <label class="f" for="auUser">Username</label>
+      <input id="auUser" class="inp" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label class="f" for="auPass">Password</label>
+      <input id="auPass" class="inp" type="password" autocomplete="current-password" required>
+      <label class="f" for="auPass2" id="auPass2L" hidden>Repeat password</label>
+      <input id="auPass2" class="inp" type="password" autocomplete="new-password" hidden>
+      <p class="small mute" id="auHint" hidden style="margin:8px 0 0">At least 8 characters. Your password is stored scrambled (hashed), never as plain text.</p>
+      <button class="btn" id="auGo" style="margin-top:14px">Log in</button>
+      <div class="msg down" id="auMsg"></div>
+    </form>
+  </div>
 </div>
 <footer id="foot">Virtual money only, not financial advice.</footer>
 </div>
@@ -278,37 +295,72 @@ const round = (n, d=6) => Math.round(n * 10**d) / 10**d;
 
 /* ---------- state ---------- */
 const DEFAULT = () => ({v:1, settings:{tax:25, fee:0, start:10000}, cash:10000, lots:{}, trades:[], names:{}, watch:['AAPL','MSFT','NVDA','TEVA','CHKP','SPY'], last:'AAPL'});
-let S = DEFAULT(), webMode = false;
-const keyGet = () => { try { return localStorage.getItem('papertrader-key') || ''; } catch(e) { return ''; } };
-const hdr = () => ({'Content-Type':'application/json', 'X-App-Key': keyGet()});
-function askPassword(){
+let S = DEFAULT(), webMode = false, accounts = false, me = null;
+const cacheKey = () => me ? 'papertrader:' + me : 'papertrader';
+const JSONH = {'Content-Type':'application/json'};
+let saveTimer;
+function save(){
+  try { localStorage.setItem(cacheKey(), JSON.stringify(S)); } catch(e) {}
+  clearTimeout(saveTimer);
+  if (webMode) return;
+  saveTimer = setTimeout(async () => {
+    try {
+      const r = await fetch('/api/state', {method:'POST', headers: JSONH, body: JSON.stringify(S)});
+      if (r.status === 401 && accounts) location.reload();
+    } catch(e) {}
+  }, 300);
+}
+function authScreen(){
   return new Promise(resolve => {
-    $('#lock').hidden = false; $('#lockPw').focus();
-    $('#lockForm').onsubmit = async e => {
+    let mode = 'login';
+    const setMode = m => {
+      mode = m;
+      $('#authSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+      const su = m === 'signup';
+      $('#auPass2').hidden = $('#auPass2L').hidden = $('#auHint').hidden = !su;
+      $('#auPass').autocomplete = su ? 'new-password' : 'current-password';
+      $('#auGo').textContent = su ? 'Create account' : 'Log in';
+      $('#auMsg').textContent = '';
+    };
+    $('#authSeg').onclick = e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); };
+    $('#auth').hidden = false; $('#auUser').focus();
+    $('#authForm').onsubmit = async e => {
       e.preventDefault();
-      try { localStorage.setItem('papertrader-key', $('#lockPw').value); } catch(err) {}
-      const r = await fetch('/api/state', {headers: hdr()});
-      if (r.status === 401) { $('#lockMsg').textContent = 'Wrong password, try again.'; return; }
-      $('#lock').hidden = true; resolve(await r.json());
+      const username = $('#auUser').value.trim(), password = $('#auPass').value;
+      if (mode === 'signup' && password !== $('#auPass2').value) { $('#auMsg').textContent = 'The two passwords are different.'; return; }
+      const body = {username, password};
+      if (mode === 'signup') {
+        // carry over trades made on this device before signing up
+        try { const g = JSON.parse(localStorage.getItem('papertrader')); if (g && g.settings && g.trades && g.trades.length) body.state = g; } catch(err) {}
+      }
+      $('#auGo').disabled = true; $('#auMsg').textContent = '';
+      try {
+        const r = await fetch('/api/' + mode, {method:'POST', headers: JSONH, body: JSON.stringify(body)});
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) { $('#auMsg').textContent = j.error || 'Something went wrong. Try again.'; return; }
+        $('#auth').hidden = true; $('#auPass').value = $('#auPass2').value = '';
+        resolve(j.username);
+      } catch(err) { $('#auMsg').textContent = 'No connection. Try again.'; }
+      finally { $('#auGo').disabled = false; }
     };
   });
 }
-let saveTimer;
-function save(){
-  try { localStorage.setItem('papertrader', JSON.stringify(S)); } catch(e) {}
-  clearTimeout(saveTimer);
-  if (!webMode) saveTimer = setTimeout(() => fetch('/api/state', {method:'POST', headers: hdr(), body: JSON.stringify(S)}).catch(()=>{}), 300);
-}
 async function load(){
-  let d = null;
-  try {
-    const r = await fetch('/api/state', {headers: hdr()});
-    d = r.status === 401 ? await askPassword() : await r.json();
-    if (d && d._mode === 'browser') { webMode = true; d = null; }
-  } catch(e) {}
-  if (!d || !d.settings) { try { d = JSON.parse(localStorage.getItem('papertrader')); } catch(e) {} }
+  let d = null, info = null;
+  try { const r = await fetch('/api/me'); if (r.ok) info = await r.json(); } catch(e) {}
+  if (info && info._mode === 'browser') webMode = true;
+  else if (info && info.accounts) {
+    accounts = true; me = info.username || await authScreen();
+    $('#userName').textContent = me; $('#userBox').hidden = false;
+  }
+  if (!webMode) { try { const r = await fetch('/api/state'); if (r.ok) d = await r.json(); } catch(e) {} }
+  if (!d || !d.settings) { try { d = JSON.parse(localStorage.getItem(cacheKey())); } catch(e) {} }
   if (d && d.settings) S = Object.assign(DEFAULT(), d);
 }
+$('#logoutBtn').addEventListener('click', async () => {
+  try { await fetch('/api/logout', {method:'POST', headers: JSONH, body:'{}'}); } catch(e) {}
+  location.reload();
+});
 
 /* ---------- data ---------- */
 const cache = new Map();
@@ -596,7 +648,7 @@ $('#ranges').addEventListener('click', e => { const b = e.target.closest('button
 /* ---------- trading ---------- */
 let pending = null, tSeq = 0, doneMsg = '';
 $('#tDate').value = today(); $('#tDate').max = today();
-document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { side = b.dataset.side; document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on', x===b)); $('#tGo').className = 'btn ' + side; updateTrade(); }));
+document.querySelectorAll('#tradeBox .seg button').forEach(b => b.addEventListener('click', () => { side = b.dataset.side; document.querySelectorAll('#tradeBox .seg button').forEach(x=>x.classList.toggle('on', x===b)); $('#tGo').className = 'btn ' + side; updateTrade(); }));
 $('#sellAll').addEventListener('click', e => { e.preventDefault(); if (!cur) return; $('#tMode').value = 'qty'; $('#tAmtL').textContent = 'Shares'; $('#tAmt').value = held(cur.sym); updateTrade(); });
 $('#tMode').addEventListener('change', () => { $('#tAmtL').textContent = $('#tMode').value==='qty' ? 'Shares' : 'Amount in $'; $('#tAmt').value = $('#tMode').value==='qty' ? 1 : 1000; updateTrade(); });
 ['input','change'].forEach(ev => { $('#tAmt').addEventListener(ev, updateTrade); $('#tDate').addEventListener(ev, updateTrade); });
@@ -743,7 +795,7 @@ $('#tabs').addEventListener('click', e => { const b = e.target.closest('button')
 
 (async () => {
   await load();
-  if (!webMode && location.hostname !== 'localhost') $('#bkNote').textContent = 'Your trades are saved in your online database and show up on any device. You can also download a backup.';
+  if (accounts) $('#bkNote').textContent = 'Your trades are saved to your account and show up on any device you log in from. You can also download a backup.';
   if (webMode) { $('#bkNote').textContent = 'Your trades are saved in this browser. Download a backup now and then, and restore it to use another device or browser.'; }
   else if (location.hostname === 'localhost') $('#foot').textContent = 'Paper Trader runs on your computer. Keep the "Paper Trader" black window open while you use it. Virtual money only, not financial advice.';
   renderHeader(); renderWatch();
