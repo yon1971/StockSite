@@ -217,7 +217,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
 <body>
 <header><div class="wrap">
   <div class="toprow">
-    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v2.5</span></div>
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v2.6</span></div>
     <div class="user" id="userBox" hidden><span><span class="sia">Signed in as </span><b id="userName"></b></span><button id="logoutBtn">Log out</button></div>
   </div>
   <div class="hrow">
@@ -397,7 +397,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
   </div>
 </div>
 <div id="toast" hidden></div>
-<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 2.5 (30 Nov 2026).</span></footer>
+<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 2.6 (30 Nov 2026).</span></footer>
 </div>
 
 <script>
@@ -527,7 +527,9 @@ async function fxRate(date){
 const dayPrev = d => d.candles.length>1 ? d.candles[d.candles.length-2].close : (d.meta.regularMarketPreviousClose ?? d.meta.previousClose ?? d.meta.chartPreviousClose);
 // the close the day before yesterday, to show how much it moved yesterday
 const dayPrev2 = d => d.candles.length>2 ? d.candles[d.candles.length-3].close : null;
-async function quote(sym){ const d = await chart(sym, '5d'); return Object.assign({}, d.meta, {dayPrev: dayPrev(d), dayPrev2: dayPrev2(d)}); }
+const dayPrevDate = d => d.candles.length>1 ? d.candles[d.candles.length-2].time : null;
+const fDay = t => t ? new Date(t+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}) : '';
+async function quote(sym){ const d = await chart(sym, '5d'); return Object.assign({}, d.meta, {dayPrev: dayPrev(d), dayPrev2: dayPrev2(d), dayPrevDate: dayPrevDate(d)}); }
 
 /* ---------- portfolio maths ---------- */
 const held = sym => (S.lots[sym]||[]).reduce((a,l)=>a+l.qty,0);
@@ -541,7 +543,7 @@ function realized(){
 const prices = {};
 async function refreshPrices(){
   const syms = Object.keys(S.lots).filter(s => held(s) > 1e-9);
-  await Promise.all(syms.map(async s => { try { const m = await quote(s); prices[s] = {p:m.regularMarketPrice, prev:m.dayPrev, prev2:m.dayPrev2}; } catch(e) {} }));
+  await Promise.all(syms.map(async s => { try { const m = await quote(s); prices[s] = {p:m.regularMarketPrice, prev:m.dayPrev, prev2:m.dayPrev2, prevDate:m.dayPrevDate}; } catch(e) {} }));
   try { await fxRate(); } catch(e) {}
 }
 function holdingsValue(){ return Object.keys(S.lots).reduce((a,s)=>a + held(s)*(prices[s]?.p ?? avgCost(s)),0); }
@@ -694,7 +696,7 @@ async function research(sym){
     cur = {sym, name, meta:m, daily:d.candles, sum};
     const A = cur.A = analyze(d.candles, m, sum);
     const prevClose = dayPrev(d);
-    prices[sym] = {p:A.last, prev:prevClose, prev2:dayPrev2(d)};
+    prices[sym] = {p:A.last, prev:prevClose, prev2:dayPrev2(d), prevDate:dayPrevDate(d)};
     const chg = A.last - prevClose;
     $('#sName').textContent = name;
     $('#sPrice').textContent = fUSD(A.last);
@@ -1162,7 +1164,7 @@ async function renderPortfolio(fetchPrices){
     const q = held(s), L = S.lots[s], cost = L.reduce((a,l)=>a+l.qty*l.price,0), costI = L.reduce((a,l)=>a+l.qty*l.price*l.rate,0);
     const p = prices[s]?.p, val = p!=null ? q*p : cost, valI = rate ? val*rate : null, day = p!=null && prices[s].prev ? p/prices[s].prev-1 : null, yday = prices[s]?.prev && prices[s].prev2 ? prices[s].prev/prices[s].prev2-1 : null;
     tv += val; tc += cost; tcI += costI; tvI += valI ?? costI;
-    return {s, q, cost, costI, p, val, valI, day, yday};
+    return {s, q, cost, costI, p, val, valI, day, yday, ydate: prices[s]?.prevDate};
   }).sort((a,b)=>b.val-a.val);
   const r = realized(), uU = tv-tc, uI = tvI-tcI, tr = S.settings.tax/100;
   const net = S.cash + tv, startAll = (S.cashLog&&S.cashLog.length) ? S.cashLog.reduce((x,c)=>x+c.usd,0) : S.settings.start + (S.deposits||0);
@@ -1174,8 +1176,8 @@ async function renderPortfolio(fetchPrices){
     ['Unrealized (still held)', signed(uU, fUSD), `${signed(uI, fILS)} · after tax ${fUSD(uU - Math.max(0,uU)*tr)}`]
   ].map(([a,b,c])=>`<div class="tot"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('');
   $('#alloc').innerHTML = rows.map((x,i)=>`<i title="${esc(x.s)}" style="width:${x.val/(tv+S.cash)*100}%;background:${COLORS[i%COLORS.length]}"></i>`).join('') + `<i title="Cash" style="width:${S.cash/(tv+S.cash||1)*100}%;background:var(--line)"></i>`;
-  $('#pTable').innerHTML = rows.length ? `<thead><tr><th>Stock</th><th class="n">Shares</th><th class="n">Avg cost</th><th class="n">Price</th><th class="n">Yesterday</th><th class="n">Today</th><th class="n">Value</th><th class="n">Profit $</th><th class="n">Profit ₪</th><th class="n">% of account</th></tr></thead><tbody>` +
-    rows.map((x,i)=>`<tr><td><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${COLORS[i%COLORS.length]};margin-right:6px"></i><a data-s="${esc(x.s)}">${esc(x.s)}</a> <span class="mute small">${esc((S.names[x.s]||'').slice(0,22))}</span></td><td class="n">${fNum(x.q,4)}</td><td class="n">${fUSD(x.cost/x.q)}</td><td class="n">${x.p!=null?fUSD(x.p):'-'}</td><td class="n ${x.yday==null?'mute':sign(x.yday)}">${x.yday==null?'-':fPct(x.yday,2)}</td><td class="n ${sign(x.day)}">${fPct(x.day,2)}</td><td class="n">${fUSD(x.val)}</td><td class="n">${signed(x.val-x.cost, fUSD)} <span class="small ${sign(x.val-x.cost)}">${fPct((x.val-x.cost)/x.cost)}</span></td><td class="n">${x.valI!=null?signed(x.valI-x.costI, fILS):'-'}</td><td class="n">${((x.val/(net||1))*100).toFixed(1)}%</td></tr>`).join('') + '</tbody>'
+  $('#pTable').innerHTML = rows.length ? `<thead><tr><th>Stock</th><th class="n">Shares</th><th class="n">Avg cost</th><th class="n">Price</th><th class="n" title="The change on the last trading day before the latest one (weekends and holidays are skipped)">Prev. day</th><th class="n">Today</th><th class="n">Value</th><th class="n">Profit $</th><th class="n">Profit ₪</th><th class="n">% of account</th></tr></thead><tbody>` +
+    rows.map((x,i)=>`<tr><td><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${COLORS[i%COLORS.length]};margin-right:6px"></i><a data-s="${esc(x.s)}">${esc(x.s)}</a> <span class="mute small">${esc((S.names[x.s]||'').slice(0,22))}</span></td><td class="n">${fNum(x.q,4)}</td><td class="n">${fUSD(x.cost/x.q)}</td><td class="n">${x.p!=null?fUSD(x.p):'-'}</td><td class="n ${x.yday==null?'mute':sign(x.yday)}" title="${x.ydate?'Change on '+esc(fDay(x.ydate)):''}">${x.yday==null?'-':fPct(x.yday,2)}</td><td class="n ${sign(x.day)}">${fPct(x.day,2)}</td><td class="n">${fUSD(x.val)}</td><td class="n">${signed(x.val-x.cost, fUSD)} <span class="small ${sign(x.val-x.cost)}">${fPct((x.val-x.cost)/x.cost)}</span></td><td class="n">${x.valI!=null?signed(x.valI-x.costI, fILS):'-'}</td><td class="n">${((x.val/(net||1))*100).toFixed(1)}%</td></tr>`).join('') + '</tbody>'
     : '<tr><td class="empty">No stocks yet. Search for a stock on the Research tab and buy some virtual shares.</td></tr>';
   const by = {}; S.trades.filter(t=>t.type==='sell').forEach(t => { const b = by[t.symbol] ||= {n:0, u:0, i:0, au:0, ai:0, proceeds:0}; b.n++; b.u+=t.profitUsd; b.i+=t.profitIls; b.au+=t.afterTaxUsd; b.ai+=t.afterTaxIls; b.proceeds+=t.usd; });
   const bk = Object.keys(by).sort((a,b)=>by[b].u-by[a].u);
@@ -1268,7 +1270,7 @@ $('#tabs').addEventListener('click', e => { const b = e.target.closest('button')
   checkOrders();
   setTimeout(() => loadPicks(false), 1500);
   refreshPrices().then(()=>{ renderHeader(); renderWatch(); });
-  Promise.all(S.watch.map(s => quote(s).then(m => prices[s] = prices[s] || {p:m.regularMarketPrice, prev:m.dayPrev, prev2:m.dayPrev2}).catch(()=>{}))).then(renderWatch);
+  Promise.all(S.watch.map(s => quote(s).then(m => prices[s] = prices[s] || {p:m.regularMarketPrice, prev:m.dayPrev, prev2:m.dayPrev2, prevDate:m.dayPrevDate}).catch(()=>{}))).then(renderWatch);
 })();
 }
 </script>
