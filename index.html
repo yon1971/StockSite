@@ -133,6 +133,20 @@ td a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
 .user b{color:#fff;font-weight:600}
 .user button{background:none;border:1px solid #3a3d42;color:#eceef0;border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;font-size:12px}
 .user button:hover{border-color:#eceef0}
+.explain{background:var(--soft);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:13.5px;line-height:1.5}
+.explain b{font-weight:600}
+.hint{font-size:12.5px;color:var(--mute);margin:6px 0 0;line-height:1.45}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px}
+.guide{margin-top:14px;font-size:13.5px}
+.guide summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.guide h3{margin:12px 0 4px}
+.guide p{margin:4px 0 8px;line-height:1.5}
+.guide .gt{font-weight:600;display:block;margin-top:8px}
+#ordersList table td,#pOrders td{white-space:normal}
+#toast{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:60;max-width:min(420px,calc(100vw - 32px));background:#111214;color:#eceef0;border-radius:10px;padding:14px 40px 14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.45}
+#toast div+div{margin-top:6px}
+#toast button{position:absolute;top:6px;right:8px;background:none;border:0;color:#eceef0;font-size:20px;cursor:pointer}
 .err{background:var(--down);color:#fff;padding:12px 16px;border-radius:8px;margin-top:16px}
 .loading{opacity:.5;pointer-events:none}
 footer{padding:30px 0;color:var(--mute);font-size:12px}
@@ -194,16 +208,44 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
         <div class="verdict" id="verdict"><div class="v">Analyzing...</div></div>
         <div class="panel" id="tradeBox">
           <div class="seg"><button class="buy on" data-side="buy">Buy</button><button class="sell" data-side="sell">Sell</button></div>
+          <label class="f" for="tType">Order type</label>
+          <select id="tType" class="inp"></select>
+          <div class="explain" id="tExplain"></div>
           <div class="row2">
             <div><label class="f" for="tMode">Order by</label>
               <select id="tMode" class="inp"><option value="qty">Shares</option><option value="usd">Dollar amount</option></select></div>
-            <div><label class="f" for="tAmt"><span id="tAmtL">Shares</span> <a href="#" id="sellAll" hidden style="float:right;color:var(--down)">Sell all</a></label><input id="tAmt" class="inp" type="number" min="0" step="any" value="1"></div>
+            <div><label class="f" for="tAmt"><span id="tAmtL">Shares</span> <a href="#" id="sellAll" hidden style="float:right;color:var(--down)">All</a></label><input id="tAmt" class="inp" type="number" min="0" step="any" value="1"></div>
           </div>
-          <label class="f" for="tDate">Trade date (past dates use that day's closing price and exchange rate)</label>
-          <input id="tDate" class="inp" type="date">
+          <div class="row2" id="tPrices" hidden>
+            <div id="wStop"><label class="f" for="tStop" id="tStopL">Stop price ($)</label><input id="tStop" class="inp" type="number" min="0" step="0.01"></div>
+            <div id="wLimit"><label class="f" for="tLimit" id="tLimitL">Limit price ($)</label><input id="tLimit" class="inp" type="number" min="0" step="0.01"></div>
+            <div id="wTrail"><label class="f" for="tTrail">Trail by (%)</label><input id="tTrail" class="inp" type="number" min="0.1" max="90" step="0.5"></div>
+          </div>
+          <div id="wTif" hidden>
+            <label class="f" for="tTif">How long the order stays open</label>
+            <select id="tTif" class="inp"><option value="gtc">Until it happens or I cancel (GTC)</option><option value="day">Today only (Day)</option></select>
+            <p class="hint" id="tifExplain"></p>
+          </div>
+          <div id="wBracket">
+            <label class="chk"><input type="checkbox" id="tBracket"> Also set a take-profit and a stop-loss</label>
+            <div class="row2" id="bracketFields" hidden>
+              <div><label class="f" for="tTp">Take profit at ($)</label><input id="tTp" class="inp" type="number" min="0" step="0.01"></div>
+              <div><label class="f" for="tSl">Stop-loss at ($)</label><input id="tSl" class="inp" type="number" min="0" step="0.01"></div>
+            </div>
+            <p class="hint">After you buy, two automatic sell orders wait: one sells for a profit if the price climbs to your take-profit, the other sells to stop the loss if it falls to your stop-loss. When one happens, the other cancels itself.</p>
+          </div>
+          <div id="wDate">
+            <label class="f" for="tDate">Trade date (past dates use that day's closing price and exchange rate)</label>
+            <input id="tDate" class="inp" type="date">
+          </div>
           <div class="summ" id="tSumm"></div>
           <button class="btn buy" id="tGo">Buy</button>
           <div class="msg" id="tMsg"></div>
+          <details class="guide"><summary>All order types explained simply</summary><div id="guide"></div></details>
+        </div>
+        <div class="panel" id="ordersBox" hidden>
+          <h2>Your waiting orders for this stock</h2>
+          <div class="scroll" id="ordersList"></div>
         </div>
       </div>
     </div>
@@ -226,6 +268,12 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><h2 style="margin:0">Holdings</h2><button class="btn2 small" id="pRefresh" style="margin-left:auto">Refresh prices</button></div>
     <div class="alloc" id="alloc" style="margin-top:12px"></div>
     <div class="scroll"><table id="pTable"></table></div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <h2>Open orders</h2>
+    <p class="hint" style="margin:-6px 0 10px">Waiting orders happen automatically when the price is reached. They are checked every minute while the site is open, and each time you open it, using every day's high and low, so they also happen while you are away.</p>
+    <div class="scroll"><table id="pOrders"></table></div>
+    <div id="pOrderLog" style="margin-top:10px"></div>
   </div>
   <div class="panel" style="margin-top:16px">
     <h2>Profit by stock (closed trades)</h2>
@@ -274,6 +322,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
     </form>
   </div>
 </div>
+<div id="toast" hidden></div>
 <footer id="foot">Virtual money only, not financial advice.</footer>
 </div>
 
@@ -294,7 +343,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7
 const round = (n, d=6) => Math.round(n * 10**d) / 10**d;
 
 /* ---------- state ---------- */
-const DEFAULT = () => ({v:1, settings:{tax:25, fee:0, start:10000}, cash:10000, lots:{}, trades:[], names:{}, watch:['AAPL','MSFT','NVDA','TEVA','CHKP','SPY'], last:'AAPL'});
+const DEFAULT = () => ({v:1, settings:{tax:25, fee:0, start:10000}, cash:10000, lots:{}, trades:[], orders:[], names:{}, watch:['AAPL','MSFT','NVDA','TEVA','CHKP','SPY'], last:'AAPL'});
 let S = DEFAULT(), webMode = false, accounts = false, me = null;
 const cacheKey = () => me ? 'papertrader:' + me : 'papertrader';
 const JSONH = {'Content-Type':'application/json'};
@@ -426,7 +475,7 @@ function renderHeader(){
 }
 
 /* ---------- research ---------- */
-let cur = null, range = '6mo', lwChart = null, side = 'buy';
+let cur = null, range = '6mo', lwChart = null, side = 'buy', lastPrefill = null;
 const sma = (a, n, i) => { if (i < n-1) return null; let s=0; for (let k=i-n+1;k<=i;k++) s+=a[k]; return s/n; };
 function rsi(cl, n=14){
   if (cl.length < n+1) return null; let g=0,l=0;
@@ -565,7 +614,8 @@ async function research(sym){
     $('#about').innerHTML = ap ? `<p style="margin:0 0 8px;color:var(--ink)"><b>${esc(ap.sector||'')}</b>${ap.industry?' · '+esc(ap.industry):''}${ap.country?' · '+esc(ap.country):''}${ap.fullTimeEmployees?' · '+fNum(ap.fullTimeEmployees,0)+' employees':''}</p><p style="margin:0">${esc((ap.longBusinessSummary||'').slice(0,900))}${(ap.longBusinessSummary||'').length>900?'...':''}</p>` : 'No company description available.';
     $('#news').innerHTML = news.length ? news.slice(0,6).map(n=>`<a href="${/^https:\/\//.test(n.link)?esc(n.link):'#'}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><span class="small mute">${esc(n.publisher||'')} · ${n.providerPublishTime?new Date(n.providerPublishTime*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''}</span></a>`).join('') : '<div class="mute">No recent news found.</div>';
     $('#starBtn').textContent = S.watch.includes(sym) ? '★ On watchlist' : '+ Watchlist';
-    showRange(); renderWatch(); updateTrade();
+    if (lastPrefill !== sym) { prefillPrices(); lastPrefill = sym; }
+    layoutTrade(); showRange(); renderWatch(); renderOrders(); updateTrade();
   } catch(e) {
     $('#rErr').innerHTML = `<div class="err">Could not load ${esc(sym)}: ${esc(e.message)}. Check the ticker${webMode?'':', and that the "Paper Trader" window is still open'}.</div>`;
   } finally { $('#research').classList.remove('loading'); }
@@ -647,75 +697,332 @@ $('#ranges').addEventListener('click', e => { const b = e.target.closest('button
 
 /* ---------- trading ---------- */
 let pending = null, tSeq = 0, doneMsg = '';
-$('#tDate').value = today(); $('#tDate').max = today();
-document.querySelectorAll('#tradeBox .seg button').forEach(b => b.addEventListener('click', () => { side = b.dataset.side; document.querySelectorAll('#tradeBox .seg button').forEach(x=>x.classList.toggle('on', x===b)); $('#tGo').className = 'btn ' + side; updateTrade(); }));
-$('#sellAll').addEventListener('click', e => { e.preventDefault(); if (!cur) return; $('#tMode').value = 'qty'; $('#tAmtL').textContent = 'Shares'; $('#tAmt').value = held(cur.sym); updateTrade(); });
+const TYPE_NAMES = {buy:{market:'Market', limit:'Limit', stop:'Stop', stoplimit:'Stop-limit', trail:'Trailing stop'}, sell:{market:'Market', limit:'Limit (take profit)', stop:'Stop-loss', stoplimit:'Stop-limit', trail:'Trailing stop'}};
+const typeName = (side, type) => TYPE_NAMES[side]?.[type] || type;
+const money = n => fUSD(n);
+function explainType(side, type, P){
+  const p = x => money(P*x);
+  if (side === 'buy') return {
+    market: `<b>Buy right now</b> at the current price (about ${money(P)}). The fastest and simplest choice. If the price is jumping around, you may pay a few cents more or less than what you see.`,
+    limit: `<b>Buy only if the price drops to your price, or lower.</b> You choose the most you are willing to pay. Example: the price is ${money(P)}. Put a limit of ${p(.97)}, and the order waits. If the stock falls to ${p(.97)}, you buy. If it never gets that low, nothing happens and you keep your cash.`,
+    stop: `<b>Buy only once the price climbs up to your price.</b> People use this to jump in when a stock starts rising. Example: the price is ${money(P)}. Put a stop of ${p(1.03)}. If the stock rises to ${p(1.03)}, you buy. If it doesn't, nothing happens.`,
+    stoplimit: `<b>Like a stop buy, but with a maximum price.</b> When the price climbs to your stop price, the order "wakes up", but it only buys at your limit price or lower. Example: stop ${p(1.03)}, limit ${p(1.04)}. It buys once the price reaches ${p(1.03)}, but never pays more than ${p(1.04)}. Protects you from paying too much in a sudden jump, but it might not happen at all.`,
+    trail: `<b>Buy when the stock bounces back up after a drop.</b> The order follows the price down and remembers the lowest point. It buys once the price rises by your percent from that low. Example with 5%: the stock slides from ${money(P)} to ${p(.9)}, then climbs back. You buy at about ${p(.945)}, which is 5% above the low.`
+  }[type];
+  return {
+    market: `<b>Sell right now</b> at the current price (about ${money(P)}). The fastest and simplest choice.`,
+    limit: `<b>Sell only if the price rises to your price, or higher.</b> Use it to grab a profit at a target. Example: the price is ${money(P)}. Put a limit of ${p(1.1)}. If the stock climbs to ${p(1.1)}, you sell and take the profit. If it doesn't get there, you keep the shares.`,
+    stop: `<b>A safety net. Sells automatically if the price falls to your price.</b> It limits how much you can lose. Example: the price is ${money(P)}. Put a stop-loss at ${p(.93)}. If the stock drops to ${p(.93)}, it sells, so you lose about 7% and no more. In a sudden crash it can sell a little below your price.`,
+    stoplimit: `<b>A stop-loss with a lowest price.</b> When the price falls to your stop price, it tries to sell, but never below your limit price. Example: stop ${p(.93)}, limit ${p(.92)}. You won't sell at a panic price, but if the stock drops straight past ${p(.92)}, it won't sell and you keep holding.`,
+    trail: `<b>A stop-loss that moves up with the price.</b> It remembers the highest price since you set it, and sells if the price falls by your percent from that high. Example with 10%: the stock rises from ${money(P)} to ${p(1.3)}, so the safety net moves up to ${p(1.17)}. If it then falls to ${p(1.17)}, you sell and keep most of the gain.`
+  }[type];
+}
+const TIF_TEXT = {day:'Cancels itself at the end of today if the price was not reached.', gtc:'Stays open until it happens or you cancel it (up to 90 days).'};
+
+function fillTypeOptions(){
+  const sel = $('#tType'), prev = sel.value || 'market';
+  sel.innerHTML = Object.entries(TYPE_NAMES[side]).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  sel.value = TYPE_NAMES[side][prev] ? prev : 'market';
+}
+function prefillPrices(){
+  if (!cur) return;
+  const P = cur.A.last, t = $('#tType').value, r2 = x => (Math.round(P*x*100)/100).toFixed(2);
+  if (side === 'buy') {
+    $('#tLimit').value = t === 'stoplimit' ? r2(1.04) : r2(.97);
+    $('#tStop').value = r2(1.03); $('#tTrail').value = 5;
+    $('#tTp').value = r2(1.10); $('#tSl').value = r2(.93);
+  } else {
+    $('#tLimit').value = t === 'stoplimit' ? r2(.92) : r2(1.10);
+    $('#tStop').value = r2(.93); $('#tTrail').value = 10;
+  }
+}
+function layoutTrade(){
+  const t = $('#tType').value, mk = t === 'market';
+  $('#wLimit').hidden = !(t === 'limit' || t === 'stoplimit');
+  $('#wStop').hidden = !(t === 'stop' || t === 'stoplimit');
+  $('#wTrail').hidden = t !== 'trail';
+  $('#tPrices').hidden = mk;
+  $('#wTif').hidden = mk;
+  $('#wDate').hidden = !mk;
+  $('#wBracket').hidden = !(side === 'buy' && (mk || t === 'limit' || t === 'stop'));
+  $('#bracketFields').hidden = !$('#tBracket').checked || $('#wBracket').hidden;
+  $('#tLimitL').textContent = t === 'stoplimit' ? (side==='buy' ? 'Limit: pay at most ($)' : 'Limit: sell for at least ($)') : (side==='buy' ? 'Buy at this price or lower ($)' : 'Sell at this price or higher ($)');
+  $('#tStopL').textContent = t === 'stoplimit' ? 'Stop: wakes up at ($)' : (side==='buy' ? 'Buy when price rises to ($)' : 'Sell if price falls to ($)');
+  $('#tifExplain').textContent = TIF_TEXT[$('#tTif').value];
+  if (cur) $('#tExplain').innerHTML = explainType(side, t, cur.A.last);
+}
+document.querySelectorAll('#tradeBox .seg button').forEach(b => b.addEventListener('click', () => {
+  side = b.dataset.side; document.querySelectorAll('#tradeBox .seg button').forEach(x=>x.classList.toggle('on', x===b));
+  $('#tGo').className = 'btn ' + side; fillTypeOptions(); prefillPrices(); layoutTrade(); updateTrade();
+}));
+$('#tType').addEventListener('change', () => { prefillPrices(); layoutTrade(); updateTrade(); });
+$('#tTif').addEventListener('change', () => { layoutTrade(); });
+$('#tBracket').addEventListener('change', () => { layoutTrade(); updateTrade(); });
+$('#sellAll').addEventListener('click', e => { e.preventDefault(); if (!cur) return; $('#tMode').value = 'qty'; $('#tAmtL').textContent = 'Shares'; $('#tAmt').value = availShares(cur.sym); updateTrade(); });
 $('#tMode').addEventListener('change', () => { $('#tAmtL').textContent = $('#tMode').value==='qty' ? 'Shares' : 'Amount in $'; $('#tAmt').value = $('#tMode').value==='qty' ? 1 : 1000; updateTrade(); });
-['input','change'].forEach(ev => { $('#tAmt').addEventListener(ev, updateTrade); $('#tDate').addEventListener(ev, updateTrade); });
+['tAmt','tDate','tLimit','tStop','tTrail','tTp','tSl'].forEach(id => ['input','change'].forEach(ev => $('#'+id).addEventListener(ev, updateTrade)));
+$('#tDate').value = today(); $('#tDate').max = today();
+
 function fifoCost(sym, qty){
   let left = qty, cu = 0, ci = 0;
   for (const l of (S.lots[sym]||[])) { if (left <= 1e-9) break; const q = Math.min(l.qty, left); cu += q*l.price; ci += q*l.price*l.rate; left -= q; }
   return {cu, ci};
 }
+/* money and shares held back for open orders */
+const openOrders = () => (S.orders||[]).filter(o => o.status === 'open');
+function orderRefPrice(o){ return o.type === 'limit' || o.type === 'stoplimit' ? o.limit : o.type === 'stop' ? o.stop : (o.refPrice * (o.type === 'trail' && o.side === 'buy' ? 1 + o.trail/100 : 1)); }
+function reservedCash(){ return openOrders().filter(o=>o.side==='buy').reduce((a,o)=>a + o.qty*orderRefPrice(o) + (+S.settings.fee||0), 0); }
+function reservedShares(sym){
+  const groups = {};
+  openOrders().filter(o=>o.side==='sell' && o.sym===sym).forEach(o => { const g = o.oco || o.id; groups[g] = Math.max(groups[g]||0, o.qty); });
+  return Object.values(groups).reduce((a,b)=>a+b, 0);
+}
+const availCash = () => Math.max(0, S.cash - reservedCash());
+const availShares = sym => Math.max(0, round(held(sym) - reservedShares(sym), 6));
+
+function execTrade({sym, side, qty, px, date, rate, orderType = 'market', note = ''}){
+  const fee = +S.settings.fee || 0, gross = qty*px, usd = side==='buy' ? gross+fee : gross-fee, ils = usd*rate;
+  const base = {id:uid(), type:side, orderType, symbol:sym, name:S.names[sym]||sym, date, qty, price:px, rate, usd:round(usd,4), ils:round(ils,4), fee, note, at:new Date().toISOString()};
+  if (side === 'buy') {
+    S.cash = round(S.cash - usd, 4);
+    (S.lots[sym] ||= []).push({id:base.id, qty, price:usd/qty, rate, date});
+    S.lots[sym].sort((a,b)=>a.date<b.date?-1:1);
+    S.trades.push(base);
+  } else {
+    const {cu, ci} = fifoCost(sym, qty);
+    let left = qty; const L = S.lots[sym];
+    while (left > 1e-9 && L.length) { const q = Math.min(L[0].qty, left); L[0].qty = round(L[0].qty - q); left = round(left - q); if (L[0].qty <= 1e-9) L.shift(); }
+    if (!L.length) delete S.lots[sym];
+    S.cash = round(S.cash + usd, 4);
+    const tr = S.settings.tax/100, pU = usd - cu, pI = ils - ci;
+    S.trades.push(Object.assign(base, {costUsd:round(cu,4), costIls:round(ci,4), profitUsd:round(pU,4), profitIls:round(pI,4), taxRate:S.settings.tax, afterTaxUsd:round(pU-Math.max(0,pU)*tr,4), afterTaxIls:round(pI-Math.max(0,pI)*tr,4)}));
+  }
+  return base;
+}
+
+function readOrderForm(P){
+  const t = $('#tType').value, num = id => parseFloat($('#'+id).value);
+  const o = {type:t, limit:null, stop:null, trail:null};
+  if (t === 'limit' || t === 'stoplimit') o.limit = num('tLimit');
+  if (t === 'stop' || t === 'stoplimit') o.stop = num('tStop');
+  if (t === 'trail') o.trail = num('tTrail');
+  let why = '';
+  if ((o.limit !== null && !(o.limit > 0)) || (o.stop !== null && !(o.stop > 0))) why = 'Enter a price above $0.';
+  else if (o.trail !== null && !(o.trail > 0 && o.trail < 90)) why = 'Enter a percent between 0 and 90.';
+  else if (side === 'buy' && t === 'stop' && o.stop <= P) why = `A stop buy must be above today's price (${money(P)}), or it would buy right away. Use a market order for that.`;
+  else if (side === 'sell' && t === 'stop' && o.stop >= P) why = `A stop-loss must be below today's price (${money(P)}), or it would sell right away.`;
+  else if (t === 'stoplimit' && side === 'buy' && o.limit < o.stop) why = 'For a stop-limit buy, the limit (most you pay) should be at or above the stop price.';
+  else if (t === 'stoplimit' && side === 'sell' && o.limit > o.stop) why = 'For a stop-limit sell, the limit (lowest you accept) should be at or below the stop price.';
+  return {o, why};
+}
+
 async function updateTrade(){
   if (!cur) return;
-  const my = ++tSeq, sym = cur.sym, fee = +S.settings.fee || 0;
-  const date = $('#tDate').value || today();
-  $('#sellAll').hidden = side !== 'sell' || !held(sym);
-  $('#tGo').textContent = (side==='buy'?'Buy ':'Sell ') + sym; $('#tGo').disabled = true; $('#tMsg').textContent = '';
+  const my = ++tSeq, sym = cur.sym, fee = +S.settings.fee || 0, P = cur.A.last;
+  const t = $('#tType').value, mk = t === 'market';
+  const date = mk ? ($('#tDate').value || today()) : today();
+  $('#sellAll').hidden = side !== 'sell' || !availShares(sym);
+  $('#tGo').textContent = mk ? (side==='buy'?'Buy ':'Sell ') + sym + (date<today()?'':' now') : `Place ${typeName(side,t).toLowerCase()} ${side} order`;
+  $('#tGo').disabled = true; $('#tMsg').textContent = '';
   $('#tSumm').innerHTML = '<div><span class="mute">Getting price...</span><span></span></div>';
   try {
-    let px, pxDate = date;
-    if (date >= today()) px = cur.A.last; else { const r = await closeOn(sym, date); px = r.price; pxDate = r.date; }
-    const fx = await fxRate(date);
+    let px = P, pxDate = date;
+    if (mk && date < today()) { const r = await closeOn(sym, date); px = r.price; pxDate = r.date; }
+    const fx = await fxRate(mk ? date : today());
     if (my !== tSeq) return;
+    const {o, why: formWhy} = mk ? {o:{type:'market'}, why:''} : readOrderForm(P);
+    const est = mk ? px : (o.type === 'trail' ? (side==='buy' ? P*(1+(o.trail||0)/100) : P*(1-(o.trail||0)/100)) : (o.limit ?? o.stop) || P);
     const amt = +$('#tAmt').value || 0;
-    const qty = round($('#tMode').value==='qty' ? amt : (side==='buy' ? Math.max(0,amt-fee)/px : amt/px), 6);
-    const gross = qty*px, usd = side==='buy' ? gross+fee : gross-fee, ils = usd*fx.rate;
-    const rows = [['Price per share', fUSD(px) + (pxDate!==date?` (close ${pxDate})`:'')], ['Shares', fNum(qty,6)], ['USD/ILS rate', fx.rate.toFixed(4) + (fx.date!==date&&date<today()?` (${fx.date})`:'')]];
-    if (fee) rows.push(['Commission', fUSD(fee)]);
-    rows.push([side==='buy'?'You pay':'You receive', fUSD(usd)], ['In shekels', fILS(ils)]);
-    let ok = qty > 0, why = '';
-    if (side === 'buy') { if (usd > S.cash + 1e-6) { ok = false; why = `Not enough cash (you have ${fUSD(S.cash)}).`; } }
+    const qty = round($('#tMode').value==='qty' ? amt : (side==='buy' ? Math.max(0,amt-fee)/est : amt/est), 6);
+    const gross = qty*est, usd = side==='buy' ? gross+fee : gross-fee, ils = usd*fx.rate;
+    const rows = [];
+    if (mk) rows.push(['Price per share', money(px) + (pxDate!==date?` (close ${pxDate})`:'')]);
     else {
-      const h = held(sym);
-      if (qty > h + 1e-9) { ok = false; why = h ? `You only own ${fNum(h,6)} shares.` : `You don't own any ${sym}.`; }
-      else if (qty > 0) {
+      rows.push(['Price now', money(P)]);
+      if (o.stop) rows.push([t==='stoplimit'?'Wakes up at':(side==='buy'?'Buys when price rises to':'Sells if price falls to'), money(o.stop)]);
+      if (o.limit) rows.push([side==='buy'?'Pays at most':'Sells for at least', money(o.limit)]);
+      if (o.trail) rows.push([side==='buy'?'Buys after a bounce of':'Sells after a drop of', o.trail + '% ' + (side==='buy'?'from the low':'from the high')]);
+    }
+    rows.push(['Shares', fNum(qty,6)], ['USD/ILS rate', fx.rate.toFixed(4) + (mk && fx.date!==date && date<today()?` (${fx.date})`:'')]);
+    if (fee) rows.push(['Commission', money(fee)]);
+    rows.push([(mk?'':'About ') + (side==='buy'?'you pay':'you receive'), money(usd)], [(mk?'':'About ') + 'in shekels', fILS(ils)]);
+    let ok = qty > 0, why = formWhy;
+    if (why) ok = false;
+    if (side === 'buy') {
+      const cash = mk && date < today() ? S.cash : availCash();
+      if (ok && usd > cash + 1e-6) { ok = false; why = `Not enough free cash (you have ${money(cash)}${reservedCash()>0?' after money held for open orders':''}).`; }
+      if (ok && $('#tBracket').checked && !$('#wBracket').hidden) {
+        const tp = parseFloat($('#tTp').value), sl = parseFloat($('#tSl').value), ref = mk ? px : est;
+        if (!(tp > ref)) { ok = false; why = `Take-profit must be above the buy price (${money(ref)}).`; }
+        else if (!(sl > 0 && sl < ref)) { ok = false; why = `Stop-loss must be below the buy price (${money(ref)}).`; }
+        else rows.push(['Then sells for profit at', money(tp)], ['Or sells to limit loss at', money(sl)]);
+      }
+    } else {
+      const h = availShares(sym);
+      if (ok && qty > h + 1e-9) { ok = false; why = held(sym) ? `You can sell up to ${fNum(h,6)} shares${reservedShares(sym)?' (the rest are held for your open sell orders)':''}.` : `You don't own any ${sym}.`; }
+      else if (ok && qty > 0) {
         const first = (S.lots[sym]||[])[0];
-        if (first && date < first.date) { ok = false; why = `Sell date is before your first buy (${first.date}).`; }
+        if (mk && first && date < first.date) { ok = false; why = `Sell date is before your first buy (${first.date}).`; }
         const {cu, ci} = fifoCost(sym, qty), pU = usd - cu, pI = ils - ci, tr = S.settings.tax/100;
-        rows.push(['Profit', signed(pU, x=>fUSD(Math.abs(x)).replace('$', x<0?'-$':'$'))], ['Profit in shekels', signed(pI, x=>(x<0?'-':'')+fILS(Math.abs(x)))], [`After ${S.settings.tax}% tax`, `${fUSD(pU - Math.max(0,pU)*tr)} / ${fILS(pI - Math.max(0,pI)*tr)}`]);
+        rows.push([(mk?'':'About ')+'profit', signed(pU, x=>fUSD(Math.abs(x)).replace('$', x<0?'-$':'$'))], ['Profit in shekels', signed(pI, x=>(x<0?'-':'')+fILS(Math.abs(x)))], [`After ${S.settings.tax}% tax`, `${money(pU - Math.max(0,pU)*tr)} / ${fILS(pI - Math.max(0,pI)*tr)}`]);
       }
     }
     $('#tSumm').innerHTML = rows.map(([a,b])=>`<div><span class="mute">${a}</span><span>${b}</span></div>`).join('');
-    $('#tMsg').innerHTML = doneMsg || (why ? `<span class="down">${esc(why)}</span>` : (date<today() ? '<span class="mute">Recording a past trade at that day\'s closing price.</span>' : ''));
+    $('#tMsg').innerHTML = doneMsg || (why ? `<span class="down">${esc(why)}</span>` : (mk && date<today() ? '<span class="mute">Recording a past trade at that day\'s closing price.</span>' : ''));
     doneMsg = '';
     $('#tGo').disabled = !ok;
-    pending = ok ? {sym, side, qty, px, date:pxDate, rate:fx.rate, usd, ils, fee} : null;
+    pending = ok ? {sym, side, qty, px, date:pxDate, rate:fx.rate, usd, ils, o, mk} : null;
   } catch(e) { if (my === tSeq) { $('#tSumm').innerHTML = ''; $('#tMsg').innerHTML = `<span class="down">${esc(e.message)}</span>`; } }
 }
-$('#tGo').addEventListener('click', () => {
+
+function bracketFor(sym, qty, fromDate){
+  if (!$('#tBracket').checked || $('#wBracket').hidden) return null;
+  return {tp: parseFloat($('#tTp').value), sl: parseFloat($('#tSl').value)};
+}
+function addBracketOrders(sym, qty, date, br, P){
+  if (!br) return;
+  const g = uid(), base = {sym, side:'sell', qty, tif:'gtc', created:new Date().toISOString(), createdDate:date, refPrice:P, status:'open', oco:g};
+  S.orders.push(Object.assign({id:uid(), type:'limit', limit:br.tp, stop:null, trail:null, note:'Take-profit'}, base));
+  S.orders.push(Object.assign({id:uid(), type:'stop', stop:br.sl, limit:null, trail:null, note:'Stop-loss'}, base));
+}
+
+$('#tGo').addEventListener('click', async () => {
   const p = pending; if (!p) return;
-  const base = {id:uid(), type:p.side, symbol:p.sym, name:S.names[p.sym]||p.sym, date:p.date, qty:p.qty, price:p.px, rate:p.rate, usd:round(p.usd,4), ils:round(p.ils,4), fee:p.fee, at:new Date().toISOString()};
-  if (p.side === 'buy') {
-    S.cash = round(S.cash - p.usd, 4);
-    (S.lots[p.sym] ||= []).push({id:base.id, qty:p.qty, price:(p.usd)/p.qty, rate:p.rate, date:p.date});
-    S.lots[p.sym].sort((a,b)=>a.date<b.date?-1:1);
-    S.trades.push(base);
+  S.orders ||= [];
+  $('#tGo').disabled = true; pending = null;
+  if (p.mk) {
+    execTrade({sym:p.sym, side:p.side, qty:p.qty, px:p.px, date:p.date, rate:p.rate});
+    if (p.side === 'buy') addBracketOrders(p.sym, p.qty, p.date, bracketFor(), p.px);
+    doneMsg = `<span class="up">Done: ${p.side==='buy'?'bought':'sold'} ${fNum(p.qty,6)} ${esc(p.sym)} for ${money(p.usd)} (${fILS(p.ils)}).</span>`;
   } else {
-    const {cu, ci} = fifoCost(p.sym, p.qty);
-    let left = p.qty; const L = S.lots[p.sym];
-    while (left > 1e-9 && L.length) { const q = Math.min(L[0].qty, left); L[0].qty = round(L[0].qty - q); left = round(left - q); if (L[0].qty <= 1e-9) L.shift(); }
-    if (!L.length) delete S.lots[p.sym];
-    S.cash = round(S.cash + p.usd, 4);
-    const tr = S.settings.tax/100, pU = p.usd - cu, pI = p.ils - ci;
-    S.trades.push(Object.assign(base, {costUsd:round(cu,4), costIls:round(ci,4), profitUsd:round(pU,4), profitIls:round(pI,4), taxRate:S.settings.tax, afterTaxUsd:round(pU-Math.max(0,pU)*tr,4), afterTaxIls:round(pI-Math.max(0,pI)*tr,4)}));
+    const o = Object.assign({id:uid(), sym:p.sym, side:p.side, qty:p.qty, tif:$('#tTif').value, created:new Date().toISOString(), createdDate:today(), refPrice:cur.A.last, status:'open'}, p.o);
+    if (p.side === 'buy') o.bracket = bracketFor();
+    S.orders.push(o);
+    doneMsg = `<span class="up">Order placed: ${esc(typeName(o.side,o.type))} ${o.side} of ${fNum(o.qty,6)} ${esc(o.sym)}. It will happen automatically when the price is reached.</span>`;
   }
   save(); renderHeader();
-  doneMsg = `<span class="up">Done: ${p.side==='buy'?'bought':'sold'} ${fNum(p.qty,6)} ${esc(p.sym)} for ${fUSD(p.usd)} (${fILS(p.ils)}).</span>`;
-  $('#tMsg').innerHTML = doneMsg; pending = null; $('#tGo').disabled = true;
+  $('#tMsg').innerHTML = doneMsg;
+  await checkOrders();
   research(p.sym);
 });
+
+/* ---------- pending order engine ----------
+   Orders are checked whenever the site is open (every minute) and each time it is opened,
+   using every trading day's high and low since the order was placed, so orders also fill
+   while you are away. */
+let checking = false;
+const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
+function simulate(o, bars){
+  let peak = o.refPrice, trough = o.refPrice, triggered = !!o.triggered;
+  for (const b of bars) {
+    const {open:op, high:h, low:l} = b;
+    if (o.side === 'buy') {
+      if (o.type === 'limit' && l <= o.limit) return {px: Math.min(op, o.limit), date: b.time};
+      if (o.type === 'stop' && h >= o.stop) return {px: Math.max(op, o.stop), date: b.time};
+      if (o.type === 'stoplimit') {
+        if (!triggered && h >= o.stop) { triggered = true; const px = Math.max(op, o.stop); if (px <= o.limit) return {px, date: b.time}; }
+        else if (triggered && l <= o.limit) return {px: Math.min(op, o.limit), date: b.time};
+      }
+      if (o.type === 'trail') { const trig = trough * (1 + o.trail/100); if (h >= trig) return {px: Math.max(op, trig), date: b.time}; trough = Math.min(trough, l); }
+    } else {
+      if (o.type === 'limit' && h >= o.limit) return {px: Math.max(op, o.limit), date: b.time};
+      if (o.type === 'stop' && l <= o.stop) return {px: Math.min(op, o.stop), date: b.time};
+      if (o.type === 'stoplimit') {
+        if (!triggered && l <= o.stop) { triggered = true; const px = Math.min(op, o.stop); if (px >= o.limit) return {px, date: b.time}; }
+        else if (triggered && h >= o.limit) return {px: Math.max(op, o.limit), date: b.time};
+      }
+      if (o.type === 'trail') { const trig = peak * (1 - o.trail/100); if (l <= trig) return {px: Math.min(op, trig), date: b.time}; peak = Math.max(peak, h); }
+    }
+  }
+  return {triggered, peak, trough};
+}
+async function checkOrders(){
+  if (checking) return; checking = true;
+  const notes = [];
+  try {
+    S.orders ||= [];
+    const syms = [...new Set(openOrders().map(o => o.sym))];
+    for (const sym of syms) {
+      let d;
+      try {
+        const oldest = openOrders().filter(o=>o.sym===sym).reduce((a,o)=>o.createdDate<a?o.createdDate:a, today());
+        const p1 = Math.floor(new Date(oldest+'T00:00:00Z').getTime()/1000) - 86400;
+        d = parseChart(await yahoo(`v8/finance/chart/${encodeURIComponent(sym)}?period1=${p1}&period2=${Math.floor(Date.now()/1000)+86400}&interval=1d`, 60000));
+      } catch(e) { continue; }
+      const live = d.meta.regularMarketPrice;
+      // process in creation order; re-read the list because fills can add or cancel orders
+      for (let guard = 0; guard < 20; guard++) {
+        const list = openOrders().filter(o => o.sym === sym).sort((a,b)=>a.created<b.created?-1:1);
+        let changed = false;
+        for (const o of list) {
+          const bars = d.candles.filter(c => c.time > o.createdDate).concat(live ? [{time: today(), open: live, high: live, low: live}] : []);
+          const r = simulate(o, bars);
+          if (r.px == null) {
+            o.triggered = r.triggered; o.peak = r.peak; o.trough = r.trough;
+            if ((o.tif === 'day' && today() > o.createdDate) || daysBetween(o.createdDate, today()) > 90) { o.status = 'expired'; o.closedAt = today(); changed = true; notes.push(`${typeName(o.side,o.type)} ${o.side} order for ${o.sym} expired without happening.`); }
+            continue;
+          }
+          const date = r.date > today() ? today() : r.date;
+          let rate; try { rate = (await fxRate(date)).rate; } catch(e) { continue; }
+          const px = round(r.px, 4), fee = +S.settings.fee || 0;
+          if (o.side === 'buy') {
+            const need = o.qty*px + fee, free = S.cash - reservedCash() + o.qty*orderRefPrice(o) + fee;
+            if (need > free + 1e-6) { o.status = 'canceled'; o.closedAt = today(); o.reason = 'Not enough cash when the price was reached'; notes.push(`Your ${o.sym} buy order was canceled: not enough cash.`); changed = true; break; }
+          } else {
+            const others = openOrders().filter(x => x.side==='sell' && x.sym===o.sym && x.id!==o.id && (!o.oco || x.oco!==o.oco));
+            const free = held(o.sym) - others.reduce((a,x)=>a+x.qty,0);
+            if (free <= 1e-9) { o.status = 'canceled'; o.closedAt = today(); o.reason = 'You no longer own these shares'; changed = true; break; }
+            if (o.qty > free) o.qty = round(free, 6);
+          }
+          execTrade({sym:o.sym, side:o.side, qty:o.qty, px, date, rate, orderType:o.type, note:o.note||''});
+          o.status = 'filled'; o.fillPrice = px; o.fillDate = date; o.closedAt = date;
+          notes.push(`${o.note || typeName(o.side,o.type)} order: ${o.side==='buy'?'bought':'sold'} ${fNum(o.qty,6)} ${o.sym} at ${money(px)} on ${date}.`);
+          if (o.oco) openOrders().filter(x => x.oco === o.oco).forEach(x => { x.status = 'canceled'; x.closedAt = date; x.reason = 'The other order of the pair happened'; });
+          if (o.side === 'buy' && o.bracket) addBracketOrders(o.sym, o.qty, date, o.bracket, px);
+          changed = true; break;
+        }
+        if (!changed) break;
+      }
+    }
+    // keep the order list from growing forever
+    const closed = S.orders.filter(o => o.status !== 'open');
+    if (closed.length > 200) { const drop = new Set(closed.slice(0, closed.length-200).map(o=>o.id)); S.orders = S.orders.filter(o => !drop.has(o.id)); }
+    if (notes.length) { save(); renderHeader(); toast(notes); }
+    renderOrders();
+  } finally { checking = false; }
+}
+function toast(lines){
+  const el = $('#toast');
+  el.innerHTML = lines.map(l => `<div>${esc(l)}</div>`).join('') + '<button aria-label="Close">×</button>';
+  el.hidden = false;
+  el.querySelector('button').onclick = () => { el.hidden = true; };
+}
+function orderDesc(o){
+  const parts = [];
+  if (o.type === 'market') parts.push('now');
+  if (o.stop) parts.push((o.type==='stoplimit'?'wakes at ':(o.side==='buy'?'at or above ':'at or below ')) + money(o.stop));
+  if (o.limit) parts.push((o.type==='stoplimit'?(o.side==='buy'?'pay max ':'min '):(o.side==='buy'?'at or below ':'at or above ')) + money(o.limit));
+  if (o.trail) parts.push(o.trail + '% ' + (o.side==='buy'?'bounce from low':'drop from high'));
+  return parts.join(', ');
+}
+function renderOrders(){
+  const open = openOrders(), tifName = t => t === 'day' ? 'Today only' : 'Until canceled';
+  const row = (o, showSym) => `<tr><td>${showSym?`<a data-s="${esc(o.sym)}">${esc(o.sym)}</a> `:''}<span class="tag ${o.side==='buy'?'b':'s'}">${o.side==='buy'?'BUY':'SELL'}</span> ${esc(o.note || typeName(o.side,o.type))}${o.oco?' <span class="mute small">(pair)</span>':''}</td><td class="n">${fNum(o.qty,4)}</td><td>${esc(orderDesc(o))}</td><td class="mute small">${tifName(o.tif)}</td><td class="n"><button class="btn2 small" data-cancel="${esc(o.id)}">Cancel</button></td></tr>`;
+  const mine = cur ? open.filter(o => o.sym === cur.sym) : [];
+  $('#ordersBox').hidden = !mine.length;
+  $('#ordersList').innerHTML = mine.length ? `<table>${mine.map(o=>row(o,false)).join('')}</table>` : '';
+  $('#pOrders').innerHTML = open.length ? `<thead><tr><th>Order</th><th class="n">Shares</th><th>When it happens</th><th>Lasts</th><th></th></tr></thead><tbody>${open.map(o=>row(o,true)).join('')}</tbody>` : '<tr><td class="empty">No open orders. Pick a limit, stop or trailing order on the Research tab to set one.</td></tr>';
+  const done = (S.orders||[]).filter(o => o.status !== 'open').slice(-8).reverse();
+  $('#pOrderLog').innerHTML = done.length ? done.map(o => `<div class="small" style="padding:4px 0;border-bottom:1px solid var(--line)"><b>${esc(o.sym)}</b> ${esc(o.note || typeName(o.side,o.type))} ${o.side}: ${o.status==='filled'?`<span class="up">happened at ${money(o.fillPrice)} on ${esc(o.fillDate)}</span>`:`<span class="mute">${o.status}${o.reason?' ('+esc(o.reason)+')':''}</span>`}</div>`).join('') : '';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-cancel]'); if (!b) return;
+  const o = (S.orders||[]).find(x => x.id === b.dataset.cancel); if (!o) return;
+  o.status = 'canceled'; o.closedAt = today(); o.reason = 'You canceled it';
+  if (o.oco) openOrders().filter(x => x.oco === o.oco).forEach(x => { x.status = 'canceled'; x.closedAt = today(); x.reason = 'You canceled the other order of the pair'; });
+  save(); renderOrders(); renderHeader(); updateTrade();
+});
+setInterval(() => { if (!document.hidden) checkOrders(); }, 60000);
 
 /* ---------- portfolio view ---------- */
 const COLORS = ['#ff4f00','#3f6fb0','#11804b','#b8740a','#8a4fd1','#c0341b','#2a9d8f','#6b7280'];
@@ -748,6 +1055,7 @@ async function renderPortfolio(fetchPrices){
     bk.map(s=>`<tr><td><a data-s="${esc(s)}">${esc(s)}</a></td><td class="n">${by[s].n}</td><td class="n">${signed(by[s].u,fUSD)}</td><td class="n">${signed(by[s].i,fILS)}</td><td class="n">${signed(by[s].au,fUSD)}</td><td class="n">${signed(by[s].ai,fILS)}</td></tr>`).join('') +
     `<tr style="font-weight:600"><td>Total</td><td class="n">${r.n}</td><td class="n">${signed(r.pU,fUSD)}</td><td class="n">${signed(r.pI,fILS)}</td><td class="n">${signed(r.aU,fUSD)}</td><td class="n">${signed(r.aI,fILS)}</td></tr></tbody>`
     : '<tr><td class="empty">Profit appears here after your first sale.</td></tr>';
+  renderOrders();
   renderHeader();
 }
 $('#pRefresh').addEventListener('click', () => { cache.clear(); renderPortfolio(true); });
@@ -756,17 +1064,17 @@ document.addEventListener('click', e => { const a = e.target.closest('td a[data-
 /* ---------- history ---------- */
 function renderHistory(){
   const f = $('#hFilter').value, T = S.trades.map((t,i)=>[t,i]).filter(([t])=>!f || t.type===f).sort((a,b)=>a[0].date===b[0].date ? b[1]-a[1] : (a[0].date<b[0].date?1:-1)).map(x=>x[0]);
-  $('#hTable').innerHTML = T.length ? `<thead><tr><th>Date</th><th></th><th>Stock</th><th class="n">Shares</th><th class="n">Price</th><th class="n">Amount $</th><th class="n">USD/ILS</th><th class="n">Amount ₪</th><th class="n">Profit $</th><th class="n">Profit ₪</th><th class="n">After tax $</th><th class="n">After tax ₪</th></tr></thead><tbody>` +
-    T.map(t=>`<tr><td>${esc(t.date)}</td><td><span class="tag ${t.type==='buy'?'b':'s'}">${t.type==='buy'?'BUY':'SELL'}</span></td><td><a data-s="${esc(t.symbol)}">${esc(t.symbol)}</a></td><td class="n">${fNum(t.qty,6)}</td><td class="n">${fUSD(t.price)}</td><td class="n">${fUSD(t.usd)}</td><td class="n">${(+t.rate).toFixed(4)}</td><td class="n">${fILS(t.ils)}</td>` +
+  $('#hTable').innerHTML = T.length ? `<thead><tr><th>Date</th><th></th><th>Stock</th><th>Order</th><th class="n">Shares</th><th class="n">Price</th><th class="n">Amount $</th><th class="n">USD/ILS</th><th class="n">Amount ₪</th><th class="n">Profit $</th><th class="n">Profit ₪</th><th class="n">After tax $</th><th class="n">After tax ₪</th></tr></thead><tbody>` +
+    T.map(t=>`<tr><td>${esc(t.date)}</td><td><span class="tag ${t.type==='buy'?'b':'s'}">${t.type==='buy'?'BUY':'SELL'}</span></td><td><a data-s="${esc(t.symbol)}">${esc(t.symbol)}</a></td><td class="small">${esc(t.note || typeName(t.type, t.orderType || 'market'))}</td><td class="n">${fNum(t.qty,6)}</td><td class="n">${fUSD(t.price)}</td><td class="n">${fUSD(t.usd)}</td><td class="n">${(+t.rate).toFixed(4)}</td><td class="n">${fILS(t.ils)}</td>` +
       (t.type==='sell' ? `<td class="n">${signed(t.profitUsd,fUSD)}</td><td class="n">${signed(t.profitIls,fILS)}</td><td class="n">${signed(t.afterTaxUsd,fUSD)}</td><td class="n">${signed(t.afterTaxIls,fILS)}</td>` : '<td class="n mute">-</td><td class="n mute">-</td><td class="n mute">-</td><td class="n mute">-</td>') + '</tr>').join('') + '</tbody>'
     : '<tr><td class="empty">No trades yet.</td></tr>';
 }
 $('#hFilter').addEventListener('change', renderHistory);
 function dl(name, text, type){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 500); }
 $('#csvBtn').addEventListener('click', () => {
-  const H = ['date','type','symbol','name','shares','price_usd','amount_usd','usd_ils_rate','amount_ils','commission_usd','cost_usd','cost_ils','profit_usd','profit_ils','tax_rate','after_tax_usd','after_tax_ils'];
+  const H = ['date','type','order_type','symbol','name','shares','price_usd','amount_usd','usd_ils_rate','amount_ils','commission_usd','cost_usd','cost_ils','profit_usd','profit_ils','tax_rate','after_tax_usd','after_tax_ils'];
   const q = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; };
-  const rows = S.trades.map(t=>[t.date,t.type,t.symbol,t.name,t.qty,t.price,t.usd,t.rate,t.ils,t.fee,t.costUsd,t.costIls,t.profitUsd,t.profitIls,t.taxRate,t.afterTaxUsd,t.afterTaxIls].map(q).join(','));
+  const rows = S.trades.map(t=>[t.date,t.type,t.note || typeName(t.type, t.orderType || 'market'),t.symbol,t.name,t.qty,t.price,t.usd,t.rate,t.ils,t.fee,t.costUsd,t.costIls,t.profitUsd,t.profitIls,t.taxRate,t.afterTaxUsd,t.afterTaxIls].map(q).join(','));
   dl('paper-trader-trades.csv', '﻿' + [H.join(','), ...rows].join('\r\n'), 'text/csv');
 });
 
@@ -800,7 +1108,11 @@ $('#tabs').addEventListener('click', e => { const b = e.target.closest('button')
   else if (location.hostname === 'localhost') $('#foot').textContent = 'Paper Trader runs on your computer. Keep the "Paper Trader" black window open while you use it. Virtual money only, not financial advice.';
   renderHeader(); renderWatch();
   fxRate().catch(()=>{ $('#hFx').textContent = '-'; });
+  S.orders ||= [];
+  fillTypeOptions(); layoutTrade();
+  $('#guide').innerHTML = ['buy','sell'].map(sd => `<h3>${sd==='buy'?'Buying':'Selling'}</h3>` + Object.keys(TYPE_NAMES[sd]).map(t => `<span class="gt">${esc(typeName(sd,t))}</span><p>${explainType(sd,t,100)}</p>`).join('')).join('') + `<h3>How long an order stays open</h3><span class="gt">Today only (Day)</span><p>${TIF_TEXT.day}</p><span class="gt">Until canceled (GTC)</span><p>${TIF_TEXT.gtc}</p><p class="mute">Examples use a stock priced at $100.</p>`;
   research(S.last || 'AAPL');
+  checkOrders();
   setTimeout(() => loadPicks(false), 1500);
   refreshPrices().then(()=>{ renderHeader(); renderWatch(); });
   Promise.all(S.watch.map(s => quote(s).then(m => prices[s] = prices[s] || {p:m.regularMarketPrice, prev:m.chartPreviousClose}).catch(()=>{}))).then(renderWatch);
