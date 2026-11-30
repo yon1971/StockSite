@@ -49,6 +49,11 @@ h3{font-size:15px;margin:0 0 6px}
 .ranges button{border:0;background:none;padding:4px 9px;border-radius:5px;cursor:pointer;font-size:13px;color:var(--mute);font-weight:500}
 .ranges button.on{background:var(--ink);color:var(--panel)}
 #chart{height:470px;position:relative}
+.ohlc{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;font-size:13px;min-height:44px;padding:8px 10px;background:var(--soft);border-radius:8px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.ohlc .d{font-weight:600;font-size:14px;min-width:150px}
+.ohlc span{white-space:nowrap}
+.ohlc em{font-style:normal;color:var(--mute);margin-right:4px}
+.ohlc .hintc{color:var(--mute);font-size:12px;margin-left:auto}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px;flex-wrap:wrap}
 .legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
 .verdict{border-radius:10px;padding:18px;color:#fff}
@@ -201,8 +206,9 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
             <button data-r="1mo">1M</button><button data-r="3mo">3M</button><button data-r="6mo" class="on">6M</button><button data-r="1y">1Y</button><button data-r="2y">2Y</button><button data-r="5y">5Y</button>
           </div>
         </div>
+        <div class="ohlc" id="ohlc"></div>
         <div id="chart"></div>
-        <div class="legend"><span><i style="background:var(--acc)"></i>50-day average</span><span><i style="background:#3f6fb0"></i>200-day average</span><span>Bars at the bottom: daily volume</span></div>
+        <div class="legend"><span><i style="background:var(--acc)"></i>50-day average</span><span><i style="background:#3f6fb0"></i>200-day average</span><span>Bars at the bottom: daily volume</span><span>Move the mouse (or press and drag on a phone) over the chart to see any day's prices</span></div>
       </div>
       <div class="side">
         <div class="verdict" id="verdict"><div class="v">Analyzing...</div></div>
@@ -564,6 +570,27 @@ function drawChart(c){
   const buys = S.trades.filter(t=>t.symbol===cur.sym && t.date>=first).map(t=>({time:t.date, position:t.type==='buy'?'belowBar':'aboveBar', color:t.type==='buy'?up:dn, shape:t.type==='buy'?'arrowUp':'arrowDown', text:t.type==='buy'?'You bought':'You sold'}));
   const tset = new Set(c.map(x=>x.time)); const mk = buys.filter(m=>tset.has(m.time)).sort((a,b)=>a.time<b.time?-1:1);
   if (mk.length) cand.setMarkers(mk);
+  const smaAt = {};
+  [50,200].forEach(n => all.forEach((x,i) => { const v = sma(cl,n,i); if (v != null) (smaAt[x.time] ||= {})[n] = v; }));
+  const idxAll = {}; all.forEach((x,i) => idxAll[x.time] = i);
+  const showDay = i => {
+    const x = c[i]; if (!x) return;
+    const ia = idxAll[x.time], prev = ia > 0 ? all[ia-1].close : (i > 0 ? c[i-1].close : null);
+    const ch = prev ? x.close/prev - 1 : null, sm = smaAt[x.time] || {};
+    const dt = new Date(x.time + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
+    $('#ohlc').innerHTML = `<span class="d">${range==='5y'?'Week of ':''}${esc(dt)}</span>
+      <span><em>Close</em><b>${fUSD(x.close)}</b></span>
+      <span class="${sign(ch)}">${ch==null?'':(ch>=0?'+':'')+(ch*100).toFixed(2)+'%'}</span>
+      <span><em>Open</em>${fUSD(x.open)}</span><span><em>High</em>${fUSD(x.high)}</span><span><em>Low</em>${fUSD(x.low)}</span>
+      <span><em>Volume</em>${x.volume>=1e6?(x.volume/1e6).toFixed(1)+'M':fNum(x.volume,0)}</span>
+      ${sm[50]&&range!=='5y'?`<span><em>50-day avg</em>${fUSD(sm[50])}</span>`:''}${sm[200]&&range!=='5y'?`<span><em>200-day avg</em>${fUSD(sm[200])}</span>`:''}`;
+  };
+  const lastIdx = c.length - 1;
+  showDay(lastIdx);
+  lwChart.subscribeCrosshairMove(param => {
+    const i = param && param.point && param.logical != null ? Math.round(param.logical) : null;
+    showDay(i != null && i >= 0 && i <= lastIdx ? i : lastIdx);
+  });
   lwChart.timeScale().fitContent();
 }
 async function showRange(){
