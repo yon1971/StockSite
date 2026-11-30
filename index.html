@@ -144,17 +144,24 @@ td a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
 #pdetail{margin-top:10px}
 #pdetail .pick{cursor:default;border-color:var(--ink)}
 .pick .open-btn{display:none}
-@media(max-width:760px){
-.pick{padding:10px;gap:4px;align-items:flex-start}
+.pick{padding:9px 10px;gap:3px;align-items:flex-start}
 .pick .nm,.pick .sc,.pick .vline,.pick .why{display:none}
 .pick .rk{gap:6px}.pick .rk span{width:20px;height:20px;font-size:11px}.pick .rk b{font-size:15px}
 .pick .pp{flex-direction:column;gap:0;font-size:13px}
 .pick.sel{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+#pdetail .pick{padding:14px 16px;gap:6px}
 #pdetail .pick .nm,#pdetail .pick .sc,#pdetail .pick .vline,#pdetail .pick .why{display:block}
-#pdetail .pick .rk{gap:10px}#pdetail .pick .pp{flex-direction:row;gap:8px;justify-content:flex-start}
-#pdetail .pick .open-btn{display:block;margin-top:6px}
-#picksNote{flex-basis:100%;order:3}
-}
+#pdetail .pick .rk{gap:10px}#pdetail .pick .rk span{width:26px;height:26px;font-size:13px}#pdetail .pick .rk b{font-size:17px}
+#pdetail .pick .pp{flex-direction:row;gap:8px;justify-content:flex-start;font-size:15px}
+#picksNote{margin-top:6px;font-size:12px;line-height:1.35}
+.searchrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:12px 24px;align-items:start}
+.searchrow .searchbox{max-width:none}
+.picks{margin-top:0}
+.picks .ph{align-items:center;margin-bottom:6px}
+.picks .ph h2{font-size:15px}
+#picksRefresh{margin-left:auto;padding:4px 10px}
+@media(max-width:900px){.searchrow{grid-template-columns:minmax(0,1fr)}}
+.ver{font-size:11px;font-weight:500;color:#9a9fa7;margin-left:2px;align-self:flex-end;margin-bottom:3px}
 #auth{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
 .authcard{width:min(400px,100%)}
 #authSeg button.on{background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.12)}
@@ -186,7 +193,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
 <body>
 <header><div class="wrap">
   <div class="toprow">
-    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader</div>
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v2.0</span></div>
     <div class="user" id="userBox" hidden><span><span class="sia">Signed in as </span><b id="userName"></b></span><button id="logoutBtn">Log out</button></div>
   </div>
   <div class="figs">
@@ -206,17 +213,22 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
 </nav>
 
 <section id="v-research">
+  <div class="searchrow">
+  <div class="sleft">
   <div class="searchbox">
     <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.8"/></svg>
     <input id="q" placeholder="Search a stock: name or ticker (Apple, TSLA, Teva...)" autocomplete="off" spellcheck="false">
     <div id="sugg" hidden></div>
   </div>
   <div class="chips" id="watch"></div>
-  <div class="picks" id="picks">
-    <div class="ph"><h2>Top 3 buys today</h2><span class="small mute" id="picksNote">Scanning popular stocks...</span><button class="btn2 small" id="picksRefresh" style="margin-left:auto">Rescan</button></div>
-    <div class="pgrid" id="pgrid"></div>
-    <div id="pdetail" hidden></div>
   </div>
+  <div class="picks" id="picks">
+    <div class="ph"><h2>Top 3 buys today</h2><button class="btn2 small" id="picksRefresh" title="Check again">Rescan</button></div>
+    <div class="pgrid" id="pgrid"></div>
+    <div class="small mute" id="picksNote">Scanning popular stocks...</div>
+  </div>
+  </div>
+  <div id="pdetail" hidden></div>
   <div id="rErr"></div>
   <div id="research">
     <div class="top">
@@ -359,7 +371,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
   </div>
 </div>
 <div id="toast" hidden></div>
-<footer id="foot">Virtual money only, not financial advice.</footer>
+<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 2.0 (30 Nov 2026).</span></footer>
 </div>
 
 <script>
@@ -723,11 +735,11 @@ const pickCard = (p, i, detail) => `<${detail?'div':'button'} class="pick" data-
     <div class="small vline"><b>${esc(p.verdict)}</b> <span class="mute">\u00B7 score ${p.score>=0?'+':''}${p.score.toFixed(1)}</span></div>
     <div class="why">${p.why.map(esc).join(' ')}</div>
     </${detail?'div':'button'}>`;
-const narrow = () => matchMedia('(max-width:760px)').matches;
+const narrow = () => true;
 function renderPicks(res){
   lastPicks = res.top; $('#pdetail').hidden = true;
   const tm = new Date(res.t).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
-  $('#picksNote').textContent = res.top.length ? `Highest scores out of ${res.n} popular US and Israeli stocks, checked at ${tm}. Not advice.` : 'Could not score stocks right now.';
+  $('#picksNote').textContent = res.top.length ? `Best scores of ${res.n} popular US and Israeli stocks, checked at ${tm}. Tap one for details. Not advice.` : 'Could not score stocks right now.';
   $('#pgrid').innerHTML = res.top.map((p,i)=>pickCard(p,i,false)).join('');
 }
 $('#pgrid').addEventListener('click', e => {
