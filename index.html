@@ -115,7 +115,7 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap;font-v
 td.n,th.n{text-align:right}
 td a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
 .tag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px;color:#fff}
-.tag.b{background:var(--up)}.tag.s{background:var(--down)}
+.tag.b{background:var(--up)}.tag.c{background:#3f6fb0}.tag.s{background:var(--down)}
 .totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
 .tot{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .tot small{color:var(--mute);font-size:12px;display:block}
@@ -215,7 +215,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
 <body>
 <header><div class="wrap">
   <div class="toprow">
-    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v2.1</span></div>
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v2.2</span></div>
     <div class="user" id="userBox" hidden><span><span class="sia">Signed in as </span><b id="userName"></b></span><button id="logoutBtn">Log out</button></div>
   </div>
   <div class="hrow">
@@ -356,7 +356,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
 <section id="v-history" hidden>
   <div class="panel">
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><h2 style="margin:0">Every trade</h2>
-      <select id="hFilter" class="inp" style="width:auto;margin-left:auto;font-size:14px"><option value="">All trades</option><option value="buy">Buys only</option><option value="sell">Sells only</option></select>
+      <select id="hFilter" class="inp" style="width:auto;margin-left:auto;font-size:14px"><option value="">Everything</option><option value="buy">Buys only</option><option value="sell">Sells only</option><option value="cash">Money added or taken out</option></select>
       <button class="btn2 small" id="csvBtn">Download CSV</button></div>
     <div class="scroll" style="margin-top:12px"><table id="hTable"></table></div>
     <p class="note">ILS amounts use the USD/ILS rate on the trade date. Profit in ILS compares what you paid in shekels with what you got in shekels, so it includes currency moves. Tax is shown at the rate set when the sale was made.</p>
@@ -395,7 +395,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
   </div>
 </div>
 <div id="toast" hidden></div>
-<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 2.1 (30 Nov 2026).</span></footer>
+<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 2.2 (30 Nov 2026).</span></footer>
 </div>
 
 <script>
@@ -415,7 +415,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7
 const round = (n, d=6) => Math.round(n * 10**d) / 10**d;
 
 /* ---------- state ---------- */
-const DEFAULT = () => ({v:1, settings:{tax:25, fee:0, start:10000}, cash:10000, lots:{}, trades:[], orders:[], names:{}, watch:['AAPL','MSFT','NVDA','TEVA','CHKP','SPY'], last:'AAPL'});
+const DEFAULT = () => ({v:1, settings:{tax:25, fee:0, start:10000}, cash:10000, lots:{}, trades:[], orders:[], cashLog:[], names:{}, watch:['AAPL','MSFT','NVDA','TEVA','CHKP','SPY'], last:'AAPL'});
 let S = DEFAULT(), webMode = false, accounts = false, me = null;
 const cacheKey = () => me ? 'papertrader:' + me : 'papertrader';
 const JSONH = {'Content-Type':'application/json'};
@@ -1158,9 +1158,9 @@ async function renderPortfolio(fetchPrices){
     return {s, q, cost, costI, p, val, valI, day};
   }).sort((a,b)=>b.val-a.val);
   const r = realized(), uU = tv-tc, uI = tvI-tcI, tr = S.settings.tax/100;
-  const net = S.cash + tv, startAll = S.settings.start + (S.deposits||0);
+  const net = S.cash + tv, startAll = (S.cashLog&&S.cashLog.length) ? S.cashLog.reduce((x,c)=>x+c.usd,0) : S.settings.start + (S.deposits||0);
   $('#pTotals').innerHTML = [
-    ['Account total', fUSD(net), `${signed(net-startAll, fUSD)} since start`],
+    ['Account total', fUSD(net), `${signed(round(net-startAll,2), fUSD)} since start`],
     ['Cash', fUSD(S.cash), `${fILS(rate? S.cash*rate : null)}`],
     ['Realized profit (sold)', signed(r.pU, fUSD), `${signed(r.pI, fILS)} · ${r.n} sale${r.n===1?'':'s'}`],
     [`After ${S.settings.tax}% tax`, signed(r.aU, fUSD), `${signed(r.aI, fILS)} · tax ${fUSD(r.taxU)}`],
@@ -1183,12 +1183,35 @@ $('#pRefresh').addEventListener('click', () => { cache.clear(); renderPortfolio(
 document.addEventListener('click', e => { const a = e.target.closest('td a[data-s]'); if (a) go(a.dataset.s); });
 
 /* ---------- history ---------- */
+const CASH_LABEL = {start:'Starting cash', deposit:'Added money', withdraw:'Took out money', adjust:'Starting cash changed'};
+async function logCash(type, usd, note){
+  const date = today(); let rate = fxNow;
+  try { rate = (await fxRate(date)).rate; } catch(e) {}
+  (S.cashLog ||= []).push({id:uid(), type, date, usd:round(usd,4), rate: rate || null, ils: rate ? round(usd*rate,4) : null, note: note||'', at:new Date().toISOString()});
+  save();
+}
+async function ensureCashLog(){
+  if (S.cashLog && S.cashLog.length) return;
+  S.cashLog = [];
+  const first = S.trades.reduce((a,t)=>t.date<a?t.date:a, today());
+  let rate = null; try { rate = (await fxRate(first)).rate; } catch(e) {}
+  S.cashLog.push({id:uid(), type:'start', date:first, usd:S.settings.start, rate, ils: rate ? round(S.settings.start*rate,4) : null, note:'', at:'0'});
+  if (S.deposits) S.cashLog.push({id:uid(), type: S.deposits>0?'deposit':'withdraw', date:today(), usd:S.deposits, rate:fxNow||null, ils: fxNow ? round(S.deposits*fxNow,4) : null, note:'Earlier changes (date not recorded)', at:'1'});
+  save();
+}
 function renderHistory(){
-  const f = $('#hFilter').value, T = S.trades.map((t,i)=>[t,i]).filter(([t])=>!f || t.type===f).sort((a,b)=>a[0].date===b[0].date ? b[1]-a[1] : (a[0].date<b[0].date?1:-1)).map(x=>x[0]);
-  $('#hTable').innerHTML = T.length ? `<thead><tr><th>Date</th><th></th><th>Stock</th><th>Order</th><th class="n">Shares</th><th class="n">Price</th><th class="n">Amount $</th><th class="n">USD/ILS</th><th class="n">Amount ₪</th><th class="n">Profit $</th><th class="n">Profit ₪</th><th class="n">After tax $</th><th class="n">After tax ₪</th></tr></thead><tbody>` +
-    T.map(t=>`<tr><td>${esc(t.date)}</td><td><span class="tag ${t.type==='buy'?'b':'s'}">${t.type==='buy'?'BUY':'SELL'}</span></td><td><a data-s="${esc(t.symbol)}">${esc(t.symbol)}</a></td><td class="small">${esc(t.note || typeName(t.type, t.orderType || 'market'))}</td><td class="n">${fNum(t.qty,6)}</td><td class="n">${fUSD(t.price)}</td><td class="n">${fUSD(t.usd)}</td><td class="n">${(+t.rate).toFixed(4)}</td><td class="n">${fILS(t.ils)}</td>` +
-      (t.type==='sell' ? `<td class="n">${signed(t.profitUsd,fUSD)}</td><td class="n">${signed(t.profitIls,fILS)}</td><td class="n">${signed(t.afterTaxUsd,fUSD)}</td><td class="n">${signed(t.afterTaxIls,fILS)}</td>` : '<td class="n mute">-</td><td class="n mute">-</td><td class="n mute">-</td><td class="n mute">-</td>') + '</tr>').join('') + '</tbody>'
-    : '<tr><td class="empty">No trades yet.</td></tr>';
+  const f = $('#hFilter').value;
+  const rows = [];
+  if (f !== 'cash') S.trades.forEach((t,i) => { if (!f || t.type === f) rows.push({k:'t', t, date:t.date, at:t.at||'', i}); });
+  if (!f || f === 'cash') (S.cashLog||[]).forEach((c,i) => rows.push({k:'c', c, date:c.date, at:c.at||'', i:-1-i}));
+  rows.sort((a,b) => a.date !== b.date ? (a.date < b.date ? 1 : -1) : (a.at < b.at ? 1 : a.at > b.at ? -1 : 0));
+  const dash = '<td class="n mute">-</td>';
+  $('#hTable').innerHTML = rows.length ? `<thead><tr><th>Date</th><th></th><th>Stock</th><th>Order</th><th class="n">Shares</th><th class="n">Price</th><th class="n">Amount $</th><th class="n">USD/ILS</th><th class="n">Amount ₪</th><th class="n">Profit $</th><th class="n">Profit ₪</th><th class="n">After tax $</th><th class="n">After tax ₪</th></tr></thead><tbody>` +
+    rows.map(({k,t,c}) => k === 'c'
+      ? `<tr class="cashrow"><td>${esc(c.date)}</td><td><span class="tag c">${c.usd<0?'CASH OUT':'CASH IN'}</span></td><td colspan="2">${esc(CASH_LABEL[c.type]||'Cash')}${c.note?` <span class="mute small">${esc(c.note)}</span>`:''}</td>${dash}${dash}<td class="n">${signed(c.usd, x=>(x<0?'-':'')+fUSD(Math.abs(x)))}</td><td class="n">${c.rate?(+c.rate).toFixed(4):'-'}</td><td class="n">${c.ils!=null?signed(c.ils, x=>(x<0?'-':'')+fILS(Math.abs(x))):'-'}</td>${dash}${dash}${dash}${dash}</tr>`
+      : `<tr><td>${esc(t.date)}</td><td><span class="tag ${t.type==='buy'?'b':'s'}">${t.type==='buy'?'BUY':'SELL'}</span></td><td><a data-s="${esc(t.symbol)}">${esc(t.symbol)}</a></td><td class="small">${esc(t.note || typeName(t.type, t.orderType || 'market'))}</td><td class="n">${fNum(t.qty,6)}</td><td class="n">${fUSD(t.price)}</td><td class="n">${fUSD(t.usd)}</td><td class="n">${(+t.rate).toFixed(4)}</td><td class="n">${fILS(t.ils)}</td>` +
+      (t.type==='sell' ? `<td class="n">${signed(t.profitUsd,fUSD)}</td><td class="n">${signed(t.profitIls,fILS)}</td><td class="n">${signed(t.afterTaxUsd,fUSD)}</td><td class="n">${signed(t.afterTaxIls,fILS)}</td>` : dash+dash+dash+dash) + '</tr>').join('') + '</tbody>'
+    : '<tr><td class="empty">Nothing here yet.</td></tr>';
 }
 $('#hFilter').addEventListener('change', renderHistory);
 function dl(name, text, type){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 500); }
@@ -1196,6 +1219,7 @@ $('#csvBtn').addEventListener('click', () => {
   const H = ['date','type','order_type','symbol','name','shares','price_usd','amount_usd','usd_ils_rate','amount_ils','commission_usd','cost_usd','cost_ils','profit_usd','profit_ils','tax_rate','after_tax_usd','after_tax_ils'];
   const q = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; };
   const rows = S.trades.map(t=>[t.date,t.type,t.note || typeName(t.type, t.orderType || 'market'),t.symbol,t.name,t.qty,t.price,t.usd,t.rate,t.ils,t.fee,t.costUsd,t.costIls,t.profitUsd,t.profitIls,t.taxRate,t.afterTaxUsd,t.afterTaxIls].map(q).join(','));
+  (S.cashLog||[]).forEach(c => rows.push([c.date, c.usd<0?'cash_out':'cash_in', CASH_LABEL[c.type]||'cash', '', c.note, '', '', c.usd, c.rate, c.ils, '', '', '', '', '', '', '', ''].map(q).join(',')));
   dl('paper-trader-trades.csv', '﻿' + [H.join(','), ...rows].join('\r\n'), 'text/csv');
 });
 
@@ -1204,13 +1228,13 @@ function renderSettings(){ $('#sTax').value = S.settings.tax; $('#sFee').value =
 const flash = t => { $('#sMsg').innerHTML = `<span class="up">${esc(t)}</span>`; setTimeout(()=>$('#sMsg').textContent='', 2500); };
 $('#sTax').addEventListener('change', e => { const v = Math.min(100, Math.max(0, +e.target.value||0)); S.settings.tax = v; save(); renderHeader(); flash(`Tax set to ${v}%.`); });
 $('#sFee').addEventListener('change', e => { S.settings.fee = Math.max(0, +e.target.value||0); save(); flash('Commission saved.'); });
-$('#sStart').addEventListener('change', e => { const v = Math.max(0, +e.target.value||0); S.cash = round(S.cash + v - S.settings.start, 4); S.settings.start = v; save(); renderHeader(); flash('Starting cash updated.'); });
-$('#sDepBtn').addEventListener('click', () => { const v = +$('#sDep').value||0; if (!v) return; if (S.cash + v < 0) { $('#sMsg').innerHTML = '<span class="down">You cannot withdraw more than your cash.</span>'; return; } S.cash = round(S.cash+v,4); S.deposits = (S.deposits||0) + v; $('#sDep').value=''; save(); renderHeader(); flash(v>0?`Added ${fUSD(v)}.`:`Withdrew ${fUSD(-v)}.`); });
+$('#sStart').addEventListener('change', async e => { const v = Math.max(0, +e.target.value||0), diff = v - S.settings.start; S.cash = round(S.cash + diff, 4); S.settings.start = v; await ensureCashLog(); if (diff) await logCash('adjust', diff); save(); renderHeader(); flash('Starting cash updated.'); });
+$('#sDepBtn').addEventListener('click', () => { const v = +$('#sDep').value||0; if (!v) return; if (S.cash + v < 0) { $('#sMsg').innerHTML = '<span class="down">You cannot withdraw more than your cash.</span>'; return; } S.cash = round(S.cash+v,4); $('#sDep').value=''; ensureCashLog().then(() => logCash(v>0?'deposit':'withdraw', v)); save(); renderHeader(); flash(v>0?`Added ${fUSD(v)}.`:`Withdrew ${fUSD(-v)}.`); });
 $('#bkDown').addEventListener('click', () => dl('paper-trader-backup-' + today() + '.json', JSON.stringify(S, null, 1), 'application/json'));
 $('#bkUp').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!d.settings || !Array.isArray(d.trades)) throw 0; S = Object.assign(DEFAULT(), d); save(); renderSettings(); renderHeader(); flash('Backup restored.'); } catch(err) { $('#sMsg').innerHTML = '<span class="down">That file is not a Paper Trader backup.</span>'; } e.target.value=''; });
 $('#resetBtn').addEventListener('click', () => $('#resetConfirm').hidden = false);
 $('#resetNo').addEventListener('click', () => $('#resetConfirm').hidden = true);
-$('#resetYes').addEventListener('click', () => { const keep = {settings:S.settings, watch:S.watch, names:S.names}; S = Object.assign(DEFAULT(), keep, {cash:S.settings.start}); save(); renderHeader(); $('#resetConfirm').hidden = true; flash('Account reset.'); });
+$('#resetYes').addEventListener('click', () => { const keep = {settings:S.settings, watch:S.watch, names:S.names}; S = Object.assign(DEFAULT(), keep, {cash:S.settings.start}); ensureCashLog(); save(); renderHeader(); $('#resetConfirm').hidden = true; flash('Account reset.'); });
 
 /* ---------- views ---------- */
 function view(v){
@@ -1230,6 +1254,7 @@ $('#tabs').addEventListener('click', e => { const b = e.target.closest('button')
   renderHeader(); renderWatch();
   fxRate().catch(()=>{ $('#hFx').textContent = '-'; });
   S.orders ||= [];
+  ensureCashLog().catch(()=>{});
   fillTypeOptions(); layoutTrade();
   $('#guide').innerHTML = ['buy','sell'].map(sd => `<h3>${sd==='buy'?'Buying':'Selling'}</h3>` + Object.keys(TYPE_NAMES[sd]).map(t => `<span class="gt">${esc(typeName(sd,t))}</span><p>${explainType(sd,t,100)}</p>`).join('')).join('') + `<h3>How long an order stays open</h3><span class="gt">Today only (Day)</span><p>${TIF_TEXT.day}</p><span class="gt">Until canceled (GTC)</span><p>${TIF_TEXT.gtc}</p><p class="mute">Examples use a stock priced at $100.</p>`;
   research(S.last || 'AAPL');
