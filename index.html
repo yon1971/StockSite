@@ -718,7 +718,7 @@ const pickCard = (p, i, detail) => `<${detail?'div':'button'} class="pick" data-
     <div class="sc"><i style="width:${Math.max(5,Math.min(100,(p.score+4)/8*100))}%"></i></div>
     <div class="small vline"><b>${esc(p.verdict)}</b> <span class="mute">\u00B7 score ${p.score>=0?'+':''}${p.score.toFixed(1)}</span></div>
     <div class="why">${p.why.map(esc).join(' ')}</div>
-    ${detail?`<button class="btn open-btn" data-open="${esc(p.sym)}">See chart and trade ${esc(p.sym)}</button>`:''}</${detail?'div':'button'}>`;
+    </${detail?'div':'button'}>`;
 const narrow = () => matchMedia('(max-width:760px)').matches;
 function renderPicks(res){
   lastPicks = res.top; $('#pdetail').hidden = true;
@@ -736,8 +736,8 @@ $('#pgrid').addEventListener('click', e => {
   b.classList.add('sel');
   const i = lastPicks.findIndex(p => p.sym === b.dataset.s);
   $('#pdetail').innerHTML = pickCard(lastPicks[i], i, true); $('#pdetail').hidden = false;
+  if (!cur || cur.sym !== b.dataset.s) research(b.dataset.s);
 });
-$('#pdetail').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) go(b.dataset.open); });
 $('#picksRefresh').addEventListener('click', () => loadPicks(true));
 function renderWatch(){
   $('#watch').innerHTML = S.watch.map(s=>`<button class="chip" data-s="${esc(s)}">${esc(s)}${prices[s]?.p?` <span class="mute">${fUSD(prices[s].p)}</span>`:''}</button>`).join('');
