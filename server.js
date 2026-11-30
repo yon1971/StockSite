@@ -57,7 +57,7 @@ async function getCrumb() {
 const cache = new Map();
 async function yahoo(u, retry = true) {
   const hit = cache.get(u);
-  if (hit && Date.now() - hit.t < 30000) return hit;
+  if (hit && Date.now() - hit.t < (u.startsWith('v10/') || u.includes('range=2y') ? 15 * 60e3 : 30000)) return hit;
   let url = 'https://query1.finance.yahoo.com/' + u;
   const needsCrumb = u.startsWith('v10/');
   if (needsCrumb) {

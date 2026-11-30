@@ -111,6 +111,21 @@ td a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
 .settings .item{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .settings .item p{margin:2px 0 0;font-size:13px;color:var(--mute)}
 .confirm{background:var(--soft);border-radius:8px;padding:12px;margin-top:10px}
+.picks{margin-top:16px}
+.picks .ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:10px}
+.picks .ph h2{margin:0}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pick{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;font:inherit;color:inherit}
+.pick:hover{border-color:var(--ink)}
+.pick .rk{display:flex;align-items:center;gap:10px}
+.pick .rk span{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center;font-size:13px;flex:none}
+.pick .rk b{font-size:17px}
+.pick .nm{font-style:normal;color:var(--mute);font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick .pp{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.pick .why{font-size:13px;color:var(--mute);line-height:1.4}
+.pick .sc{height:5px;background:var(--soft);border-radius:5px;overflow:hidden}.pick .sc i{display:block;height:100%;background:var(--up)}
+.pbar{height:4px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:6px}.pbar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 .err{background:var(--down);color:#fff;padding:12px 16px;border-radius:8px;margin-top:16px}
 .loading{opacity:.5;pointer-events:none}
 footer{padding:30px 0;color:var(--mute);font-size:12px}
@@ -144,6 +159,10 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
     <div id="sugg" hidden></div>
   </div>
   <div class="chips" id="watch"></div>
+  <div class="picks" id="picks">
+    <div class="ph"><h2>Top 3 buys today</h2><span class="small mute" id="picksNote">Scanning popular stocks...</span><button class="btn2 small" id="picksRefresh" style="margin-left:auto">Rescan</button></div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
   <div id="rErr"></div>
   <div id="research">
     <div class="top">
@@ -499,6 +518,50 @@ async function research(sym){
     $('#rErr').innerHTML = `<div class="err">Could not load ${esc(sym)}: ${esc(e.message)}. Check the ticker${webMode?'':', and that the "Paper Trader" window is still open'}.</div>`;
   } finally { $('#research').classList.remove('loading'); }
 }
+/* ---------- daily top picks ---------- */
+const UNIVERSE = ['AAPL','MSFT','NVDA','AMZN','GOOGL','META','TSLA','AVGO','JPM','V','MA','LLY','UNH','XOM','COST','WMT','HD','PG','JNJ','NFLX','AMD','CRM','ORCL','ADBE','KO','PEP','MRK','ABBV','BAC','TMO','QCOM','TXN','PLTR','UBER','INTU','NOW','ISRG','GE','CAT','TEVA','CHKP','NICE','CYBR','MNDY','WIX','ESLT'];
+let picksBusy = false;
+async function scorePick(sym){
+  const [d, sum] = await Promise.all([
+    chart(sym, '2y', '1d'),
+    yahoo(`v10/finance/quoteSummary/${encodeURIComponent(sym)}?modules=price,summaryDetail,financialData,defaultKeyStatistics,assetProfile,calendarEvents`, 36e5).then(j=>j?.quoteSummary?.result?.[0]).catch(()=>null)
+  ]);
+  if (d.candles.length < 60) return null;
+  const A = analyze(d.candles, d.meta, sum), c = d.candles, prev = c.length>1 ? c[c.length-2].close : d.meta.chartPreviousClose;
+  const name = sum?.price?.shortName || sum?.price?.longName || d.meta.shortName || sym;
+  S.names[sym] = S.names[sym] || name;
+  const good = A.R.filter(x=>x.kind==='p').sort((a,b)=>b.pts-a.pts).slice(0,2).map(x=>x.text);
+  return {sym, name, price:A.last, day:A.last/prev-1, score:A.score, verdict:A.v.t, why:good, rsi:A.r};
+}
+async function loadPicks(force){
+  if (picksBusy) return;
+  const key = 'papertrader-picks';
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(key)); } catch(e) {}
+  if (!force && saved && saved.date === today() && Date.now() - saved.t < 3*36e5) return renderPicks(saved);
+  picksBusy = true; $('#picksRefresh').disabled = true;
+  $('#pgrid').innerHTML = '<div class="pick" style="grid-column:1/-1;cursor:default"><span class="mute">Checking ' + UNIVERSE.length + ' popular stocks with the same verdict rules...</span><div class="pbar"><i id="pbarI" style="width:0"></i></div></div>';
+  const out = []; let done = 0, i = 0;
+  const worker = async () => { while (i < UNIVERSE.length) { const s = UNIVERSE[i++]; try { const p = await scorePick(s); if (p) out.push(p); } catch(e) {} done++; const b = $('#pbarI'); if (b) b.style.width = (done/UNIVERSE.length*100) + '%'; } };
+  await Promise.all(Array.from({length:5}, worker));
+  // overheated stocks (RSI > 75) are skipped for "buy today"
+  const ranked = out.filter(p => !(p.rsi > 75)).sort((a,b)=>b.score-a.score);
+  const res = {date:today(), t:Date.now(), n:out.length, top:ranked.slice(0,3)};
+  try { localStorage.setItem(key, JSON.stringify(res)); } catch(e) {}
+  picksBusy = false; $('#picksRefresh').disabled = false;
+  renderPicks(res);
+}
+function renderPicks(res){
+  const tm = new Date(res.t).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  $('#picksNote').textContent = res.top.length ? `Highest scores out of ${res.n} popular US and Israeli stocks, checked at ${tm}. Not advice.` : 'Could not score stocks right now.';
+  $('#pgrid').innerHTML = res.top.map((p,i)=>`<button class="pick" data-s="${esc(p.sym)}">
+    <div class="rk"><span>${i+1}</span><b>${esc(p.sym)}</b><em class="nm">${esc(p.name)}</em></div>
+    <div class="pp"><b>${fUSD(p.price)}</b><span class="${sign(p.day)}">${fPct(p.day,2)} today</span></div>
+    <div class="sc"><i style="width:${Math.max(5,Math.min(100,(p.score+4)/8*100))}%"></i></div>
+    <div class="small"><b>${esc(p.verdict)}</b> <span class="mute">· score ${p.score>=0?'+':''}${p.score.toFixed(1)}</span></div>
+    <div class="why">${p.why.map(esc).join(' ')}</div></button>`).join('');
+}
+$('#pgrid').addEventListener('click', e => { const b = e.target.closest('.pick[data-s]'); if (b) go(b.dataset.s); });
+$('#picksRefresh').addEventListener('click', () => loadPicks(true));
 function renderWatch(){
   $('#watch').innerHTML = S.watch.map(s=>`<button class="chip" data-s="${esc(s)}">${esc(s)}${prices[s]?.p?` <span class="mute">${fUSD(prices[s].p)}</span>`:''}</button>`).join('');
 }
@@ -686,6 +749,7 @@ $('#tabs').addEventListener('click', e => { const b = e.target.closest('button')
   renderHeader(); renderWatch();
   fxRate().catch(()=>{ $('#hFx').textContent = '-'; });
   research(S.last || 'AAPL');
+  setTimeout(() => loadPicks(false), 1500);
   refreshPrices().then(()=>{ renderHeader(); renderWatch(); });
   Promise.all(S.watch.map(s => quote(s).then(m => prices[s] = prices[s] || {p:m.regularMarketPrice, prev:m.chartPreviousClose}).catch(()=>{}))).then(renderWatch);
 })();
