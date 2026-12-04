@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="/lightweight-charts.js"></script>
+<script>try{const t=localStorage.getItem("papertrader-theme");if(t==="dark"||t==="light")document.documentElement.style.colorScheme=t;}catch(e){}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111214,#eceef0);--mute:light-dark(#5d6168,#9a9fa7);--line:light-dark(#d3d5d9,#2d3034);--acc:#ff4f00;--up:light-dark(#11804b,#2fbf74);--down:light-dark(#d23a1f,#ff6b4f);--soft:light-dark(#f4f5f6,#24272b)}
 *{box-sizing:border-box;min-width:0}
@@ -123,7 +124,8 @@ td a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
 .tot span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .alloc{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:4px 0 8px;background:var(--soft)}
 .alloc i{display:block;height:100%}
-.empty{padding:36px 10px;text-align:center;color:var(--mute)}
+.empty{padding:36px 10px;text-align:center;color:var(--mute);white-space:normal!important}
+.brand{white-space:nowrap}
 .note{font-size:12px;color:var(--mute);margin-top:12px}
 .settings{max-width:620px}
 .settings .item{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -193,7 +195,9 @@ td a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
 .aform .inp{width:auto;display:inline-block;margin:0 4px;padding:5px 8px}
 #aPrice{width:110px}
 .ahits{margin:6px 0 0;padding-left:18px;font-size:13.5px}
-.acct{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;color:#c9ccd1}
+.themebtn{margin-left:auto;background:none;border:1px solid #3a3d42;color:#eceef0;border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px;white-space:nowrap;min-height:32px}
+.themebtn:hover{border-color:#eceef0}
+.acct{display:flex;align-items:center;gap:6px;font-size:13px;color:#c9ccd1}
 .acct select{background:#1d1f23;color:#fff;border:1px solid #3a3d42;border-radius:6px;padding:4px 8px;font:inherit;font-size:13px;max-width:46vw;cursor:pointer}
 #acctTable td{vertical-align:middle}
 #acctTable tr.acton td{background:var(--soft)}
@@ -226,12 +230,55 @@ td a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
 footer{padding:30px 0;color:var(--mute);font-size:12px}
 @media(max-width:980px){.top{grid-template-columns:minmax(0,1fr)}.verdict,.chartpanel,.side{grid-column:auto;grid-row:auto}.chartpanel{order:-1}.verdict .vm{width:100%}.grid3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.sia{display:none}#chart{height:240px}.ohlc{font-size:12px;gap:2px 10px;padding:6px 8px;min-height:0}.ohlc .d{min-width:0;font-size:13px;flex-basis:100%}.ohlc .xtra{display:none}.price{font-size:24px}h1{font-size:24px}#cstyle button{padding:4px 7px}.fig1 b{font-size:15px}header .wrap{gap:8px 16px;padding-block:10px}.figs{gap:4px 16px}.legend{font-size:11px;gap:4px 10px}.figs{margin-left:0}.settings .item{grid-template-columns:minmax(0,1fr)}.ranges{margin-left:0}}
+
+/* phone layout */
+@media(max-width:600px){
+  .toprow{flex-wrap:wrap;row-gap:8px}
+  .brand{font-size:18px}
+  .themebtn,.acct select,#picksRefresh,.user button{min-height:36px}
+  .acct select{max-width:52vw}
+  .chip{padding:7px 12px}
+  .ranges button,#cstyle button{min-height:36px;padding:6px 10px}
+  #explainBtn{padding:6px 0 6px 10px;margin:-6px 0}
+  .btn2{min-height:40px}
+  td a[data-s]{display:inline-block;padding:6px 0}
+  .scroll{-webkit-overflow-scrolling:touch}
+  /* long tables scroll sideways: keep the first column (stock / date) in view */
+  .scroll table:not(#wlTable):not(#acctTable) tr>*:first-child{position:sticky;left:0;z-index:1;background:var(--panel);box-shadow:1px 0 0 var(--line)}
+  /* watchlist and accounts become cards */
+  #wlTable thead,#acctTable thead{display:none}
+  #wlTable,#wlTable tbody,#acctTable,#acctTable tbody{display:block}
+  #wlTable tr,#acctTable tr{display:grid;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  #wlTable td,#acctTable td{border:0;padding:0;white-space:normal}
+  #wlTable tr{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"s p t" "a a a" "b b b"}
+  #wlTable td:nth-child(1){grid-area:s}#wlTable td:nth-child(2){grid-area:p}#wlTable td:nth-child(3){display:none}#wlTable td:nth-child(4){grid-area:t}
+  #wlTable td:nth-child(5){grid-area:a}#wlTable td:nth-child(6){grid-area:b;text-align:left}
+  #wlTable tr.aform{display:block;background:var(--soft);border-radius:8px;padding:10px}
+  #wlTable tr.aform td{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:none}
+  #wlTable td.empty{display:block}
+  #wlTable td.noal{display:none}
+  #acctTable tr{grid-template-columns:1fr 1fr}
+  #acctTable td:nth-child(1),#acctTable td:nth-child(9){grid-column:1/-1;text-align:left}
+  #acctTable td.n{text-align:left}
+  #acctTable td:nth-child(2)::before{content:"Started with ";color:var(--mute)}
+  #acctTable td:nth-child(3)::before{content:"Cash ";color:var(--mute)}
+  #acctTable td:nth-child(4)::before{content:"Stocks ";color:var(--mute)}
+  #acctTable td:nth-child(5)::before{content:"Total ";color:var(--mute)}
+  #acctTable td:nth-child(6)::before{content:"Gain ";color:var(--mute)}
+  #acctTable td:nth-child(7)::before{content:"Return ";color:var(--mute)}
+  #acctTable td:nth-child(8)::before{content:"Trades ";color:var(--mute)}
+  #acctTable tr.acton{background:var(--soft);border-radius:8px;padding:10px}
+  #acctTable tr.acton td{background:none}
+  #acctTable .acbtns{white-space:normal}
+  .apill button{padding:6px 8px;margin:-4px 0}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="toprow">
-    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v2.9</span></div>
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v3.0</span></div>
+    <button class="themebtn" id="themeBtn" type="button"></button>
     <div class="acct" id="acctBox" title="Practice account"><label for="acctSel" class="sia">Account</label><select id="acctSel"></select></div>
     <div class="user" id="userBox" hidden><span><span class="sia">Signed in as </span><b id="userName"></b></span><button id="logoutBtn">Log out</button></div>
   </div>
@@ -434,7 +481,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
   </div>
 </div>
 <div id="toast" hidden></div>
-<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 2.9 (4 Dec 2026).</span></footer>
+<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 3.0 (4 Dec 2026).</span></footer>
 </div>
 
 <script>
@@ -663,7 +710,7 @@ function drawChart(c){
   const el = $('#chart'); el.innerHTML = '';
   if (!window.LightweightCharts) { el.innerHTML = '<div class="empty">The chart library could not load (no internet?).</div>'; return; }
   const cs = getComputedStyle(document.body), ink = cs.color;
-  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const dark = isDark();
   const up = dark ? '#2fbf74' : '#11804b', dn = dark ? '#ff6b4f' : '#d23a1f', grid = dark ? '#26292d' : '#eef0f2';
   if (lwChart) { lwChart.remove(); lwChart = null; }
   lwChart = LightweightCharts.createChart(el, {autoSize:true, layout:{background:{color:'transparent'}, textColor:ink, fontFamily:'Geist, system-ui, sans-serif'}, grid:{vertLines:{color:grid}, horzLines:{color:grid}}, rightPriceScale:{borderVisible:false}, timeScale:{borderVisible:false}, crosshair:{mode:0}});
@@ -1400,7 +1447,7 @@ async function renderWatchPanel(){
           <button class="btn2" data-asave="${esc(s)}">Save alert</button> <button class="btn2" data-acancel="1">Cancel</button></td></tr>` : '';
       return `<tr><td><a data-s="${esc(s)}">${esc(s)}</a> <span class="mute small">${esc((S.names[s]||'').slice(0,22))}</span></td><td class="n">${pr.p?fUSD(pr.p):'-'}</td>` +
         `<td class="n ${yd==null?'mute':sign(yd)}" title="${pr.prevDate?'Change on '+esc(fDay(pr.prevDate)):''}">${yd==null?'-':fPct(yd,2)}</td><td class="n ${day==null?'mute':sign(day)}">${day==null?'-':fPct(day,2)}</td>` +
-        `<td>${al || '<span class="mute small">none</span>'}</td><td class="acbtns"><button class="btn2" data-aadd="${esc(s)}">+ Alert</button> <button class="btn2" data-wrm="${esc(s)}" title="Remove from watchlist">Remove</button></td></tr>` + form;
+        `<td${al?'':' class="noal"'}>${al || '<span class="mute small">none</span>'}</td><td class="acbtns"><button class="btn2" data-aadd="${esc(s)}">+ Alert</button> <button class="btn2" data-wrm="${esc(s)}" title="Remove from watchlist">Remove</button></td></tr>` + form;
     }).join('') + '</tbody>' : '<tr><td class="empty">Your watchlist is empty. Add a stock above.</td></tr>';
   const hits = S.alerts.filter(a => a.status === 'hit').sort((a,b) => (b.hitAt||'').localeCompare(a.hitAt||'')).slice(0, 10);
   $('#wlHits').innerHTML = hits.length ? `<b class="small">Alerts that happened</b> <button class="btn2" id="aClear" style="padding:3px 9px;font-size:12px;margin-left:6px">Clear</button><ul class="ahits">` +
@@ -1467,6 +1514,24 @@ async function checkAlerts(){
   if (!$('#v-portfolio').hidden) renderWatchPanel();
 }
 setInterval(checkAlerts, 60000);
+
+/* ---------- light / dark theme ---------- */
+const THEMES = ['auto','light','dark'], THEME_LABEL = {auto:'Auto', light:'☀ Light', dark:'☾ Dark'};
+let theme = 'auto'; try { theme = localStorage.getItem('papertrader-theme') || 'auto'; } catch(e) {}
+function isDark(){ return theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); }
+function applyTheme(redraw){
+  document.documentElement.style.colorScheme = theme === 'auto' ? '' : theme;
+  $('#themeBtn').textContent = THEME_LABEL[theme];
+  $('#themeBtn').title = theme === 'auto' ? 'Colors follow your device (light or dark). Press to change.' : `Always ${theme}. Press to change.`;
+  if (redraw && cur) showRange();
+}
+$('#themeBtn').addEventListener('click', () => {
+  theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+  try { theme === 'auto' ? localStorage.removeItem('papertrader-theme') : localStorage.setItem('papertrader-theme', theme); } catch(e) {}
+  applyTheme(true);
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (theme === 'auto' && cur) showRange(); });
+applyTheme(false);
 
 /* ---------- views ---------- */
 function view(v){
