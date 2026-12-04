@@ -282,13 +282,59 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
   #acctTable .acbtns{white-space:normal}
   .apill button{padding:6px 8px;margin:-4px 0}
 }
+
+/* right-to-left (Hebrew) */
+.langbtn{margin-left:6px}
+html[dir=rtl] .langbtn{margin-left:0;margin-right:6px}
+html[dir=rtl] .themebtn:not(.langbtn){margin-left:0;margin-right:auto}
+html[dir=rtl] .searchbox svg{left:auto;right:13px}
+html[dir=rtl] .searchbox input{padding:12px 40px 12px 14px}
+html[dir=rtl] #sugg button{text-align:right}
+html[dir=rtl] #sugg button span[style*="margin-left:auto"]{margin-left:0!important;margin-right:auto}
+html[dir=rtl] .ranges{margin-left:0;margin-right:auto}
+html[dir=rtl] .ohlc em{margin-right:0;margin-left:4px}
+html[dir=rtl] .ohlc .hintc{margin-left:0;margin-right:auto}
+html[dir=rtl] .cgk,html[dir=rtl] .legend i{margin-right:0;margin-left:6px}
+html[dir=rtl] .reasons li{padding:8px 26px 8px 0}
+html[dir=rtl] .reasons li::before{left:auto;right:0}
+html[dir=rtl] th{text-align:right}
+html[dir=rtl] td.n,html[dir=rtl] th.n{text-align:left}
+html[dir=rtl] .pick{text-align:right}
+html[dir=rtl] #picksRefresh{margin-left:0;margin-right:auto}
+html[dir=rtl] .ver{margin-left:0;margin-right:2px}
+html[dir=rtl] .ahits{padding-left:0;padding-right:18px}
+html[dir=rtl] #acctTable .acbtns{text-align:left}
+html[dir=rtl] .explink,html[dir=rtl] #sellAll{float:left!important}
+html[dir=rtl] #toast{padding:14px 16px 14px 40px}
+html[dir=rtl] #toast button{right:auto;left:8px}
+html[dir=rtl] #starBtn,html[dir=rtl] #pRefresh,html[dir=rtl] #hFilter{margin-left:0!important;margin-right:auto!important}
+html[dir=rtl] #aClear{margin-left:0!important;margin-right:6px}
+html[dir=rtl] #cstyle span{margin-right:0!important;margin-left:6px}
+html[dir=rtl] #pTable td i{margin-right:0!important;margin-left:6px}
+html[dir=rtl] .vm,html[dir=rtl] .range52,html[dir=rtl] .range52+div,html[dir=rtl] #chart{direction:ltr}
+html[dir=rtl] .aform .inp{margin:0 4px}
+html[dir=rtl] .cgrow svg{direction:ltr}
+html[dir=rtl] .cgrow svg text{unicode-bidi:plaintext}
+html[dir=rtl] body{font-family:Geist,system-ui,"Segoe UI","Arial Hebrew",Arial,sans-serif}
+@media(max-width:600px){
+  html[dir=rtl] .scroll table:not(#wlTable):not(#acctTable) tr>*:first-child{left:auto;right:0;box-shadow:-1px 0 0 var(--line)}
+  html[dir=rtl] #wlTable td:nth-child(6),html[dir=rtl] #acctTable td:nth-child(1),html[dir=rtl] #acctTable td:nth-child(9),html[dir=rtl] #acctTable td.n{text-align:right}
+  html[dir=rtl] .ranges{margin-right:0}
+  html[dir=rtl] #acctTable td:nth-child(2)::before{content:"התחיל עם "}
+  html[dir=rtl] #acctTable td:nth-child(3)::before{content:"מזומן "}
+  html[dir=rtl] #acctTable td:nth-child(4)::before{content:"מניות "}
+  html[dir=rtl] #acctTable td:nth-child(5)::before{content:"סך הכול "}
+  html[dir=rtl] #acctTable td:nth-child(6)::before{content:"רווח "}
+  html[dir=rtl] #acctTable td:nth-child(7)::before{content:"תשואה "}
+  html[dir=rtl] #acctTable td:nth-child(8)::before{content:"עסקאות "}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="toprow">
-    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v3.1.1</span></div>
-    <button class="themebtn" id="themeBtn" type="button"></button>
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v3.2</span></div>
+    <button class="themebtn" id="themeBtn" type="button"></button><button class="themebtn langbtn" id="langBtn" type="button" lang="he"></button>
     <div class="acct" id="acctBox" title="Practice account"><label for="acctSel" class="sia">Account</label><select id="acctSel"></select></div>
     <div class="user" id="userBox" hidden><span><span class="sia">Signed in as </span><b id="userName"></b></span><button id="logoutBtn">Log out</button></div>
   </div>
@@ -527,9 +573,285 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
   </div>
 </div>
 <div id="toast" hidden></div>
-<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 3.1.1 (4 Dec 2026).</span></footer>
+<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 3.2 (4 Dec 2026).</span></footer>
 </div>
 
+<script>
+/* ---------- Hebrew translation ----------
+   The page is written in English. When Hebrew is chosen, every piece of text that appears on the
+   page (also text drawn later by the app) is swapped for its Hebrew version, and the page switches
+   to right-to-left. Numbers, prices and tickers are kept left-to-right so they stay readable.
+   Changing the language reloads the page. */
+const LANG = (() => { try { const l = localStorage.getItem('papertrader-lang'); if (l === 'he' || l === 'en') return l; } catch(e) {} return /^he|^iw/i.test(navigator.language || '') ? 'he' : 'en'; })();
+const HE_EXACT = {
+// header and tabs
+'Paper Trader':'Paper Trader','Auto':'אוטומטי','☀ Light':'☀ בהיר','☾ Dark':'☾ כהה','Account':'חשבון','Main account':'חשבון ראשי','+ New account...':'+ חשבון חדש...','Manage accounts...':'ניהול חשבונות...',
+'Signed in as':'מחובר בתור','Log out':'התנתקות','Cash':'מזומן','Holdings value':'שווי המניות','Account total':'סך הכול בחשבון','Realized profit after tax':'רווח ממומש אחרי מס','USD/ILS now':'דולר/שקל עכשיו',
+'Top 3 buys today':'3 הקניות המובילות היום','Rescan':'סריקה מחדש','Check again':'בדיקה מחדש','Portfolio':'התיק שלי','Research & trade':'מחקר ומסחר','Trade history':'היסטוריית עסקאות','Settings':'הגדרות',
+'Site version':'גרסת האתר','Practice account':'חשבון תרגול','Colors follow your device (light or dark). Press to change.':'הצבעים לפי המכשיר שלך (בהיר או כהה). לחצו כדי לשנות.',
+'Always dark. Press to change.':'תמיד כהה. לחצו כדי לשנות.','Always light. Press to change.':'תמיד בהיר. לחצו כדי לשנות.',
+'popular stocks with the same verdict rules...':'מניות פופולריות לפי אותם כללי הערכה...','Could not score stocks right now.':'לא הצלחנו לדרג מניות כרגע.','buy today':'לקנייה היום',
+// research
+'Search a stock: name or ticker (Apple, TSLA, Teva...)':'חיפוש מניה: שם או סימול (Apple, TSLA, Teva...)','No matches. Press Enter to try it as a ticker.':'אין תוצאות. לחצו Enter כדי לנסות את זה כסימול.',
+'Our verdict':'ההערכה שלנו','Looks like a good buy':'נראית קנייה טובה','Strong trend and solid numbers. Most signals point the same way.':'מגמה חזקה ונתונים טובים. רוב הסימנים מצביעים לאותו כיוון.',
+'Decent, but not a bargain':'סבירה, אבל לא מציאה','More good signs than bad. Fine to buy a small amount, or buy in parts.':'יותר סימנים טובים מרעים. אפשר לקנות כמות קטנה, או לקנות בחלקים.',
+'Wait for now':'כדאי לחכות בינתיים','Mixed signals. Better to watch it and wait for a clearer trend.':'סימנים מעורבים. עדיף לעקוב ולחכות למגמה ברורה יותר.',
+'Not a good buy right now':'לא קנייה טובה כרגע','Weak trend and warning signs. Risky at this moment.':'מגמה חלשה וסימני אזהרה. מסוכן ברגע זה.',
+'Avoid':'להימנע','Buy':'קנייה','Sell':'מכירה','★ On watchlist':'★ ברשימת המעקב','+ Watchlist':'+ לרשימת המעקב','today':'היום','that day':'באותו יום','that week':'באותו שבוע',
+'1M':'חודש','3M':'3 ח׳','6M':'6 ח׳','1Y':'שנה','2Y':'שנתיים','5Y':'5 שנים','Show':'הצג','Candles + price line':'נרות + קו מחיר','Candles':'נרות','Price line':'קו מחיר',
+'Close':'סגירה','Open':'פתיחה','High':'גבוה','Low':'נמוך','Volume':'מחזור','50-day avg':'ממוצע 50 יום','200-day avg':'ממוצע 200 יום',
+'50-day average':'ממוצע 50 יום','200-day average':'ממוצע 200 יום','Price line: closing price each day':'קו מחיר: מחיר הסגירה בכל יום','Bars at the bottom: daily volume':'העמודות למטה: מחזור המסחר היומי',
+"Move the mouse (or press and drag on a phone) over the chart to see any day's prices":'העבירו את העכבר על הגרף (או לחצו וגררו בטלפון) כדי לראות את המחירים של כל יום',
+'The chart library could not load (no internet?).':'לא הצלחנו לטעון את הגרף (אין אינטרנט?).','No price history':'אין היסטוריית מחירים','No data for this symbol':'אין נתונים לסימול הזה',
+'(prices not in dollars: trading treats them as USD)':'(המחירים לא בדולרים: במסחר מתייחסים אליהם כדולרים)',
+// chart guide
+'What am I looking at? A simple guide to this chart':'מה אני רואה כאן? מדריך פשוט לגרף','A green candle and a red candle with their parts labeled':'נר ירוק ונר אדום עם שמות החלקים',
+'Highest price':'המחיר הגבוה ביותר','Closed here':'נסגר כאן','Opened here':'נפתח כאן','Lowest price':'המחיר הנמוך ביותר','Highest':'הגבוה ביותר','Opened':'נפתח','Closed':'נסגר','Lowest':'הנמוך ביותר',
+'Candles: one candle is one day':'נרות: כל נר הוא יום אחד','Each candle shows what the price did during one day (one week on the 5Y view).':'כל נר מראה מה עשה המחיר במשך יום אחד (שבוע אחד בתצוגת 5 שנים).',
+'Green candle:':'נר ירוק:','the price went':'המחיר','up':'עלה','that day. It opened at the bottom of the box and closed at the top.':'באותו יום. הוא נפתח בתחתית המלבן ונסגר בראשו.',
+'Red candle:':'נר אדום:','down':'ירד','that day. It opened at the top of the box and closed at the bottom.':'באותו יום. הוא נפתח בראש המלבן ונסגר בתחתיתו.',
+'The box (body)':'המלבן (גוף הנר)','is the distance between the opening and closing price. A tall box means a big move. A tiny box means the price ended almost where it started.':'הוא המרחק בין מחיר הפתיחה למחיר הסגירה. מלבן גבוה פירושו תנועה גדולה. מלבן קטנטן פירושו שהמחיר נגמר כמעט איפה שהתחיל.',
+'The thin lines (wicks)':'הקווים הדקים (הפתילים)','show the highest and lowest price reached during the day, even if it did not stay there.':'מראים את המחיר הגבוה והנמוך ביותר שהגיעו אליו במהלך היום, גם אם המחיר לא נשאר שם.',
+'The lines':'הקווים','Price line:':'קו מחיר:','the closing price of each day joined together. It is the simplest way to see if the stock went up or down over time.':'מחירי הסגירה של כל יום, מחוברים בקו. זו הדרך הפשוטה ביותר לראות אם המניה עלתה או ירדה לאורך זמן.',
+'50-day average:':'ממוצע 50 יום:','the average closing price of the last 50 trading days (about 2.5 months). It smooths out the daily noise and shows the':'מחיר הסגירה הממוצע ב-50 ימי המסחר האחרונים (בערך חודשיים וחצי). הוא מחליק את הרעש היומי ומראה את',
+'short-term direction':'הכיוון לטווח הקצר','. Price above this line usually means the stock has been doing well lately. Price below it means it has been weak lately.':'. מחיר מעל הקו הזה בדרך כלל אומר שלמניה הולך טוב לאחרונה. מחיר מתחתיו אומר שהיא חלשה לאחרונה.',
+'200-day average:':'ממוצע 200 יום:','the average of the last 200 trading days (about 10 months). It shows the':'הממוצע של 200 ימי המסחר האחרונים (בערך 10 חודשים). הוא מראה את',
+'long-term direction':'הכיוון לטווח הארוך','. Many investors only like to buy when the price is above this line.':'. משקיעים רבים מעדיפים לקנות רק כשהמחיר מעל הקו הזה.',
+'When the two averages cross:':'כששני הממוצעים נחתכים:','if the 50-day line moves up above the 200-day line, traders call it a "golden cross", a sign the trend is turning up. If it falls below, it is called a "death cross", a sign of weakness. They are hints, not promises.':'אם קו ה-50 יום עולה מעל קו ה-200 יום, סוחרים קוראים לזה "צלב זהב", סימן שהמגמה מתחילה לעלות. אם הוא יורד מתחתיו, קוראים לזה "צלב מוות", סימן לחולשה. אלה רמזים, לא הבטחות.',
+'Dotted line with a price label on the right:':'קו מנוקד עם תווית מחיר בצד ימין:','the latest price, so you can compare it with any day on the chart.':'המחיר האחרון, כדי שתוכלו להשוות אותו לכל יום בגרף.',
+'The other parts':'שאר החלקים','Bars at the bottom (volume):':'העמודות למטה (מחזור):','how many shares were traded that day. A tall bar means a lot of people were buying and selling. A big price move with a tall bar is taken more seriously than one with a small bar. Green bars are up days, red bars are down days.':'כמה מניות נסחרו באותו יום. עמודה גבוהה פירושה שהרבה אנשים קנו ומכרו. תנועת מחיר גדולה עם עמודה גבוהה נחשבת רצינית יותר מאשר עם עמודה קטנה. עמודות ירוקות הן ימי עלייה, אדומות הן ימי ירידה.',
+'Arrows marked "You bought" / "You sold":':'חצים "קנית" / "מכרת":','the days you made your own trades, so you can see if you bought at a good moment.':'הימים שבהם ביצעתם עסקאות, כדי שתראו אם קניתם ברגע טוב.',
+'1M to 5Y buttons:':'הכפתורים חודש עד 5 שנים:','how much time the chart shows, from one month to five years. Long views show the big trend, short views show recent moves.':'כמה זמן הגרף מציג, מחודש ועד חמש שנים. תצוגה ארוכה מראה את המגמה הגדולה, קצרה מראה תנועות אחרונות.',
+'The box above the chart:':'התיבה מעל הגרף:','move your mouse over the chart (or press and drag on a phone) to see the exact prices of that day: open, high, low, close, how much it changed and the averages.':'העבירו את העכבר על הגרף (או לחצו וגררו בטלפון) כדי לראות את המחירים המדויקים של אותו יום: פתיחה, גבוה, נמוך, סגירה, כמה השתנה והממוצעים.',
+'A simple way to read it: green candles mostly above both averages, with the 50-day line above the 200-day line, usually means a healthy upward trend. Red candles falling below both lines usually means it is better to wait. No chart can predict the future, so use it together with the verdict and the facts below.':'דרך פשוטה לקרוא אותו: נרות ירוקים, רובם מעל שני הממוצעים, וקו ה-50 יום מעל קו ה-200 יום, בדרך כלל אומרים שיש מגמת עלייה בריאה. נרות אדומים שיורדים מתחת לשני הקווים בדרך כלל אומרים שעדיף לחכות. שום גרף לא יודע לחזות את העתיד, אז השתמשו בו יחד עם ההערכה והנתונים למטה.',
+// trade box
+'Order type':'סוג פקודה','Explain':'הסבר','Hide explanation':'הסתרת ההסבר','Market':'שוק','Limit':'לימיט','Stop':'סטופ','Stop-limit':'סטופ-לימיט','Trailing stop':'סטופ נגרר','Limit (take profit)':'לימיט (מימוש רווח)','Stop-loss':'סטופ-לוס (עצירת הפסד)','Take-profit':'מימוש רווח',
+'Buy right now':'קנייה עכשיו','Sell right now':'מכירה עכשיו','Order by':'הזמנה לפי','Shares':'מניות','Dollar amount':'סכום בדולרים','Amount in $':'סכום ב-$','All':'הכול',
+'Buy when price rises to ($)':'קנייה כשהמחיר עולה ל- ($)','Buy at this price or lower ($)':'קנייה במחיר הזה או פחות ($)','Trail by (%)':'מרחק נגרר (%)','Stop: wakes up at ($)':'סטופ: מתעוררת ב- ($)','Limit: pay at most ($)':'לימיט: לשלם לכל היותר ($)',
+'Sell if price falls to ($)':'מכירה אם המחיר יורד ל- ($)','Sell at this price or higher ($)':'מכירה במחיר הזה או יותר ($)','Limit: sell for at least ($)':'לימיט: למכור לפחות ב- ($)',
+'How long the order stays open':'כמה זמן הפקודה נשארת פתוחה','Until it happens or I cancel (GTC)':'עד שתתבצע או שאבטל (GTC)','Today only (Day)':'היום בלבד (Day)',
+'Stays open until it happens or you cancel it (up to 90 days).':'נשארת פתוחה עד שהיא מתבצעת או שאתם מבטלים אותה (עד 90 יום).','Cancels itself at the end of today if the price was not reached.':'מתבטלת מעצמה בסוף היום אם המחיר לא הגיע.',
+'Also set a take-profit and a stop-loss':'להגדיר גם מימוש רווח וגם סטופ-לוס','Take profit at ($)':'מימוש רווח ב- ($)','Stop-loss at ($)':'סטופ-לוס ב- ($)',
+'After you buy, two automatic sell orders wait: one sells for a profit if the price climbs to your take-profit, the other sells to stop the loss if it falls to your stop-loss. When one happens, the other cancels itself.':'אחרי הקנייה מחכות שתי פקודות מכירה אוטומטיות: אחת מוכרת ברווח אם המחיר מטפס למימוש הרווח, והשנייה מוכרת כדי לעצור את ההפסד אם הוא יורד לסטופ-לוס. כשאחת מתבצעת, השנייה מתבטלת מעצמה.',
+"Trade date (past dates use that day's closing price and exchange rate)":'תאריך העסקה (בתאריך עבר משתמשים במחיר הסגירה ובשער של אותו יום)',
+'Price per share':'מחיר למניה','USD/ILS rate':'שער דולר/שקל','you pay':'אתם משלמים','in shekels':'בשקלים','you receive':'אתם מקבלים','Price now':'המחיר עכשיו','Pays at most':'משלם לכל היותר','About you pay':'בערך תשלמו','About in shekels':'בערך בשקלים',
+'Buys when price rises to':'קונה כשהמחיר עולה ל-','Wakes up at':'מתעוררת ב-','Buys after a bounce of':'קונה אחרי קפיצה של','Sells for at least':'מוכרת לפחות ב-','About you receive':'בערך תקבלו','Sells if price falls to':'מוכרת אם המחיר יורד ל-','Sells after a drop of':'מוכרת אחרי ירידה של',
+'About profit':'רווח משוער','Profit in shekels':'רווח בשקלים','profit':'רווח','Then sells for profit at':'ואז מוכרת ברווח ב-','Or sells to limit loss at':'או מוכרת לעצירת הפסד ב-','Getting price...':'מביא מחיר...',
+'from the low':'מהשפל','from the high':'מהשיא','All order types explained simply':'כל סוגי הפקודות בהסבר פשוט','Buying':'קנייה','Selling':'מכירה','How long an order stays open':'כמה זמן פקודה נשארת פתוחה','Until canceled (GTC)':'עד ביטול (GTC)',
+'Examples use a stock priced at $100.':'הדוגמאות הן למניה שמחירה $100.','Your waiting orders for this stock':'הפקודות הממתינות שלך למניה הזו',
+'Buy only if the price drops to your price, or lower.':'קנייה רק אם המחיר יורד למחיר שבחרתם, או נמוך ממנו.','Buy only once the price climbs up to your price.':'קנייה רק כשהמחיר מטפס עד המחיר שבחרתם.',
+'Like a stop buy, but with a maximum price.':'כמו קניית סטופ, אבל עם מחיר מקסימלי.','Buy when the stock bounces back up after a drop.':'קנייה כשהמניה קופצת חזרה למעלה אחרי ירידה.',
+'Sell only if the price rises to your price, or higher.':'מכירה רק אם המחיר עולה למחיר שבחרתם, או גבוה ממנו.','A safety net. Sells automatically if the price falls to your price.':'רשת ביטחון. מוכרת אוטומטית אם המחיר יורד למחיר שבחרתם.',
+'A stop-loss with a lowest price.':'סטופ-לוס עם מחיר מינימלי.','A stop-loss that moves up with the price.':'סטופ-לוס שעולה יחד עם המחיר.',
+'Enter a price above $0.':'הכניסו מחיר מעל $0.','Enter a percent between 0 and 90.':'הכניסו אחוז בין 0 ל-90.',
+'For a stop-limit buy, the limit (most you pay) should be at or above the stop price.':'בקניית סטופ-לימיט, הלימיט (המקסימום שתשלמו) צריך להיות שווה למחיר הסטופ או מעליו.',
+'For a stop-limit sell, the limit (lowest you accept) should be at or below the stop price.':'במכירת סטופ-לימיט, הלימיט (המינימום שתקבלו) צריך להיות שווה למחיר הסטופ או מתחתיו.',
+"Recording a past trade at that day's closing price.":'רושמים עסקה מהעבר במחיר הסגירה של אותו יום.',
+// verdict reasons and tips (fixed ones)
+'The 50-day average is above the 200-day average, a classic healthy-trend sign.':'ממוצע 50 הימים מעל ממוצע 200 הימים, סימן קלאסי למגמה בריאה.',
+'The 50-day average is under the 200-day average, which traders read as weakness.':'ממוצע 50 הימים מתחת לממוצע 200 הימים, וסוחרים רואים בזה חולשה.',
+'This is a fund (ETF), a basket of many stocks, so it spreads your risk.':'זו קרן (ETF), סל של הרבה מניות, כך שהסיכון מפוזר.',
+'The company is currently losing money (negative earnings).':'החברה מפסידה כסף כרגע (רווח שלילי).',
+"Profits are expected to grow next year (forward P/E is lower than today's).":'צפוי שהרווחים יגדלו בשנה הבאה (מכפיל הרווח העתידי נמוך מהנוכחי).',
+'Spends more than it earns (negative profit margin).':'מוציאה יותר ממה שהיא מרוויחה (שולי רווח שליליים).','Carries a lot of debt compared with what it owns.':'יש לה הרבה חוב ביחס למה שבבעלותה.',
+'It ran up quickly. Consider buying half now and half after a dip.':'היא עלתה מהר. אפשר לשקול לקנות חצי עכשיו וחצי אחרי ירידה.',
+'Falling stocks can keep falling. Waiting until it climbs back above its 200-day average is a common rule.':'מניות שיורדות יכולות להמשיך לרדת. כלל נפוץ הוא לחכות עד שהיא חוזרת מעל ממוצע 200 הימים שלה.',
+'Keep any single stock under about 10% of your money. Spreading out is the easiest protection.':'כדאי שכל מניה בודדת תהיה פחות מבערך 10% מהכסף שלכם. פיזור הוא ההגנה הפשוטה ביותר.',
+'Why this verdict':'למה ההערכה הזו','Key facts':'נתונים עיקריים','Tips before you buy':'טיפים לפני שקונים','About the company':'על החברה','Latest news':'חדשות אחרונות',
+'1-year range':'טווח שנתי','1 month':'חודש','1 year':'שנה','Market value':'שווי שוק','P/E ratio':'מכפיל רווח (P/E)','Dividend yield':'תשואת דיבידנד','Beta (vs market)':'בטא (מול השוק)','Analyst view':'דעת האנליסטים','Analyst target':'מחיר יעד של אנליסטים','You own':'יש לך','Your avg cost':'העלות הממוצעת שלך',
+'buy':'קנייה','strong_buy':'קנייה חזקה','hold':'החזקה','sell':'מכירה','strong_sell':'מכירה חזקה','underperform':'ביצועי חסר','outperform':'ביצועי יתר','none':'אין',
+'No company description available.':'אין תיאור של החברה.','No recent news found.':'לא נמצאו חדשות אחרונות.',
+'This is a learning tool with virtual money, not financial advice. The verdict is an automatic reading of price trends and company numbers, and it can be wrong. Prices come from Yahoo Finance and can be delayed by about 15 minutes.':'זהו כלי לימוד עם כסף וירטואלי, לא ייעוץ פיננסי. ההערכה היא קריאה אוטומטית של מגמות המחיר ושל נתוני החברה, והיא יכולה לטעות. המחירים מגיעים מ-Yahoo Finance ויכולים להתעכב בכ-15 דקות.',
+// portfolio
+'since start':'מההתחלה','Realized profit (sold)':'רווח ממומש (נמכר)','Unrealized (still held)':'רווח לא ממומש (עדיין מוחזק)','Holdings':'אחזקות','Refresh prices':'רענון מחירים',
+'Stock':'מניה','Avg cost':'עלות ממוצעת','Price':'מחיר','Prev. day':'יום קודם','Today':'היום','Value':'שווי','Profit $':'רווח $','Profit ₪':'רווח ₪','% of account':'% מהחשבון',
+'No stocks yet. Search for a stock on the Research tab and buy some virtual shares.':'אין עדיין מניות. חפשו מניה בלשונית מחקר ומסחר וקנו כמה מניות וירטואליות.',
+'The change on the last trading day before the latest one (weekends and holidays are skipped)':'השינוי ביום המסחר שלפני האחרון (בלי סופי שבוע וחגים)','The change on the last trading day before the latest one':'השינוי ביום המסחר שלפני האחרון',
+'Watchlist and price alerts':'רשימת מעקב והתראות מחיר',
+'Follow stocks you do not own yet. Press "+ Alert" to be told when a stock drops below or rises above a price you choose. Alerts are checked every minute while the site is open (even in a background tab), and when you open it, using each day\'s high and low, so you also see alerts that happened while you were away.':'עקבו אחרי מניות שעוד אין לכם. לחצו "+ התראה" כדי לקבל הודעה כשמניה יורדת מתחת למחיר שבחרתם או עולה מעליו. ההתראות נבדקות כל דקה כשהאתר פתוח (גם בלשונית ברקע), וגם כשאתם פותחים אותו, לפי הגבוה והנמוך של כל יום, כך שתראו גם התראות שקרו כשלא הייתם.',
+'Add a stock':'הוספת מניה','Symbol, e.g. TSLA':'סימול, למשל TSLA','Add to watchlist':'הוספה לרשימת המעקב','Also notify me outside the site':'להודיע לי גם מחוץ לאתר','Alerts':'התראות','+ Alert':'+ התראה','Remove':'הסרה',
+'Remove from watchlist':'הסרה מרשימת המעקב','Delete this alert':'מחיקת ההתראה','Delete alert':'מחיקת התראה','Alerts that happened':'התראות שקרו','Clear':'ניקוי','drops below':'יורדת מתחת ל-','rises above':'עולה מעל','Save alert':'שמירת התראה',
+'Your watchlist is empty. Add a stock above.':'רשימת המעקב ריקה. הוסיפו מניה למעלה.','Paper Trader price alert':'התראת מחיר מ-Paper Trader',
+'Open orders':'פקודות פתוחות','Waiting orders happen automatically when the price is reached. They are checked every minute while the site is open, and each time you open it, using every day\'s high and low, so they also happen while you are away.':'פקודות ממתינות מתבצעות אוטומטית כשהמחיר מגיע. הן נבדקות כל דקה כשהאתר פתוח, ובכל פעם שאתם פותחים אותו, לפי הגבוה והנמוך של כל יום, כך שהן מתבצעות גם כשאתם לא כאן.',
+'No open orders. Pick a limit, stop or trailing order on the Research tab to set one.':'אין פקודות פתוחות. בחרו פקודת לימיט, סטופ או סטופ נגרר בלשונית מחקר ומסחר כדי ליצור אחת.',
+'Order':'פקודה','When it happens':'מתי מתבצעת','Lasts':'תוקף','Today only':'היום בלבד','Until canceled':'עד ביטול','(pair)':'(זוג)','BUY':'קנייה','SELL':'מכירה','CASH IN':'הפקדה','CASH OUT':'משיכה','now':'עכשיו',
+'You canceled it':'ביטלת אותה','You canceled the other order of the pair':'ביטלת את הפקודה השנייה בזוג','The other order of the pair happened':'הפקודה השנייה בזוג התבצעה','Not enough cash when the price was reached':'לא היה מספיק מזומן כשהמחיר הגיע','You no longer own these shares':'המניות האלה כבר לא שלך',
+'canceled':'בוטלה','expired':'פגה','filled':'התבצעה','Profit by stock (closed trades)':'רווח לפי מניה (עסקאות סגורות)','Profit appears here after your first sale.':'הרווח יופיע כאן אחרי המכירה הראשונה.',
+'Sales':'מכירות','After tax $':'אחרי מס $','After tax ₪':'אחרי מס ₪','Total':'סך הכול','Cancel':'ביטול',
+// history
+'Every trade':'כל העסקאות','Everything':'הכול','Buys only':'קניות בלבד','Sells only':'מכירות בלבד','Money added or taken out':'כסף שהופקד או נמשך','Download CSV':'הורדת CSV',
+'ILS amounts use the USD/ILS rate on the trade date. Profit in ILS compares what you paid in shekels with what you got in shekels, so it includes currency moves. Tax is shown at the rate set when the sale was made.':'הסכומים בשקלים לפי שער הדולר ביום העסקה. הרווח בשקלים משווה בין מה ששילמתם בשקלים למה שקיבלתם בשקלים, ולכן כולל את השינויים בשער. המס מוצג לפי השיעור שהיה מוגדר בזמן המכירה.',
+'Date':'תאריך','Amount $':'סכום $','USD/ILS':'דולר/שקל','Amount ₪':'סכום ₪','Nothing here yet.':'אין כאן עדיין כלום.',
+'Starting cash':'מזומן התחלתי','Added money':'הופקד כסף','Took out money':'נמשך כסף','Starting cash changed':'המזומן ההתחלתי שונה','Earlier changes (date not recorded)':'שינויים קודמים (התאריך לא נשמר)',
+// settings and accounts
+'Practice accounts':'חשבונות תרגול','Each account has its own cash, stocks, waiting orders and trade history, so you can try different strategies side by side. Pick the account you are using from the menu at the top of the page. The table compares how each one is doing.':'לכל חשבון יש מזומן, מניות, פקודות ממתינות והיסטוריית עסקאות משלו, כך שאפשר לנסות אסטרטגיות שונות זו לצד זו. בחרו את החשבון שאתם משתמשים בו מהתפריט בראש העמוד. הטבלה משווה איך כל אחד מהם מצליח.',
+'Started with':'התחיל עם','Stocks':'מניות','Total now':'סך הכול עכשיו','Gain':'רווח','Return':'תשואה','Trades':'עסקאות','IN USE':'בשימוש','best return':'התשואה הטובה ביותר','Use':'שימוש','Rename':'שינוי שם','Delete':'מחיקה','Yes, delete':'כן, למחוק','Save':'שמירה',
+'New account name':'שם לחשבון החדש','e.g. Long-term':'למשל: טווח ארוך','Starting cash ($)':'מזומן התחלתי ($)','Create account':'יצירת חשבון','Account deleted.':'החשבון נמחק.','Settings for':'הגדרות עבור',
+'Tax on profit (%)':'מס על רווח (%)','Israeli capital gains tax is 25% for most people. Used for new sales and for the totals.':'מס רווחי הון בישראל הוא 25% לרוב האנשים. משמש למכירות חדשות ולסיכומים.',
+'Commission per trade ($)':'עמלה לכל עסקה ($)','A flat fee taken on each buy and sell, like a real broker.':'עמלה קבועה בכל קנייה ומכירה, כמו אצל ברוקר אמיתי.',
+'Virtual money you started with. Changing it adjusts your cash by the difference.':'הכסף הווירטואלי שהתחלתם איתו. שינוי שלו מעדכן את המזומן בהפרש.',
+'Add or remove cash ($)':'הפקדה או משיכה של מזומן ($)','Deposit (positive) or withdraw (negative) virtual money.':'הפקדה (מספר חיובי) או משיכה (מספר שלילי) של כסף וירטואלי.','Apply':'ביצוע',
+'Backup':'גיבוי','Your data is saved automatically in data.json next to this site. You can also download a copy or restore one.':'הנתונים נשמרים אוטומטית בקובץ data.json ליד האתר. אפשר גם להוריד עותק או לשחזר אחד.',
+'Your trades are saved to your account and show up on any device you log in from. You can also download a backup.':'העסקאות נשמרות בחשבון שלכם ומופיעות בכל מכשיר שתתחברו ממנו. אפשר גם להוריד גיבוי.',
+'Your trades are saved in this browser. Download a backup now and then, and restore it to use another device or browser.':'העסקאות נשמרות בדפדפן הזה. הורידו גיבוי מדי פעם, ושחזרו אותו כדי להשתמש במכשיר או בדפדפן אחר.',
+'Download':'הורדה','Restore':'שחזור','Reset this account':'איפוס החשבון הזה','Deletes all trades and holdings in this account and starts over with its starting cash. Your other accounts are not touched.':'מוחק את כל העסקאות והמניות בחשבון הזה ומתחיל מחדש עם המזומן ההתחלתי שלו. החשבונות האחרים לא משתנים.',
+'Reset...':'איפוס...','This deletes every trade and holding in this account.':'פעולה זו מוחקת את כל העסקאות והמניות בחשבון הזה.','Yes, reset everything':'כן, לאפס הכול',
+'Commission saved.':'העמלה נשמרה.','Starting cash updated.':'המזומן ההתחלתי עודכן.','You cannot withdraw more than your cash.':'אי אפשר למשוך יותר מהמזומן שיש לכם.','Backup restored.':'הגיבוי שוחזר.','That file is not a Paper Trader backup.':'הקובץ הזה אינו גיבוי של Paper Trader.','Account reset.':'החשבון אופס.',
+// log in
+'Practice trading stocks with virtual money. Each account has its own portfolio.':'תרגול מסחר במניות עם כסף וירטואלי. לכל משתמש יש תיק משלו.','Log in':'התחברות','Username':'שם משתמש','Password':'סיסמה','Repeat password':'סיסמה שוב',
+'At least 8 characters. Your password is stored scrambled (hashed), never as plain text.':'לפחות 8 תווים. הסיסמה נשמרת מוצפנת (hashed), אף פעם לא כטקסט רגיל.',
+'The two passwords are different.':'שתי הסיסמאות שונות.','Something went wrong. Try again.':'משהו השתבש. נסו שוב.','No connection. Try again.':'אין חיבור. נסו שוב.',
+'Accounts are not turned on for this site.':'חשבונות משתמש לא מופעלים באתר הזה.','Too many tries. Wait 15 minutes and try again.':'יותר מדי ניסיונות. חכו 15 דקות ונסו שוב.','Bad request':'בקשה לא תקינה',
+'Username: 3 to 30 letters, numbers, dots, dashes or underscores.':'שם משתמש: 3 עד 30 אותיות, ספרות, נקודות, מקפים או קווים תחתונים.','Password must be at least 8 characters.':'הסיסמה צריכה להיות באורך 8 תווים לפחות.',
+'That username is taken.':'שם המשתמש הזה תפוס.','Wrong username or password.':'שם משתמש או סיסמה שגויים.',
+// footer
+'Virtual money only, not financial advice.':'כסף וירטואלי בלבד, לא ייעוץ פיננסי.',
+'Paper Trader runs on your computer. Keep the "Paper Trader" black window open while you use it. Virtual money only, not financial advice.':'Paper Trader רץ על המחשב שלך. השאירו את החלון השחור "Paper Trader" פתוח בזמן השימוש. כסף וירטואלי בלבד, לא ייעוץ פיננסי.',
+'You bought':'קנית','You sold':'מכרת','Language':'שפה'
+};
+const HE_TYPE = {'market':'שוק','limit':'לימיט','stop':'סטופ','stop-limit':'סטופ-לימיט','trailing stop':'סטופ נגרר','limit (take profit)':'לימיט (מימוש רווח)','stop-loss':'סטופ-לוס','take-profit':'מימוש רווח'};
+const HE_SIDE = {buy:'קנייה', sell:'מכירה', bought:'נקנו', sold:'נמכרו'};
+// patterns: {} any value, {T} order type name, {S} side word. Hebrew uses {0},{1},... in order of appearance
+const HE_PAT = [
+['· score {}','· ציון {0}'],['Score {}','ציון {0}'],
+['Best scores of {} popular US and Israeli stocks, checked at {}. Tap one for details. Not advice.','הציונים הטובים ביותר מתוך {0} מניות פופולריות בארה״ב ובישראל, נבדק ב-{1}. לחצו על אחת לפרטים. לא ייעוץ.'],
+['Picked from the best scores of {} popular US and Israeli stocks, checked at {}. Not advice.','נבחרה מתוך הציונים הטובים ביותר של {0} מניות פופולריות בארה״ב ובישראל, נבדק ב-{1}. לא ייעוץ.'],
+['{} today','{0} היום'],['Since {}','מאז {0}'],['Week of {}','שבוע של {0}'],['Change on {}','השינוי ב-{0}'],
+['The price is above its 200-day average ({}), so the long-term trend is up.','המחיר מעל ממוצע 200 הימים ({0}), כלומר המגמה לטווח ארוך עולה.'],
+['The price is below its 200-day average ({}), so the long-term trend is down.','המחיר מתחת לממוצע 200 הימים ({0}), כלומר המגמה לטווח ארוך יורדת.'],
+['The price is above its 50-day average.','המחיר מעל ממוצע 50 הימים.'],['The price is below its 50-day average.','המחיר מתחת לממוצע 50 הימים.'],
+['It gained {} over the last 6 months.','היא עלתה {0} בחצי השנה האחרונה.'],['It lost {} over the last 6 months.','היא ירדה {0} בחצי השנה האחרונה.'],['Roughly flat over 6 months ({}).','כמעט ללא שינוי בחצי שנה ({0}).'],
+['RSI is {}: it rose fast lately and is "overheated", so a pullback is common.','מדד RSI הוא {0}: היא עלתה מהר לאחרונה והיא "מחוממת מדי", כך שתיקון למטה נפוץ.'],
+['RSI is {}: it fell hard lately and is "oversold", sometimes a bounce follows.','מדד RSI הוא {0}: היא ירדה חזק לאחרונה והיא "במכירת יתר", ולפעמים אחרי זה באה קפיצה.'],
+['RSI is {}: no extreme buying or selling right now.','מדד RSI הוא {0}: אין כרגע קנייה או מכירה קיצוניות.'],
+['It trades near its 1-year high ({}).','היא נסחרת קרוב לשיא השנתי שלה ({0}).'],['It is {} below its 1-year high: cheap, or falling for a reason.','היא {0} מתחת לשיא השנתי: זולה, או שיורדת מסיבה טובה.'],
+['Very bumpy: typical yearly swings around {}. Expect big ups and downs.','תנודתית מאוד: תנודות שנתיות טיפוסיות של בערך {0}. צפו לעליות וירידות גדולות.'],['Fairly steady: yearly swings around {}.','יציבה למדי: תנודות שנתיות של בערך {0}.'],
+['P/E of {}: investors pay a lot for each dollar of profit, so it is priced for big growth.','מכפיל רווח של {0}: משקיעים משלמים הרבה על כל דולר רווח, כלומר המחיר מניח צמיחה גדולה.'],
+['P/E of {}: a reasonable price for its profits.','מכפיל רווח של {0}: מחיר סביר ביחס לרווחים.'],['P/E of {}: a middle-of-the-road valuation.','מכפיל רווח של {0}: הערכת שווי ממוצעת.'],
+['Sales are growing fast ({} vs last year).','המכירות צומחות מהר ({0} לעומת השנה שעברה).'],['Sales are shrinking ({} vs last year).','המכירות מתכווצות ({0} לעומת השנה שעברה).'],['Sales are growing slowly ({}).','המכירות צומחות לאט ({0}).'],
+['Very profitable: keeps {} cents of every dollar of sales.','רווחית מאוד: נשארים לה {0} סנט מכל דולר של מכירות.'],
+['{} Wall Street analysts mostly rate it a buy.','{0} אנליסטים בוול סטריט ממליצים עליה בעיקר לקנייה.'],['{} analysts are lukewarm or negative on it.','{0} אנליסטים פושרים או שליליים לגביה.'],['{} analysts mostly say hold.','{0} אנליסטים אומרים בעיקר להחזיק.'],
+["Analysts' average price target is {}, about {} above today.",'מחיר היעד הממוצע של האנליסטים הוא {0}, בערך {1} מעל המחיר היום.'],
+["Analysts' average target ({}) is below today's price.",'מחיר היעד הממוצע של האנליסטים ({0}) נמוך מהמחיר היום.'],["Analysts' average target is {} ({}).",'מחיר היעד הממוצע של האנליסטים הוא {0} ({1}).'],
+['A day\'s normal move is about {}. A "mental stop" near {} (about {}) limits a bad loss.','תנועה רגילה ביום היא בערך {0}. "סטופ בראש" ליד {1} (בערך {2}) מגביל הפסד גדול.'],
+['It pays a dividend of about {} a year.','היא משלמת דיבידנד של בערך {0} בשנה.'],['Next earnings report around {}. Prices often jump or drop on that day.','הדוח הכספי הבא בסביבות {0}. ביום כזה המחיר קופץ או צונח לעיתים קרובות.'],
+['In the last year it once fell {} from a peak. Make sure you could sit through a drop like that.','בשנה האחרונה היא ירדה פעם {0} משיא. ודאו שתוכלו לעמוד בירידה כזו.'],
+['{} sh','{0} מניות'],['{} employees','{0} עובדים'],['· {} sales','· {0} מכירות'],['· {} sale','· מכירה {0}'],['· tax {}','· מס {0}'],['· after tax {}','· אחרי מס {0}'],['{} since start','{0} מההתחלה'],['After {} tax','אחרי מס {0}'],
+['Could not load {}: {}. Check the ticker.','לא הצלחנו לטעון את {0}: {1}. בדקו את הסימול.'],['Could not load {}: {}. Check the ticker{}','לא הצלחנו לטעון את {0}: {1}. בדקו את הסימול{2}'],['No price for {}','אין מחיר עבור {0}'],
+// trade box explanations (the part after the bold title)
+['at the current price (about {}). The fastest and simplest choice. If the price is jumping around, you may pay a few cents more or less than what you see.','במחיר הנוכחי (בערך {0}). הבחירה המהירה והפשוטה ביותר. אם המחיר קופץ, ייתכן שתשלמו כמה סנטים יותר או פחות ממה שאתם רואים.'],
+['at the current price (about {}). The fastest and simplest choice.','במחיר הנוכחי (בערך {0}). הבחירה המהירה והפשוטה ביותר.'],
+['You choose the most you are willing to pay. Example: the price is {}. Put a limit of {}, and the order waits. If the stock falls to {}, you buy. If it never gets that low, nothing happens and you keep your cash.','אתם בוחרים כמה לכל היותר אתם מוכנים לשלם. דוגמה: המחיר {0}. שמים לימיט של {1}, והפקודה מחכה. אם המניה יורדת ל-{2}, קונים. אם היא אף פעם לא יורדת כל כך, לא קורה כלום והמזומן נשאר אצלכם.'],
+["People use this to jump in when a stock starts rising. Example: the price is {}. Put a stop of {}. If the stock rises to {}, you buy. If it doesn't, nothing happens.",'משתמשים בזה כדי להיכנס כשמניה מתחילה לעלות. דוגמה: המחיר {0}. שמים סטופ של {1}. אם המניה עולה ל-{2}, קונים. אם לא, לא קורה כלום.'],
+['When the price climbs to your stop price, the order "wakes up", but it only buys at your limit price or lower. Example: stop {}, limit {}. It buys once the price reaches {}, but never pays more than {}. Protects you from paying too much in a sudden jump, but it might not happen at all.','כשהמחיר מטפס למחיר הסטופ, הפקודה "מתעוררת", אבל קונה רק במחיר הלימיט או פחות. דוגמה: סטופ {0}, לימיט {1}. היא קונה כשהמחיר מגיע ל-{2}, אבל אף פעם לא משלמת יותר מ-{3}. מגן עליכם מתשלום גבוה מדי בקפיצה פתאומית, אבל ייתכן שלא תתבצע בכלל.'],
+['The order follows the price down and remembers the lowest point. It buys once the price rises by your percent from that low. Example with 5%: the stock slides from {} to {}, then climbs back. You buy at about {}, which is 5% above the low.','הפקודה עוקבת אחרי המחיר כלפי מטה וזוכרת את הנקודה הנמוכה ביותר. היא קונה כשהמחיר עולה באחוז שבחרתם מעל השפל. דוגמה עם 5%: המניה יורדת מ-{0} ל-{1}, ואז מטפסת חזרה. אתם קונים בערך ב-{2}, שזה 5% מעל השפל.'],
+["Use it to grab a profit at a target. Example: the price is {}. Put a limit of {}. If the stock climbs to {}, you sell and take the profit. If it doesn't get there, you keep the shares.",'משתמשים בזה כדי לממש רווח ביעד. דוגמה: המחיר {0}. שמים לימיט של {1}. אם המניה מטפסת ל-{2}, מוכרים ולוקחים את הרווח. אם היא לא מגיעה לשם, המניות נשארות אצלכם.'],
+['It limits how much you can lose. Example: the price is {}. Put a stop-loss at {}. If the stock drops to {}, it sells, so you lose about 7% and no more. In a sudden crash it can sell a little below your price.','היא מגבילה כמה אפשר להפסיד. דוגמה: המחיר {0}. שמים סטופ-לוס ב-{1}. אם המניה יורדת ל-{2}, היא נמכרת, כך שמפסידים בערך 7% ולא יותר. בקריסה פתאומית היא יכולה להימכר קצת מתחת למחיר שלכם.'],
+["When the price falls to your stop price, it tries to sell, but never below your limit price. Example: stop {}, limit {}. You won't sell at a panic price, but if the stock drops straight past {}, it won't sell and you keep holding.",'כשהמחיר יורד למחיר הסטופ, היא מנסה למכור, אבל אף פעם לא מתחת למחיר הלימיט. דוגמה: סטופ {0}, לימיט {1}. לא תמכרו במחיר של פאניקה, אבל אם המניה צונחת ישר מתחת ל-{2}, היא לא תימכר ותמשיכו להחזיק.'],
+['It remembers the highest price since you set it, and sells if the price falls by your percent from that high. Example with 10%: the stock rises from {} to {}, so the safety net moves up to {}. If it then falls to {}, you sell and keep most of the gain.','היא זוכרת את המחיר הגבוה ביותר מאז שהגדרתם אותה, ומוכרת אם המחיר יורד באחוז שבחרתם מהשיא. דוגמה עם 10%: המניה עולה מ-{0} ל-{1}, אז רשת הביטחון עולה ל-{2}. אם היא יורדת אחר כך ל-{3}, מוכרים ושומרים על רוב הרווח.'],
+['{} from the low','{0} מהשפל'],['{} from the high','{0} מהשיא'],
+['Buy {} now','קנייה של {0} עכשיו'],['Sell {} now','מכירה של {0} עכשיו'],['Place {T} {S} order','שליחת פקודת {1} {0}'],
+['You can sell up to {} shares.','אפשר למכור עד {0} מניות.'],['You can sell up to {} shares{}','אפשר למכור עד {0} מניות{1}'],["You don't own any {}.",'אין לך מניות {0}.'],['Sell date is before your first buy ({}).','תאריך המכירה לפני הקנייה הראשונה שלך ({0}).'],
+['Not enough free cash (you have {}).','אין מספיק מזומן פנוי (יש לך {0}).'],['Take-profit must be above the buy price ({}).','מימוש הרווח צריך להיות מעל מחיר הקנייה ({0}).'],['Stop-loss must be below the buy price ({}).','הסטופ-לוס צריך להיות מתחת למחיר הקנייה ({0}).'],
+["A stop buy must be above today's price ({}), or it would buy right away. Use a market order for that.",'קניית סטופ צריכה להיות מעל המחיר היום ({0}), אחרת היא תקנה מיד. לשם כך השתמשו בפקודת שוק.'],
+["A stop-loss must be below today's price ({}), or it would sell right away.",'סטופ-לוס צריך להיות מתחת למחיר היום ({0}), אחרת הוא ימכור מיד.'],
+['Done: {S} {} {} for {} ({}).','בוצע: {0} {1} {2} ב-{3} ({4}).'],
+['Order placed: {T} {S} of {} {}. It will happen automatically when the price is reached.','הפקודה נשלחה: {1} {0} של {2} {3}. היא תתבצע אוטומטית כשהמחיר יגיע.'],
+['{T} {S} order for {} expired without happening.','פקודת {1} {0} עבור {2} פגה בלי להתבצע.'],['Your {} buy order was canceled: not enough cash.','פקודת הקנייה שלך ל-{0} בוטלה: אין מספיק מזומן.'],
+['{T} order: {S} {} {} at {} on {}.','פקודת {0}: {1} {2} {3} ב-{4} בתאריך {5}.'],['{T} {S}:','{0} {1}:'],['happened at {} on {}','התבצעה ב-{0} בתאריך {1}'],
+['wakes at {}','מתעוררת ב-{0}'],['at or above {}','ב-{0} או יותר'],['at or below {}','ב-{0} או פחות'],['pay max {}','לשלם עד {0}'],['min {}','מינימום {0}'],['{} bounce from low','קפיצה של {0} מהשפל'],['{} drop from high','ירידה של {0} מהשיא'],
+['Added {}.','הופקדו {0}.'],['Withdrew {}.','נמשכו {0}.'],['Tax set to {}.','המס נקבע ל-{0}.'],
+['Delete "{}" and all its trades?','למחוק את "{0}" ואת כל העסקאות שלו?'],['Created "{}" with {}. You are now using it.','נוצר "{0}" עם {1}. עכשיו אתם משתמשים בו.'],['Account {}','חשבון {0}'],
+['Tell me when {}','תודיעו לי כש-{0}'],['▲ above {}','▲ מעל {0}'],['▼ below {}','▼ מתחת ל-{0}'],
+['{} is already on your watchlist.','{0} כבר ברשימת המעקב שלך.'],['Could not find a stock called {}.','לא מצאנו מניה בשם {0}.'],
+['{} is already above {} (now {}). Pick a price it has not reached yet.','{0} כבר מעל {1} (עכשיו {2}). בחרו מחיר שהיא עוד לא הגיעה אליו.'],
+['{} is already below {} (now {}). Pick a price it has not reached yet.','{0} כבר מתחת ל-{1} (עכשיו {2}). בחרו מחיר שהיא עוד לא הגיעה אליו.'],
+['Alert saved: {} rises above {}.','ההתראה נשמרה: {0} עולה מעל {1}.'],['Alert saved: {} drops below {}.','ההתראה נשמרה: {0} יורדת מתחת ל-{1}.'],
+['{} rises above {}: happened {}, price {}','{0} עלתה מעל {1}: קרה ב-{2}, מחיר {3}'],['{} drops below {}: happened {}, price {}','{0} ירדה מתחת ל-{1}: קרה ב-{2}, מחיר {3}'],
+['Price alert: {} rises above {}. It happened {} at about {}.','התראת מחיר: {0} עלתה מעל {1}. זה קרה ב-{2} בערך ב-{3}.'],['Price alert: {} drops below {}. It happened {} at about {}.','התראת מחיר: {0} ירדה מתחת ל-{1}. זה קרה ב-{2} בערך ב-{3}.'],
+['Paper Trader version {} ({}).','Paper Trader גרסה {0} ({1}).']
+];
+const HE_MON = {Jan:'בינו׳',Feb:'בפבר׳',Mar:'במרץ',Apr:'באפר׳',May:'במאי',Jun:'ביוני',Jul:'ביולי',Aug:'באוג׳',Sep:'בספט׳',Oct:'באוק׳',Nov:'בנוב׳',Dec:'בדצמ׳'};
+const HE_DAY = {Sun:'יום א׳',Mon:'יום ב׳',Tue:'יום ג׳',Wed:'יום ד׳',Thu:'יום ה׳',Fri:'יום ו׳',Sat:'יום ש׳'};
+const LRI = '⁦', PDI = '⁩';
+const isoNum = x => /[֐-׿]/.test(x) || !/[\d$₪%]/.test(x) ? x : LRI + x + PDI;
+function heDates(t){
+  return t.replace(/\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b,?/g, (m,d) => HE_DAY[d] + (m.endsWith(',')?',':''))
+          .replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, (m,n,mo) => n + ' ' + HE_MON[mo]);
+}
+const HE_PATC = HE_PAT.map(([en, he]) => {
+  const kinds = [];
+  const src = en.split(/(\{\}|\{T\}|\{S\})/).map(p => {
+    if (p === '{}') { kinds.push('v'); return '(.+?)'; }
+    if (p === '{T}') { kinds.push('T'); return '([A-Za-z][A-Za-z() -]*?)'; }
+    if (p === '{S}') { kinds.push('S'); return '(buy|sell|bought|sold)'; }
+    return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }).join('');
+  return {rx: new RegExp('^' + src + '$', 'i'), kinds, he};
+});
+function trValue(v){ const e = HE_EXACT[v]; if (e) return e; if (/^\d/.test(v) || /^[A-Z]{3},? /.test(v)) return isoNumOrDate(v); return isoNum(v); }
+function isoNumOrDate(v){ const d = heDates(v); return d !== v ? d : isoNum(v); }
+function trCore(t){
+  if (HE_EXACT[t] !== undefined) return HE_EXACT[t];
+  for (const p of HE_PATC) {
+    const m = t.match(p.rx); if (!m) continue;
+    const vals = m.slice(1).map((v, i) => p.kinds[i] === 'T' ? (HE_TYPE[v.toLowerCase()] || v) : p.kinds[i] === 'S' ? (HE_SIDE[v.toLowerCase()] || v) : trValue(v));
+    return p.he.replace(/\{(\d+)\}/g, (_, i) => vals[+i]);
+  }
+  return null;
+}
+function tr(text){
+  if (LANG !== 'he' || !text) return text;
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (!t || /[\u0590-\u05FF\u2066\u2068\u2069]/.test(t)) return text;
+  let out = trCore(t);
+  if (out == null && /[.!?] /.test(t)) {   // several sentences in one piece of text
+    const parts = t.split(/(?<=[.!?])\s+(?=[A-Z"])/);
+    const done = parts.map(trCore);
+    if (done.every(x => x != null)) out = done.join(' ');
+  }
+  if (out == null) {
+    const d = heDates(t);
+    if (d !== t) out = d;
+    else if (!/[a-z]{2}/.test(t) && /[\d$₪%A-Z]/.test(t)) out = LRI + t + PDI;   // numbers, prices and tickers stay left-to-right
+    else if (/[A-Za-z]/.test(t)) out = '\u2068' + t + PDI;   // names and other English text keep their own direction
+  }
+  if (out == null) return text;
+  const lead = text.match(/^\s*/)[0], trail = text.match(/\s*$/)[0];
+  return lead + out + trail;
+}
+const I18N_ATTRS = ['placeholder', 'title', 'aria-label'];
+function trNode(n){
+  if (n.nodeType === 3) {
+    const p = n.parentElement; if (!p || p.closest('script,style,#chart')) return;
+    if (n.nodeValue === n.__he) return;
+    const v = tr(n.nodeValue); if (v !== n.nodeValue) { n.__he = v; n.nodeValue = v; }
+  } else if (n.nodeType === 1) {
+    if (n.matches('script,style')) return;
+    I18N_ATTRS.forEach(a => { const v = n.getAttribute(a); if (v) { const t = tr(v); if (t !== v) n.setAttribute(a, t); } });
+    n.querySelectorAll('[placeholder],[title],[aria-label]').forEach(e => I18N_ATTRS.forEach(a => { const v = e.getAttribute(a); if (v) { const t = tr(v); if (t !== v) e.setAttribute(a, t); } }));
+    const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; const list = [];
+    while (x = w.nextNode()) list.push(x);
+    list.forEach(trNode);
+  }
+}
+if (LANG === 'he') {
+  document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl';
+  document.title = 'Paper Trader: מסחר וירטואלי במניות';
+  trNode(document.body);
+  new MutationObserver(ms => ms.forEach(m => {
+    if (m.type === 'characterData') trNode(m.target);
+    else if (m.type === 'attributes') { const v = m.target.getAttribute(m.attributeName); if (v) { const t = tr(v); if (t !== v) m.target.setAttribute(m.attributeName, t); } }
+    else m.addedNodes.forEach(trNode);
+  })).observe(document.body, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:I18N_ATTRS});
+}
+document.getElementById('langBtn').textContent = LANG === 'he' ? 'English' : 'עברית';
+document.getElementById('langBtn').title = LANG === 'he' ? 'Switch to English' : 'מעבר לעברית';
+document.getElementById('langBtn').addEventListener('click', () => {
+  try { localStorage.setItem('papertrader-lang', LANG === 'he' ? 'en' : 'he'); } catch(e) {}
+  location.reload();
+});
+</script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -759,7 +1081,7 @@ function drawChart(c){
   const dark = isDark();
   const up = dark ? '#2fbf74' : '#11804b', dn = dark ? '#ff6b4f' : '#d23a1f', grid = dark ? '#26292d' : '#eef0f2';
   if (lwChart) { lwChart.remove(); lwChart = null; }
-  lwChart = LightweightCharts.createChart(el, {autoSize:true, layout:{background:{color:'transparent'}, textColor:ink, fontFamily:'Geist, system-ui, sans-serif'}, grid:{vertLines:{color:grid}, horzLines:{color:grid}}, rightPriceScale:{borderVisible:false}, timeScale:{borderVisible:false}, crosshair:{mode:0}});
+  lwChart = LightweightCharts.createChart(el, {autoSize:true, localization:{locale: LANG==='he' ? 'he-IL' : 'en-US'}, layout:{background:{color:'transparent'}, textColor:ink, fontFamily:'Geist, system-ui, sans-serif'}, grid:{vertLines:{color:grid}, horzLines:{color:grid}}, rightPriceScale:{borderVisible:false}, timeScale:{borderVisible:false}, crosshair:{mode:0}});
   const vol = lwChart.addHistogramSeries({priceFormat:{type:'volume'}, priceScaleId:'', lastValueVisible:false, priceLineVisible:false});
   vol.priceScale().applyOptions({scaleMargins:{top:0.82, bottom:0}});
   vol.setData(c.map(x=>({time:x.time, value:x.volume, color: x.close>=x.open ? up+'55' : dn+'55'})));
@@ -776,7 +1098,7 @@ function drawChart(c){
     const line = lwChart.addLineSeries({color:col, lineWidth:2, priceLineVisible:false, lastValueVisible:false, crosshairMarkerVisible:false});
     line.setData(all.map((x,i)=>({time:x.time, value:sma(cl,n,i)})).filter(p=>p.value!=null && p.time>=first));
   });
-  const buys = S.trades.filter(t=>t.symbol===cur.sym && t.date>=first).map(t=>({time:t.date, position:t.type==='buy'?'belowBar':'aboveBar', color:t.type==='buy'?up:dn, shape:t.type==='buy'?'arrowUp':'arrowDown', text:t.type==='buy'?'You bought':'You sold'}));
+  const buys = S.trades.filter(t=>t.symbol===cur.sym && t.date>=first).map(t=>({time:t.date, position:t.type==='buy'?'belowBar':'aboveBar', color:t.type==='buy'?up:dn, shape:t.type==='buy'?'arrowUp':'arrowDown', text:tr(t.type==='buy'?'You bought':'You sold')}));
   const tset = new Set(c.map(x=>x.time)); const mk = buys.filter(m=>tset.has(m.time)).sort((a,b)=>a.time<b.time?-1:1);
   if (mk.length) cand.setMarkers(mk);
   const smaAt = {};
@@ -1556,7 +1878,7 @@ async function checkAlerts(){
   save();
   const lines = hit.map(a => `Price alert: ${alertText(a)}. It happened ${fDay(a.hitDate)} at about ${fUSD(a.hitPrice)}.`);
   toast(lines);
-  try { if ('Notification' in window && Notification.permission === 'granted') hit.forEach((a,i) => new Notification('Paper Trader price alert', {body: lines[i], icon:'/icon-192.png', tag:'pt-alert-'+a.id})); } catch(e) {}
+  try { if ('Notification' in window && Notification.permission === 'granted') hit.forEach((a,i) => new Notification(tr('Paper Trader price alert'), {body: tr(lines[i]), icon:'/icon-192.png', tag:'pt-alert-'+a.id})); } catch(e) {}
   if (!$('#v-portfolio').hidden) renderWatchPanel();
 }
 setInterval(checkAlerts, 60000);
