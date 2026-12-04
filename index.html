@@ -62,6 +62,16 @@ h3{font-size:15px;margin:0 0 6px}
 .ohlc span{white-space:nowrap}
 .ohlc em{font-style:normal;color:var(--mute);margin-right:4px}
 .ohlc .hintc{color:var(--mute);font-size:12px;margin-left:auto}
+.cguide{margin-top:10px;font-size:14px}
+.cguide summary{cursor:pointer;font-weight:600;color:var(--ink);padding:6px 0}
+.cg{background:var(--soft);border-radius:8px;padding:12px 14px;margin-top:6px;line-height:1.55}
+.cg p{margin:4px 0 8px}
+.cg h3{margin:12px 0 4px}
+.cgrow{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.cgrow svg{flex:none;max-width:100%;height:auto;background:var(--panel);border-radius:8px}
+.cgrow>div{flex:1 1 260px}
+.cgrow h3{margin-top:0}
+.cgk{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px;flex-wrap:wrap}
 .legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
 .top{align-items:start}
@@ -277,7 +287,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
 <body>
 <header><div class="wrap">
   <div class="toprow">
-    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v3.0</span></div>
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v3.1</span></div>
     <button class="themebtn" id="themeBtn" type="button"></button>
     <div class="acct" id="acctBox" title="Practice account"><label for="acctSel" class="sia">Account</label><select id="acctSel"></select></div>
     <div class="user" id="userBox" hidden><span><span class="sia">Signed in as </span><b id="userName"></b></span><button id="logoutBtn">Log out</button></div>
@@ -340,6 +350,42 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
         <div class="ohlc" id="ohlc"></div>
         <div id="chart"></div>
         <div class="legend"><span><i style="background:var(--acc)"></i>50-day average</span><span><i style="background:#3f6fb0"></i>200-day average</span><span><i style="background:var(--ink)"></i>Price line: closing price each day</span><span>Bars at the bottom: daily volume</span><span>Move the mouse (or press and drag on a phone) over the chart to see any day's prices</span></div>
+        <details class="cguide" id="chartGuide"><summary>What am I looking at? A simple guide to this chart</summary>
+          <div class="cg">
+            <div class="cgrow">
+              <svg viewBox="0 0 250 150" width="250" height="150" role="img" aria-label="A green candle and a red candle with their parts labeled">
+                <g style="stroke:var(--up);fill:var(--up)"><line x1="45" y1="12" x2="45" y2="138" stroke-width="2"/><rect x="31" y="40" width="28" height="64" rx="2"/></g>
+                <g style="stroke:var(--down);fill:var(--down)"><line x1="160" y1="18" x2="160" y2="132" stroke-width="2"/><rect x="146" y="42" width="28" height="58" rx="2"/></g>
+                <g style="fill:var(--ink);font:11px Geist,system-ui,sans-serif">
+                  <text x="64" y="16">Highest price</text><text x="64" y="44">Closed here</text><text x="64" y="104">Opened here</text><text x="64" y="138">Lowest price</text>
+                  <text x="179" y="22">Highest</text><text x="179" y="46">Opened</text><text x="179" y="100">Closed</text><text x="179" y="134">Lowest</text>
+                </g>
+                <g style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="2 2"><line x1="47" y1="12" x2="62" y2="12"/><line x1="59" y1="40" x2="62" y2="40"/><line x1="59" y1="104" x2="62" y2="104"/><line x1="47" y1="138" x2="62" y2="138"/>
+                <line x1="162" y1="18" x2="177" y2="18"/><line x1="174" y1="42" x2="177" y2="42"/><line x1="174" y1="100" x2="177" y2="100"/><line x1="162" y1="132" x2="177" y2="132"/></g>
+              </svg>
+              <div>
+                <h3>Candles: one candle is one day</h3>
+                <p>Each candle shows what the price did during one day (one week on the 5Y view).</p>
+                <p><b class="up">Green candle:</b> the price went <b>up</b> that day. It opened at the bottom of the box and closed at the top.</p>
+                <p><b class="down">Red candle:</b> the price went <b>down</b> that day. It opened at the top of the box and closed at the bottom.</p>
+                <p><b>The box (body)</b> is the distance between the opening and closing price. A tall box means a big move. A tiny box means the price ended almost where it started.</p>
+                <p><b>The thin lines (wicks)</b> show the highest and lowest price reached during the day, even if it did not stay there.</p>
+              </div>
+            </div>
+            <h3>The lines</h3>
+            <p><span class="cgk" style="background:var(--ink)"></span><b>Price line:</b> the closing price of each day joined together. It is the simplest way to see if the stock went up or down over time.</p>
+            <p><span class="cgk" style="background:var(--acc)"></span><b>50-day average:</b> the average closing price of the last 50 trading days (about 2.5 months). It smooths out the daily noise and shows the <b>short-term direction</b>. Price above this line usually means the stock has been doing well lately. Price below it means it has been weak lately.</p>
+            <p><span class="cgk" style="background:#3f6fb0"></span><b>200-day average:</b> the average of the last 200 trading days (about 10 months). It shows the <b>long-term direction</b>. Many investors only like to buy when the price is above this line.</p>
+            <p><b>When the two averages cross:</b> if the 50-day line moves up above the 200-day line, traders call it a "golden cross", a sign the trend is turning up. If it falls below, it is called a "death cross", a sign of weakness. They are hints, not promises.</p>
+            <p><b>Dotted line with a price label on the right:</b> the latest price, so you can compare it with any day on the chart.</p>
+            <h3>The other parts</h3>
+            <p><b>Bars at the bottom (volume):</b> how many shares were traded that day. A tall bar means a lot of people were buying and selling. A big price move with a tall bar is taken more seriously than one with a small bar. Green bars are up days, red bars are down days.</p>
+            <p><b>Arrows marked "You bought" / "You sold":</b> the days you made your own trades, so you can see if you bought at a good moment.</p>
+            <p><b>1M to 5Y buttons:</b> how much time the chart shows, from one month to five years. Long views show the big trend, short views show recent moves.</p>
+            <p><b>The box above the chart:</b> move your mouse over the chart (or press and drag on a phone) to see the exact prices of that day: open, high, low, close, how much it changed and the averages.</p>
+            <p class="mute small">A simple way to read it: green candles mostly above both averages, with the 50-day line above the 200-day line, usually means a healthy upward trend. Red candles falling below both lines usually means it is better to wait. No chart can predict the future, so use it together with the verdict and the facts below.</p>
+          </div>
+        </details>
       </div>
       <div class="side">
         <div class="panel" id="tradeBox">
@@ -481,7 +527,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
   </div>
 </div>
 <div id="toast" hidden></div>
-<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 3.0 (4 Dec 2026).</span></footer>
+<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 3.1 (4 Dec 2026).</span></footer>
 </div>
 
 <script>
