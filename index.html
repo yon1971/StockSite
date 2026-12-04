@@ -187,6 +187,14 @@ td a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
 #auth{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
 .authcard{width:min(400px,100%)}
 #authSeg button.on{background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.acct{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;color:#c9ccd1}
+.acct select{background:#1d1f23;color:#fff;border:1px solid #3a3d42;border-radius:6px;padding:4px 8px;font:inherit;font-size:13px;max-width:46vw;cursor:pointer}
+#acctTable td{vertical-align:middle}
+#acctTable tr.acton td{background:var(--soft)}
+#acctTable .acbtns{white-space:nowrap;text-align:right}
+#acctTable .acbtns .btn2{padding:5px 10px;font-size:13px}
+.acnew{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:14px}
+.acnew .inp{width:auto;min-width:0}
 .user{display:flex;align-items:center;gap:8px;font-size:13px;color:#c9ccd1}
 .user b{color:#fff;font-weight:600}
 .user button{background:none;border:1px solid #3a3d42;color:#eceef0;border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;font-size:12px}
@@ -217,7 +225,8 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
 <body>
 <header><div class="wrap">
   <div class="toprow">
-    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v2.7</span></div>
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v2.8</span></div>
+    <div class="acct" id="acctBox" title="Practice account"><label for="acctSel" class="sia">Account</label><select id="acctSel"></select></div>
     <div class="user" id="userBox" hidden><span><span class="sia">Signed in as </span><b id="userName"></b></span><button id="logoutBtn">Log out</button></div>
   </div>
   <div class="hrow">
@@ -366,15 +375,25 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
 </section>
 
 <section id="v-settings" hidden>
+  <div class="panel" id="acctPanel" style="margin-bottom:16px">
+    <h2>Practice accounts</h2>
+    <p class="hint" style="margin:-6px 0 10px">Each account has its own cash, stocks, waiting orders and trade history, so you can try different strategies side by side. Pick the account you are using from the menu at the top of the page. The table compares how each one is doing.</p>
+    <div class="scroll"><table id="acctTable"></table></div>
+    <div class="acnew">
+      <div><label class="f" for="acNewName">New account name</label><input id="acNewName" class="inp" maxlength="40" placeholder="e.g. Long-term"></div>
+      <div><label class="f" for="acNewStart">Starting cash ($)</label><input id="acNewStart" class="inp" type="number" min="0" step="100" value="10000" style="width:130px"></div>
+      <button class="btn2" id="acNewBtn">Create account</button>
+    </div>
+  </div>
   <div class="panel settings">
-    <h2>Settings</h2>
+    <h2>Settings for <span id="sAcctName"></span></h2>
     <div class="item"><div><b>Tax on profit (%)</b><p>Israeli capital gains tax is 25% for most people. Used for new sales and for the totals.</p></div><input id="sTax" class="inp" type="number" min="0" max="100" step="0.5"></div>
     <div class="item"><div><b>Commission per trade ($)</b><p>A flat fee taken on each buy and sell, like a real broker.</p></div><input id="sFee" class="inp" type="number" min="0" step="0.5"></div>
     <div class="item"><div><b>Starting cash ($)</b><p>Virtual money you started with. Changing it adjusts your cash by the difference.</p></div><input id="sStart" class="inp" type="number" min="0" step="100"></div>
     <div class="item"><div><b>Add or remove cash ($)</b><p>Deposit (positive) or withdraw (negative) virtual money.</p></div><div style="display:flex;gap:6px"><input id="sDep" class="inp" type="number" step="100" placeholder="1000"><button class="btn2" id="sDepBtn">Apply</button></div></div>
     <div class="item"><div><b>Backup</b><p id="bkNote">Your data is saved automatically in data.json next to this site. You can also download a copy or restore one.</p></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn2" id="bkDown">Download</button><label class="btn2">Restore<input type="file" id="bkUp" accept=".json" hidden></label></div></div>
-    <div class="item"><div><b>Reset account</b><p>Deletes all trades and holdings and starts over with your starting cash.</p></div><button class="btn2 danger" id="resetBtn">Reset...</button></div>
-    <div id="resetConfirm" hidden class="confirm">This deletes every trade and holding. <button class="btn2 danger" id="resetYes">Yes, reset everything</button> <button class="btn2" id="resetNo">Cancel</button></div>
+    <div class="item"><div><b>Reset this account</b><p>Deletes all trades and holdings in this account and starts over with its starting cash. Your other accounts are not touched.</p></div><button class="btn2 danger" id="resetBtn">Reset...</button></div>
+    <div id="resetConfirm" hidden class="confirm">This deletes every trade and holding in this account. <button class="btn2 danger" id="resetYes">Yes, reset everything</button> <button class="btn2" id="resetNo">Cancel</button></div>
     <div class="msg" id="sMsg"></div>
   </div>
 </section>
@@ -397,7 +416,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
   </div>
 </div>
 <div id="toast" hidden></div>
-<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 2.7 (3 Dec 2026).</span></footer>
+<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 2.8 (4 Dec 2026).</span></footer>
 </div>
 
 <script>
@@ -542,7 +561,7 @@ function realized(){
 }
 const prices = {};
 async function refreshPrices(){
-  const syms = Object.keys(S.lots).filter(s => held(s) > 1e-9);
+  const syms = [...new Set([...Object.keys(S.lots).filter(s => held(s) > 1e-9), ...Object.values(S.accts?.data||{}).flatMap(a => Object.keys(a.lots||{}).filter(s => (a.lots[s]||[]).some(l => l.qty > 1e-9)))])];
   await Promise.all(syms.map(async s => { try { const m = await quote(s); prices[s] = {p:m.regularMarketPrice, prev:m.dayPrev, prev2:m.dayPrev2, prevDate:m.dayPrevDate}; } catch(e) {} }));
   try { await fxRate(); } catch(e) {}
 }
@@ -1233,17 +1252,115 @@ $('#csvBtn').addEventListener('click', () => {
 });
 
 /* ---------- settings ---------- */
-function renderSettings(){ $('#sTax').value = S.settings.tax; $('#sFee').value = S.settings.fee; $('#sStart').value = S.settings.start; }
+function renderSettings(){ $('#sAcctName').textContent = acctName(S.accts.active); renderAccounts(); $('#sTax').value = S.settings.tax; $('#sFee').value = S.settings.fee; $('#sStart').value = S.settings.start; }
 const flash = t => { $('#sMsg').innerHTML = `<span class="up">${esc(t)}</span>`; setTimeout(()=>$('#sMsg').textContent='', 2500); };
 $('#sTax').addEventListener('change', e => { const v = Math.min(100, Math.max(0, +e.target.value||0)); S.settings.tax = v; save(); renderHeader(); flash(`Tax set to ${v}%.`); });
 $('#sFee').addEventListener('change', e => { S.settings.fee = Math.max(0, +e.target.value||0); save(); flash('Commission saved.'); });
 $('#sStart').addEventListener('change', async e => { const v = Math.max(0, +e.target.value||0), diff = v - S.settings.start; S.cash = round(S.cash + diff, 4); S.settings.start = v; await ensureCashLog(); if (diff) await logCash('adjust', diff); save(); renderHeader(); flash('Starting cash updated.'); });
 $('#sDepBtn').addEventListener('click', () => { const v = +$('#sDep').value||0; if (!v) return; if (S.cash + v < 0) { $('#sMsg').innerHTML = '<span class="down">You cannot withdraw more than your cash.</span>'; return; } S.cash = round(S.cash+v,4); $('#sDep').value=''; ensureCashLog().then(() => logCash(v>0?'deposit':'withdraw', v)); save(); renderHeader(); flash(v>0?`Added ${fUSD(v)}.`:`Withdrew ${fUSD(-v)}.`); });
 $('#bkDown').addEventListener('click', () => dl('paper-trader-backup-' + today() + '.json', JSON.stringify(S, null, 1), 'application/json'));
-$('#bkUp').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!d.settings || !Array.isArray(d.trades)) throw 0; S = Object.assign(DEFAULT(), d); save(); renderSettings(); renderHeader(); flash('Backup restored.'); } catch(err) { $('#sMsg').innerHTML = '<span class="down">That file is not a Paper Trader backup.</span>'; } e.target.value=''; });
+$('#bkUp').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!d.settings || !Array.isArray(d.trades)) throw 0; if (d.accts) { S = Object.assign(DEFAULT(), d); ensureAccts(); } else putActive(d); save(); renderAcctMenu(); renderAccounts(); renderSettings(); renderHeader(); flash('Backup restored.'); } catch(err) { $('#sMsg').innerHTML = '<span class="down">That file is not a Paper Trader backup.</span>'; } e.target.value=''; });
 $('#resetBtn').addEventListener('click', () => $('#resetConfirm').hidden = false);
 $('#resetNo').addEventListener('click', () => $('#resetConfirm').hidden = true);
-$('#resetYes').addEventListener('click', () => { const keep = {settings:S.settings, watch:S.watch, names:S.names}; S = Object.assign(DEFAULT(), keep, {cash:S.settings.start}); ensureCashLog(); save(); renderHeader(); $('#resetConfirm').hidden = true; flash('Account reset.'); });
+$('#resetYes').addEventListener('click', () => { const keep = {settings:S.settings, watch:S.watch, names:S.names, accts:S.accts, last:S.last}; S = Object.assign(DEFAULT(), keep, {cash:S.settings.start}); ensureCashLog(); save(); renderHeader(); $('#resetConfirm').hidden = true; renderAccounts(); flash('Account reset.'); });
+
+/* ---------- practice accounts ----------
+   The active account's data lives on S itself (so everything else keeps working);
+   the other accounts are parked in S.accts.data until you switch to them. */
+const ACCT_FIELDS = ['settings','cash','lots','trades','orders','cashLog','deposits'];
+function ensureAccts(){
+  if (S.accts && S.accts.list && S.accts.list.length) { S.accts.data ||= {}; return; }
+  S.accts = {active:'a1', list:[{id:'a1', name:'Main account', created: (S.trades[0]?.date) || today()}], data:{}};
+}
+const acctName = id => (S.accts.list.find(a => a.id === id) || {}).name || 'Account';
+function takeActive(){ const o = {}; ACCT_FIELDS.forEach(k => { if (S[k] !== undefined) o[k] = S[k]; }); return o; }
+function putActive(o){ const d = DEFAULT(); ACCT_FIELDS.forEach(k => { S[k] = o[k] !== undefined ? o[k] : d[k]; }); if (o.deposits === undefined) delete S.deposits; }
+// run fn as if account `id` were active, without saving
+function withAcct(id, fn){
+  if (id === S.accts.active) return fn();
+  const keep = takeActive(); putActive(S.accts.data[id] || {});
+  try { return fn(); } finally { putActive(keep); }
+}
+function acctSummary(id){
+  return withAcct(id, () => {
+    const hv = holdingsValue(), total = S.cash + hv, r = realized();
+    const start = (S.cashLog && S.cashLog.length) ? S.cashLog.reduce((x,c)=>x+c.usd,0) : S.settings.start + (S.deposits||0);
+    const n = Object.keys(S.lots).filter(s => held(s) > 1e-9).length, open = (S.orders||[]).filter(o => o.status === 'open').length;
+    return {cash:S.cash, hv, total, start, gain: total - start, pct: start ? total/start - 1 : null, realizedAfterTax: r.aU, trades: S.trades.length, n, open};
+  });
+}
+function afterAcctChange(){
+  save(); renderAcctMenu(); renderHeader(); renderSettings(); renderAccounts();
+  try { renderOrders(); updateTrade(); } catch(e) {}
+  const v = document.querySelector('#tabs button.on')?.dataset.v || 'portfolio';
+  if (v !== 'settings') view(v);
+  ensureCashLog().catch(()=>{}); checkOrders();
+}
+function switchAcct(id){
+  if (id === S.accts.active || !S.accts.list.some(a => a.id === id)) return;
+  S.accts.data[S.accts.active] = takeActive();
+  putActive(S.accts.data[id] || {}); delete S.accts.data[id];
+  S.accts.active = id;
+  afterAcctChange();
+  refreshPrices().then(() => { renderHeader(); renderAccounts(); });
+}
+function newAcct(name, start){
+  const id = 'a' + uid();
+  S.accts.list.push({id, name, created: today()});
+  S.accts.data[id] = {settings:{tax:S.settings.tax, fee:S.settings.fee, start}, cash:start, lots:{}, trades:[], orders:[], cashLog:[]};
+  switchAcct(id);
+}
+function deleteAcct(id){
+  if (S.accts.list.length < 2) return;
+  if (id === S.accts.active) switchAcct(S.accts.list.find(a => a.id !== id).id);
+  S.accts.list = S.accts.list.filter(a => a.id !== id); delete S.accts.data[id];
+  save(); renderAcctMenu(); renderAccounts();
+}
+function renderAcctMenu(){
+  $('#acctSel').innerHTML = S.accts.list.map(a => `<option value="${esc(a.id)}"${a.id===S.accts.active?' selected':''}>${esc(a.name)}</option>`).join('') + '<option value="_new">+ New account...</option><option value="_manage">Manage accounts...</option>';
+}
+$('#acctSel').addEventListener('change', e => {
+  const v = e.target.value;
+  if (v === '_new' || v === '_manage') { renderAcctMenu(); view('settings'); if (v === '_new') { $('#acNewName').focus(); } document.querySelector('#acctPanel').scrollIntoView({block:'start'}); return; }
+  switchAcct(v);
+});
+let acctConfirm = null, acctRename = null;
+function renderAccounts(){
+  if (!$('#acctTable')) return;
+  const rows = S.accts.list.map(a => ({a, s: acctSummary(a.id)}));
+  const best = rows.length > 1 ? rows.reduce((m,x) => (x.s.pct ?? -1e9) > (m.s.pct ?? -1e9) ? x : m) : null;
+  $('#acctTable').innerHTML = `<thead><tr><th>Account</th><th class="n">Started with</th><th class="n">Cash</th><th class="n">Stocks</th><th class="n">Total now</th><th class="n">Gain</th><th class="n">Return</th><th class="n">Trades</th><th></th></tr></thead><tbody>` +
+    rows.map(({a,s}) => {
+      const act = a.id === S.accts.active;
+      const nameCell = acctRename === a.id
+        ? `<input class="inp" id="acRenIn" value="${esc(a.name)}" maxlength="40" style="max-width:180px"> <button class="btn2" data-ren-ok="${esc(a.id)}">Save</button>`
+        : `<b>${esc(a.name)}</b>${act?' <span class="tag b" style="font-size:11px">IN USE</span>':''}${best && best.a.id===a.id && rows.filter(x=>x.s.pct===best.s.pct).length===1 ? ' <span class="mute small">best return</span>':''}`;
+      const btns = acctConfirm === a.id
+        ? `<span class="small">Delete "${esc(a.name)}" and all its trades?</span> <button class="btn2 danger" data-del-ok="${esc(a.id)}">Yes, delete</button> <button class="btn2" data-cancel="1">Cancel</button>`
+        : `${act?'':`<button class="btn2" data-use="${esc(a.id)}">Use</button> `}<button class="btn2" data-ren="${esc(a.id)}">Rename</button>${S.accts.list.length>1?` <button class="btn2 danger" data-del="${esc(a.id)}">Delete</button>`:''}`;
+      return `<tr${act?' class="acton"':''}><td>${nameCell}</td><td class="n">${fUSD(s.start)}</td><td class="n">${fUSD(s.cash)}</td><td class="n">${fUSD(s.hv)}</td><td class="n"><b>${fUSD(s.total)}</b></td><td class="n">${signed(round(s.gain,2), fUSD)}</td><td class="n ${s.pct==null?'':sign(s.pct)}">${s.pct==null?'-':fPct(s.pct,2)}</td><td class="n">${s.trades}</td><td class="acbtns">${btns}</td></tr>`;
+    }).join('') + '</tbody>';
+  if (acctRename) { const i = $('#acRenIn'); if (i) { i.focus(); i.select(); } }
+}
+$('#acctTable').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.use) { acctConfirm = acctRename = null; switchAcct(d.use); return; }
+  if (d.ren) { acctRename = d.ren; acctConfirm = null; }
+  if (d.renOk) { const v = $('#acRenIn').value.trim().slice(0,40); if (v) { S.accts.list.find(a => a.id === d.renOk).name = v; save(); renderAcctMenu(); } acctRename = null; }
+  if (d.del) { acctConfirm = d.del; acctRename = null; }
+  if (d.delOk) { acctConfirm = null; deleteAcct(d.delOk); flash('Account deleted.'); }
+  if (d.cancel) acctConfirm = null;
+  renderAccounts();
+});
+$('#acctTable').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'acRenIn') document.querySelector('[data-ren-ok]')?.click(); if (e.key === 'Escape') { acctRename = null; renderAccounts(); } });
+$('#acNewBtn').addEventListener('click', () => {
+  const name = $('#acNewName').value.trim().slice(0,40) || `Account ${S.accts.list.length + 1}`;
+  const start = Math.max(0, +$('#acNewStart').value || 10000);
+  $('#acNewName').value = '';
+  newAcct(name, start);
+  flash(`Created "${name}" with ${fUSD(start)}. You are now using it.`);
+});
 
 /* ---------- views ---------- */
 function view(v){
@@ -1257,6 +1374,7 @@ $('#tabs').addEventListener('click', e => { const b = e.target.closest('button')
 
 (async () => {
   await load();
+  ensureAccts(); renderAcctMenu();
   if (accounts) $('#bkNote').textContent = 'Your trades are saved to your account and show up on any device you log in from. You can also download a backup.';
   if (webMode) { $('#bkNote').textContent = 'Your trades are saved in this browser. Download a backup now and then, and restore it to use another device or browser.'; }
   else if (location.hostname === 'localhost') $('#foot').textContent = 'Paper Trader runs on your computer. Keep the "Paper Trader" black window open while you use it. Virtual money only, not financial advice.';
