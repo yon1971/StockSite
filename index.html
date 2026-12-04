@@ -187,6 +187,12 @@ td a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
 #auth{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
 .authcard{width:min(400px,100%)}
 #authSeg button.on{background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.apill{display:inline-flex;align-items:center;gap:2px;background:var(--soft);border-radius:999px;padding:2px 4px 2px 9px;font-size:12.5px;white-space:nowrap;margin:2px 0}
+.apill button{background:none;border:0;cursor:pointer;font-size:15px;line-height:1;color:var(--mute);padding:0 4px}
+.aform td{background:var(--soft)}
+.aform .inp{width:auto;display:inline-block;margin:0 4px;padding:5px 8px}
+#aPrice{width:110px}
+.ahits{margin:6px 0 0;padding-left:18px;font-size:13.5px}
 .acct{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;color:#c9ccd1}
 .acct select{background:#1d1f23;color:#fff;border:1px solid #3a3d42;border-radius:6px;padding:4px 8px;font:inherit;font-size:13px;max-width:46vw;cursor:pointer}
 #acctTable td{vertical-align:middle}
@@ -225,7 +231,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
 <body>
 <header><div class="wrap">
   <div class="toprow">
-    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v2.8</span></div>
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v2.9</span></div>
     <div class="acct" id="acctBox" title="Practice account"><label for="acctSel" class="sia">Account</label><select id="acctSel"></select></div>
     <div class="user" id="userBox" hidden><span><span class="sia">Signed in as </span><b id="userName"></b></span><button id="logoutBtn">Log out</button></div>
   </div>
@@ -352,6 +358,18 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
     <div class="alloc" id="alloc" style="margin-top:12px"></div>
     <div class="scroll"><table id="pTable"></table></div>
   </div>
+  <div class="panel" style="margin-top:16px" id="wlBox">
+    <h2>Watchlist and price alerts</h2>
+    <p class="hint" style="margin:-6px 0 10px">Follow stocks you do not own yet. Press "+ Alert" to be told when a stock drops below or rises above a price you choose. Alerts are checked every minute while the site is open (even in a background tab), and when you open it, using each day's high and low, so you also see alerts that happened while you were away.</p>
+    <div class="acnew" style="margin:0 0 12px">
+      <div><label class="f" for="wlSym">Add a stock</label><input id="wlSym" class="inp" placeholder="Symbol, e.g. TSLA" autocapitalize="characters" style="width:170px"></div>
+      <button class="btn2" id="wlAdd">Add to watchlist</button>
+      <button class="btn2" id="aNotify" hidden>Also notify me outside the site</button>
+    </div>
+    <div class="msg" id="wlMsg"></div>
+    <div class="scroll"><table id="wlTable"></table></div>
+    <div id="wlHits" style="margin-top:10px"></div>
+  </div>
   <div class="panel" style="margin-top:16px">
     <h2>Open orders</h2>
     <p class="hint" style="margin:-6px 0 10px">Waiting orders happen automatically when the price is reached. They are checked every minute while the site is open, and each time you open it, using every day's high and low, so they also happen while you are away.</p>
@@ -416,7 +434,7 @@ footer{padding:30px 0;color:var(--mute);font-size:12px}
   </div>
 </div>
 <div id="toast" hidden></div>
-<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 2.8 (4 Dec 2026).</span></footer>
+<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 2.9 (4 Dec 2026).</span></footer>
 </div>
 
 <script>
@@ -436,7 +454,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7
 const round = (n, d=6) => Math.round(n * 10**d) / 10**d;
 
 /* ---------- state ---------- */
-const DEFAULT = () => ({v:1, settings:{tax:25, fee:0, start:10000}, cash:10000, lots:{}, trades:[], orders:[], cashLog:[], names:{}, watch:['AAPL','MSFT','NVDA','TEVA','CHKP','SPY'], last:'AAPL'});
+const DEFAULT = () => ({v:1, settings:{tax:25, fee:0, start:10000}, cash:10000, lots:{}, trades:[], orders:[], cashLog:[], alerts:[], names:{}, watch:['AAPL','MSFT','NVDA','TEVA','CHKP','SPY'], last:'AAPL'});
 let S = DEFAULT(), webMode = false, accounts = false, me = null;
 const cacheKey = () => me ? 'papertrader:' + me : 'papertrader';
 const JSONH = {'Content-Type':'application/json'};
@@ -1262,7 +1280,7 @@ $('#bkDown').addEventListener('click', () => dl('paper-trader-backup-' + today()
 $('#bkUp').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!d.settings || !Array.isArray(d.trades)) throw 0; if (d.accts) { S = Object.assign(DEFAULT(), d); ensureAccts(); } else putActive(d); save(); renderAcctMenu(); renderAccounts(); renderSettings(); renderHeader(); flash('Backup restored.'); } catch(err) { $('#sMsg').innerHTML = '<span class="down">That file is not a Paper Trader backup.</span>'; } e.target.value=''; });
 $('#resetBtn').addEventListener('click', () => $('#resetConfirm').hidden = false);
 $('#resetNo').addEventListener('click', () => $('#resetConfirm').hidden = true);
-$('#resetYes').addEventListener('click', () => { const keep = {settings:S.settings, watch:S.watch, names:S.names, accts:S.accts, last:S.last}; S = Object.assign(DEFAULT(), keep, {cash:S.settings.start}); ensureCashLog(); save(); renderHeader(); $('#resetConfirm').hidden = true; renderAccounts(); flash('Account reset.'); });
+$('#resetYes').addEventListener('click', () => { const keep = {settings:S.settings, watch:S.watch, names:S.names, accts:S.accts, last:S.last, alerts:S.alerts}; S = Object.assign(DEFAULT(), keep, {cash:S.settings.start}); ensureCashLog(); save(); renderHeader(); $('#resetConfirm').hidden = true; renderAccounts(); flash('Account reset.'); });
 
 /* ---------- practice accounts ----------
    The active account's data lives on S itself (so everything else keeps working);
@@ -1362,11 +1380,99 @@ $('#acNewBtn').addEventListener('click', () => {
   flash(`Created "${name}" with ${fUSD(start)}. You are now using it.`);
 });
 
+/* ---------- watchlist and price alerts ----------
+   Alerts are shared by all practice accounts (S.alerts). They are checked every minute while
+   the site is open, and on opening it using each day's high and low since the alert was set. */
+let alertFormSym = null;
+const alertText = a => `${a.sym} ${a.dir === 'above' ? 'rises above' : 'drops below'} ${fUSD(a.price)}`;
+async function renderWatchPanel(){
+  if (!$('#wlTable')) return;
+  S.alerts ||= [];
+  await Promise.all(S.watch.map(s => quote(s).then(m => { prices[s] = Object.assign(prices[s] || {}, {p:m.regularMarketPrice, prev:m.dayPrev, prev2:m.dayPrev2, prevDate:m.dayPrevDate}); }).catch(()=>{})));
+  const open = S.alerts.filter(a => a.status === 'open');
+  $('#wlTable').innerHTML = S.watch.length ? `<thead><tr><th>Stock</th><th class="n">Price</th><th class="n" title="The change on the last trading day before the latest one">Prev. day</th><th class="n">Today</th><th>Alerts</th><th></th></tr></thead><tbody>` +
+    S.watch.map(s => {
+      const pr = prices[s] || {}, day = pr.p && pr.prev ? pr.p/pr.prev-1 : null, yd = pr.prev && pr.prev2 ? pr.prev/pr.prev2-1 : null;
+      const al = open.filter(a => a.sym === s).map(a => `<span class="apill">${a.dir==='above'?'▲ above':'▼ below'} ${fUSD(a.price)} <button data-adel="${esc(a.id)}" title="Delete this alert" aria-label="Delete alert">×</button></span>`).join(' ');
+      const form = alertFormSym === s ? `<tr class="aform"><td colspan="6"><span class="small">Tell me when ${esc(s)}</span>
+          <select id="aDir" class="inp"><option value="below">drops below</option><option value="above">rises above</option></select>
+          <span class="small">$</span><input id="aPrice" class="inp" type="number" min="0" step="0.01" value="${pr.p ? (pr.p*0.95).toFixed(2) : ''}">
+          <button class="btn2" data-asave="${esc(s)}">Save alert</button> <button class="btn2" data-acancel="1">Cancel</button></td></tr>` : '';
+      return `<tr><td><a data-s="${esc(s)}">${esc(s)}</a> <span class="mute small">${esc((S.names[s]||'').slice(0,22))}</span></td><td class="n">${pr.p?fUSD(pr.p):'-'}</td>` +
+        `<td class="n ${yd==null?'mute':sign(yd)}" title="${pr.prevDate?'Change on '+esc(fDay(pr.prevDate)):''}">${yd==null?'-':fPct(yd,2)}</td><td class="n ${day==null?'mute':sign(day)}">${day==null?'-':fPct(day,2)}</td>` +
+        `<td>${al || '<span class="mute small">none</span>'}</td><td class="acbtns"><button class="btn2" data-aadd="${esc(s)}">+ Alert</button> <button class="btn2" data-wrm="${esc(s)}" title="Remove from watchlist">Remove</button></td></tr>` + form;
+    }).join('') + '</tbody>' : '<tr><td class="empty">Your watchlist is empty. Add a stock above.</td></tr>';
+  const hits = S.alerts.filter(a => a.status === 'hit').sort((a,b) => (b.hitAt||'').localeCompare(a.hitAt||'')).slice(0, 10);
+  $('#wlHits').innerHTML = hits.length ? `<b class="small">Alerts that happened</b> <button class="btn2" id="aClear" style="padding:3px 9px;font-size:12px;margin-left:6px">Clear</button><ul class="ahits">` +
+    hits.map(a => `<li>${esc(alertText(a))}: happened ${esc(fDay(a.hitDate))}, price ${fUSD(a.hitPrice)}</li>`).join('') + '</ul>' : '';
+  const nb = $('#aNotify');
+  if (!('Notification' in window)) nb.hidden = true;
+  else { nb.hidden = Notification.permission !== 'default'; }
+  if (alertFormSym) $('#aPrice')?.focus();
+}
+async function addWatch(sym){
+  sym = sym.trim().toUpperCase(); if (!sym) return;
+  $('#wlMsg').textContent = '';
+  if (S.watch.includes(sym)) { $('#wlMsg').textContent = `${sym} is already on your watchlist.`; return; }
+  try { const m = await quote(sym); if (!m.regularMarketPrice) throw 0; S.names[sym] ||= m.longName || m.shortName || sym; }
+  catch(e) { $('#wlMsg').innerHTML = `<span class="down">Could not find a stock called ${esc(sym)}.</span>`; return; }
+  S.watch.push(sym); save(); renderWatch(); $('#wlSym').value = ''; renderWatchPanel();
+}
+$('#wlAdd').addEventListener('click', () => addWatch($('#wlSym').value));
+$('#wlSym').addEventListener('keydown', e => { if (e.key === 'Enter') addWatch(e.target.value); });
+$('#aNotify').addEventListener('click', async () => { try { await Notification.requestPermission(); } catch(e) {} renderWatchPanel(); });
+$('#wlBox').addEventListener('click', e => {
+  const a = e.target.closest('a[data-s]'); if (a) { view('research'); research(a.dataset.s); return; }
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.aadd) alertFormSym = d.aadd;
+  else if (d.acancel) alertFormSym = null;
+  else if (d.asave) {
+    const price = +$('#aPrice').value; if (!(price > 0)) { $('#aPrice').focus(); return; }
+    const dir = $('#aDir').value, p = prices[d.asave]?.p;
+    if (p && ((dir === 'below' && p <= price) || (dir === 'above' && p >= price))) { $('#wlMsg').innerHTML = `<span class="down">${esc(d.asave)} is already ${dir} ${fUSD(price)} (now ${fUSD(p)}). Pick a price it has not reached yet.</span>`; return; }
+    S.alerts.push({id:uid(), sym:d.asave, dir, price, created:today(), at:new Date().toISOString(), status:'open'});
+    alertFormSym = null; $('#wlMsg').innerHTML = `<span class="up">Alert saved: ${esc(alertText(S.alerts[S.alerts.length-1]))}.</span>`; save();
+  }
+  else if (d.adel) { S.alerts = S.alerts.filter(x => x.id !== d.adel); save(); }
+  else if (d.wrm) { S.watch = S.watch.filter(x => x !== d.wrm); S.alerts = S.alerts.filter(x => !(x.sym === d.wrm && x.status === 'open')); save(); renderWatch(); }
+  else if (b.id === 'aClear') { S.alerts = S.alerts.filter(x => x.status !== 'hit'); save(); }
+  else return;
+  renderWatchPanel();
+});
+$('#wlBox').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'aPrice') document.querySelector('[data-asave]')?.click(); });
+let alertsBusy = false;
+async function checkAlerts(){
+  S.alerts ||= [];
+  const open = S.alerts.filter(a => a.status === 'open'); if (!open.length || alertsBusy) return;
+  alertsBusy = true; const hit = [];
+  try {
+    for (const sym of [...new Set(open.map(a => a.sym))]) {
+      let d; try { d = await chart(sym, '3mo'); } catch(e) { continue; }
+      const live = d.meta.regularMarketPrice;
+      open.filter(a => a.sym === sym).forEach(a => {
+        const crossed = x => a.dir === 'below' ? x <= a.price : x >= a.price;
+        // days after the alert was set: use that day's low/high (the alert's own day only counts from now on)
+        const day = d.candles.find(c => c.time > a.created && crossed(a.dir === 'below' ? c.low : c.high));
+        if (day) { a.status = 'hit'; a.hitDate = day.time; a.hitPrice = a.price; }
+        else if (live != null && crossed(live)) { a.status = 'hit'; a.hitDate = today(); a.hitPrice = live; }
+        if (a.status === 'hit') { a.hitAt = new Date().toISOString(); hit.push(a); }
+      });
+    }
+  } finally { alertsBusy = false; }
+  if (!hit.length) return;
+  save();
+  const lines = hit.map(a => `Price alert: ${alertText(a)}. It happened ${fDay(a.hitDate)} at about ${fUSD(a.hitPrice)}.`);
+  toast(lines);
+  try { if ('Notification' in window && Notification.permission === 'granted') hit.forEach((a,i) => new Notification('Paper Trader price alert', {body: lines[i], icon:'/icon-192.png', tag:'pt-alert-'+a.id})); } catch(e) {}
+  if (!$('#v-portfolio').hidden) renderWatchPanel();
+}
+setInterval(checkAlerts, 60000);
+
 /* ---------- views ---------- */
 function view(v){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
   ['research','portfolio','history','settings'].forEach(x => $('#v-'+x).hidden = x!==v);
-  if (v==='portfolio') renderPortfolio(true);
+  if (v==='portfolio') { renderPortfolio(true); renderWatchPanel(); }
   if (v==='history') renderHistory();
   if (v==='settings') renderSettings();
 }
@@ -1388,6 +1494,7 @@ $('#tabs').addEventListener('click', e => { const b = e.target.closest('button')
   view('portfolio');
   checkOrders();
   setTimeout(() => loadPicks(false), 1500);
+  setTimeout(checkAlerts, 2500);
   refreshPrices().then(()=>{ renderHeader(); renderWatch(); });
   Promise.all(S.watch.map(s => quote(s).then(m => prices[s] = prices[s] || {p:m.regularMarketPrice, prev:m.dayPrev, prev2:m.dayPrev2, prevDate:m.dayPrevDate}).catch(()=>{}))).then(renderWatch);
 })();
