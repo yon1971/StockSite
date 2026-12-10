@@ -132,6 +132,7 @@ td a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
 .tot small{color:var(--mute);font-size:11.5px;display:block}
 .tot b{font-size:18px;font-weight:600;letter-spacing:-.01em;display:block;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tot span{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tot .up{color:var(--up)}.tot .down{color:var(--down)}
 .alloc{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:4px 0 8px;background:var(--soft)}
 .alloc i{display:block;height:100%}
 .empty{padding:36px 10px;text-align:center;color:var(--mute);white-space:normal!important}
@@ -341,7 +342,7 @@ html[dir=rtl] body{font-family:Geist,system-ui,"Segoe UI","Arial Hebrew",Arial,s
 <body>
 <header><div class="wrap">
   <div class="toprow">
-    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v3.6</span></div>
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v3.7</span></div>
     <button class="themebtn" id="themeBtn" type="button"></button><button class="themebtn langbtn" id="langBtn" type="button" lang="he"></button>
     <div class="acct" id="acctBox" title="Practice account"><label for="acctSel" class="sia">Account</label><select id="acctSel"></select></div>
     <div class="user" id="userBox" hidden><span><span class="sia">Signed in as </span><b id="userName"></b></span><button id="logoutBtn">Log out</button></div>
@@ -601,7 +602,7 @@ html[dir=rtl] body{font-family:Geist,system-ui,"Segoe UI","Arial Hebrew",Arial,s
   </div>
 </div>
 <div id="toast" hidden></div>
-<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 3.6 (10 Dec 2026).</span></footer>
+<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 3.7 (10 Dec 2026).</span></footer>
 </div>
 
 <script>
@@ -754,7 +755,7 @@ const HE_EXACT = {
 'Enter how many shares you bought.':'הכניסו כמה מניות קניתם.',
 'Enter the price you paid per share, in dollars.':'הכניסו את המחיר ששילמתם למניה, בדולרים.',
 'Added earlier purchase':'קנייה קודמת שנוספה',
-'Money put into the stocks you own':'הכסף ששמתם במניות שבידכם',
+'Money put into the stocks you own':'הכסף ששמתם במניות שבידכם','Current stock holdings worth':'השווי הנוכחי של המניות שבידך',
 'All your buys ever, in shekels':'כל הקניות שלכם אי פעם, בשקלים',
 'Paid ₪':'שולם ₪',
 'What you paid in shekels, at the dollar rate of each buy day':'כמה שילמתם בשקלים, לפי שער הדולר בכל יום קנייה',
@@ -764,6 +765,7 @@ const HE_TYPE = {'market':'שוק','limit':'לימיט','stop':'סטופ','stop-
 const HE_SIDE = {buy:'קנייה', sell:'מכירה', bought:'נקנו', sold:'נמכרו'};
 // patterns: {} any value, {T} order type name, {S} side word. Hebrew uses {0},{1},... in order of appearance
 const HE_PAT = [
+['· paid {} · {}','· שולם {0} · {1}'],
 ['{} at the rate of each day','{0} לפי השער בכל יום'],
 ['{} · {} since start','{0} · {1} מההתחלה'],
 ['{} at the rate of each buy day','{0} לפי השער בכל יום קנייה'],
@@ -1680,11 +1682,12 @@ async function renderPortfolio(fetchPrices){
   const r = realized(), uU = tv-tc, uI = tvI-tcI, tr = S.settings.tax/100;
   const net = S.cash + tv, startAll = (S.cashLog&&S.cashLog.length) ? S.cashLog.reduce((x,c)=>x+c.usd,0) : S.settings.start + (S.deposits||0);
   const cl = S.cashLog||[], cashInU = cl.length ? cl.reduce((a,c)=>a+c.usd,0) : startAll, cashInI = cl.length ? cl.reduce((a,c)=>a+(c.ils ?? (rate ? c.usd*rate : 0)),0) : (rate ? startAll*rate : null);
+  const netI = rate ? net*rate : null;
   $('#pTotals').innerHTML = [
-    ['Account total', fUSD(net), `<span>${fILS(rate ? net*rate : null)}</span> · ${signed(round(net-startAll,2), fUSD)} since start`],
+    ['Account total', fUSD(net), `<span>${fILS(netI)}</span> · ${signed(round(net-startAll,2), fUSD)} since start`],
     ['Total cash in', fUSD(cashInU), `${fILS(cashInI)} at the rate of each day`],
     ['Cash', fUSD(S.cash), `${fILS(rate? S.cash*rate : null)}`],
-    ['Money put into the stocks you own', fILS(tcI), `${fUSD(tc)} at the rate of each buy day`],
+    ['Current stock holdings worth', `<span class="${!syms.length ? '' : tv >= tc - 0.005 ? 'up' : 'down'}">${fUSD(tv)}</span>`, `<span class="${!syms.length ? '' : tvI >= tcI - 0.005 ? 'up' : 'down'}">${fILS(tvI)}</span> · paid ${fUSD(tc)} · ${fILS(tcI)}`],
     ['Realized profit (sold)', signed(r.pU, fUSD), `${signed(r.pI, fILS)} · ${r.n} sale${r.n===1?'':'s'}`],
     [`After ${S.settings.tax}% tax`, signed(r.aU, fUSD), `${signed(r.aI, fILS)} · tax ${fUSD(r.taxU)}`],
     ['Unrealized (still held)', signed(uU, fUSD), `${signed(uI, fILS)} · after tax ${fUSD(uU - Math.max(0,uU)*tr)}`]
