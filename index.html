@@ -341,7 +341,7 @@ html[dir=rtl] body{font-family:Geist,system-ui,"Segoe UI","Arial Hebrew",Arial,s
 <body>
 <header><div class="wrap">
   <div class="toprow">
-    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v3.4</span></div>
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v3.5</span></div>
     <button class="themebtn" id="themeBtn" type="button"></button><button class="themebtn langbtn" id="langBtn" type="button" lang="he"></button>
     <div class="acct" id="acctBox" title="Practice account"><label for="acctSel" class="sia">Account</label><select id="acctSel"></select></div>
     <div class="user" id="userBox" hidden><span><span class="sia">Signed in as </span><b id="userName"></b></span><button id="logoutBtn">Log out</button></div>
@@ -365,6 +365,7 @@ html[dir=rtl] body{font-family:Geist,system-ui,"Segoe UI","Arial Hebrew",Arial,s
 <nav id="tabs">
   <button data-v="portfolio" class="on">Portfolio</button>
   <button data-v="research">Research &amp; trade</button>
+  <button data-v="watch">Watchlist &amp; alerts</button>
   <button data-v="history">Trade history</button>
   <button data-v="settings">Settings</button>
 </nav>
@@ -521,7 +522,20 @@ html[dir=rtl] body{font-family:Geist,system-ui,"Segoe UI","Arial Hebrew",Arial,s
     <button class="btn2" id="impGo" style="margin-top:10px">Add to portfolio</button>
     <div class="msg" id="impMsg"></div>
   </details>
-  <div class="panel" style="margin-top:16px" id="wlBox">
+  <div class="panel" style="margin-top:16px">
+    <h2>Open orders</h2>
+    <p class="hint" style="margin:-6px 0 10px">Waiting orders happen automatically when the price is reached. They are checked every minute while the site is open, and each time you open it, using every day's high and low, so they also happen while you are away.</p>
+    <div class="scroll"><table id="pOrders"></table></div>
+    <div id="pOrderLog" style="margin-top:10px"></div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <h2>Profit by stock (closed trades)</h2>
+    <div class="scroll"><table id="pBySym"></table></div>
+  </div>
+</section>
+
+<section id="v-watch" hidden>
+  <div class="panel" id="wlBox">
     <h2>Watchlist and price alerts</h2>
     <p class="hint" style="margin:-6px 0 10px">Follow stocks you do not own yet. Press "+ Alert" to be told when a stock drops below or rises above a price you choose. Alerts are checked every minute while the site is open (even in a background tab), and when you open it, using each day's high and low, so you also see alerts that happened while you were away.</p>
     <div class="acnew" style="margin:0 0 12px">
@@ -532,16 +546,6 @@ html[dir=rtl] body{font-family:Geist,system-ui,"Segoe UI","Arial Hebrew",Arial,s
     <div class="msg" id="wlMsg"></div>
     <div class="scroll"><table id="wlTable"></table></div>
     <div id="wlHits" style="margin-top:10px"></div>
-  </div>
-  <div class="panel" style="margin-top:16px">
-    <h2>Open orders</h2>
-    <p class="hint" style="margin:-6px 0 10px">Waiting orders happen automatically when the price is reached. They are checked every minute while the site is open, and each time you open it, using every day's high and low, so they also happen while you are away.</p>
-    <div class="scroll"><table id="pOrders"></table></div>
-    <div id="pOrderLog" style="margin-top:10px"></div>
-  </div>
-  <div class="panel" style="margin-top:16px">
-    <h2>Profit by stock (closed trades)</h2>
-    <div class="scroll"><table id="pBySym"></table></div>
   </div>
 </section>
 
@@ -597,7 +601,7 @@ html[dir=rtl] body{font-family:Geist,system-ui,"Segoe UI","Arial Hebrew",Arial,s
   </div>
 </div>
 <div id="toast" hidden></div>
-<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 3.4 (10 Dec 2026).</span></footer>
+<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 3.5 (10 Dec 2026).</span></footer>
 </div>
 
 <script>
@@ -754,7 +758,7 @@ const HE_EXACT = {
 'All your buys ever, in shekels':'כל הקניות שלכם אי פעם, בשקלים',
 'Paid ₪':'שולם ₪',
 'What you paid in shekels, at the dollar rate of each buy day':'כמה שילמתם בשקלים, לפי שער הדולר בכל יום קנייה',
-'You bought':'קנית','You sold':'מכרת','Language':'שפה'
+'Watchlist & alerts':'מעקב והתראות','You bought':'קנית','You sold':'מכרת','Language':'שפה'
 };
 const HE_TYPE = {'market':'שוק','limit':'לימיט','stop':'סטופ','stop-limit':'סטופ-לימיט','trailing stop':'סטופ נגרר','limit (take profit)':'לימיט (מימוש רווח)','stop-loss':'סטופ-לוס','take-profit':'מימוש רווח'};
 const HE_SIDE = {buy:'קנייה', sell:'מכירה', bought:'נקנו', sold:'נמכרו'};
@@ -1935,7 +1939,7 @@ async function checkAlerts(){
   const lines = hit.map(a => `Price alert: ${alertText(a)}. It happened ${fDay(a.hitDate)} at about ${fUSD(a.hitPrice)}.`);
   toast(lines);
   try { if ('Notification' in window && Notification.permission === 'granted') hit.forEach((a,i) => new Notification(tr('Paper Trader price alert'), {body: tr(lines[i]), icon:'/icon-192.png', tag:'pt-alert-'+a.id})); } catch(e) {}
-  if (!$('#v-portfolio').hidden) renderWatchPanel();
+  if (!$('#v-watch').hidden) renderWatchPanel();
 }
 setInterval(checkAlerts, 60000);
 
@@ -2017,8 +2021,9 @@ $('#impGo').addEventListener('click', async () => {
 /* ---------- views ---------- */
 function view(v){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
-  ['research','portfolio','history','settings'].forEach(x => $('#v-'+x).hidden = x!==v);
-  if (v==='portfolio') { renderPortfolio(true); renderWatchPanel(); }
+  ['research','portfolio','watch','history','settings'].forEach(x => $('#v-'+x).hidden = x!==v);
+  if (v==='portfolio') renderPortfolio(true);
+  if (v==='watch') renderWatchPanel();
   // the chart may have been drawn while this tab was hidden (zero width): size and fit it now that it is visible
   if (v==='research' && lwChart) requestAnimationFrame(() => requestAnimationFrame(() => { const el = $('#chart'); if (lwChart && el.clientWidth) { lwChart.resize(el.clientWidth, el.clientHeight); lwChart.timeScale().fitContent(); } }));
   if (v==='history') renderHistory();
