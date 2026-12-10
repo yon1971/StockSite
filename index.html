@@ -199,6 +199,14 @@ td a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
 #auth{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
 .authcard{width:min(400px,100%)}
 #authSeg button.on{background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.impbox summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.impbox summary::-webkit-details-marker{display:none}
+.impbox summary::before{content:"+";font-weight:700;font-size:18px;width:22px;height:22px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.impbox[open] summary::before{content:"\2212"}
+.impbox summary h2{margin:0}
+.impbox[open] summary{margin-bottom:12px}
+.impgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}
+@media(max-width:700px){.impgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .apill{display:inline-flex;align-items:center;gap:2px;background:var(--soft);border-radius:999px;padding:2px 4px 2px 9px;font-size:12.5px;white-space:nowrap;margin:2px 0}
 .apill button{background:none;border:0;cursor:pointer;font-size:15px;line-height:1;color:var(--mute);padding:0 4px}
 .aform td{background:var(--soft)}
@@ -333,7 +341,7 @@ html[dir=rtl] body{font-family:Geist,system-ui,"Segoe UI","Arial Hebrew",Arial,s
 <body>
 <header><div class="wrap">
   <div class="toprow">
-    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v3.2</span></div>
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v3.3</span></div>
     <button class="themebtn" id="themeBtn" type="button"></button><button class="themebtn langbtn" id="langBtn" type="button" lang="he"></button>
     <div class="acct" id="acctBox" title="Practice account"><label for="acctSel" class="sia">Account</label><select id="acctSel"></select></div>
     <div class="user" id="userBox" hidden><span><span class="sia">Signed in as </span><b id="userName"></b></span><button id="logoutBtn">Log out</button></div>
@@ -497,6 +505,22 @@ html[dir=rtl] body{font-family:Geist,system-ui,"Segoe UI","Arial Hebrew",Arial,s
     <div class="alloc" id="alloc" style="margin-top:12px"></div>
     <div class="scroll"><table id="pTable"></table></div>
   </div>
+  <details class="panel impbox" style="margin-top:16px" id="impBox">
+    <summary><h2>Add a stock you bought before</h2></summary>
+    <p class="hint" style="margin:0 0 12px">Already own a stock from before? Enter what you paid and when, and it is added to your holdings. The amount in shekels is worked out with the dollar rate on the day you bought it, so your profit in shekels is correct.</p>
+    <div class="impgrid">
+      <div><label class="f" for="impSym">Stock symbol</label><input id="impSym" class="inp" placeholder="e.g. AAPL" autocapitalize="characters"></div>
+      <div><label class="f" for="impDate">Date you bought it</label><input id="impDate" class="inp" type="date"></div>
+      <div><label class="f" for="impQty">Shares</label><input id="impQty" class="inp" type="number" min="0" step="any"></div>
+      <div><label class="f" for="impPx">Price you paid per share ($)</label><input id="impPx" class="inp" type="number" min="0" step="0.01"></div>
+    </div>
+    <p class="hint" id="impPxHint"></p>
+    <label class="chk"><input type="checkbox" id="impPay"> Take the money from my cash</label>
+    <p class="hint">Leave this off if you paid with money from outside the site: the cost is then added to your account as a deposit on that day, so your cash stays the same.</p>
+    <div class="summ" id="impSumm" style="max-width:420px"></div>
+    <button class="btn2" id="impGo" style="margin-top:10px">Add to portfolio</button>
+    <div class="msg" id="impMsg"></div>
+  </details>
   <div class="panel" style="margin-top:16px" id="wlBox">
     <h2>Watchlist and price alerts</h2>
     <p class="hint" style="margin:-6px 0 10px">Follow stocks you do not own yet. Press "+ Alert" to be told when a stock drops below or rises above a price you choose. Alerts are checked every minute while the site is open (even in a background tab), and when you open it, using each day's high and low, so you also see alerts that happened while you were away.</p>
@@ -573,7 +597,7 @@ html[dir=rtl] body{font-family:Geist,system-ui,"Segoe UI","Arial Hebrew",Arial,s
   </div>
 </div>
 <div id="toast" hidden></div>
-<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 3.2 (4 Dec 2026).</span></footer>
+<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 3.3 (10 Dec 2026).</span></footer>
 </div>
 
 <script>
@@ -707,12 +731,34 @@ const HE_EXACT = {
 // footer
 'Virtual money only, not financial advice.':'כסף וירטואלי בלבד, לא ייעוץ פיננסי.',
 'Paper Trader runs on your computer. Keep the "Paper Trader" black window open while you use it. Virtual money only, not financial advice.':'Paper Trader רץ על המחשב שלך. השאירו את החלון השחור "Paper Trader" פתוח בזמן השימוש. כסף וירטואלי בלבד, לא ייעוץ פיננסי.',
+'Add a stock you bought before':'הוספת מניה שקניתם בעבר',
+'Already own a stock from before? Enter what you paid and when, and it is added to your holdings. The amount in shekels is worked out with the dollar rate on the day you bought it, so your profit in shekels is correct.':'כבר יש לכם מניה מלפני כן? הכניסו כמה שילמתם ומתי, והיא תתווסף לאחזקות שלכם. הסכום בשקלים מחושב לפי שער הדולר ביום שבו קניתם, כך שהרווח בשקלים יהיה נכון.',
+'Stock symbol':'סימול המניה',
+'e.g. AAPL':'למשל AAPL',
+'Date you bought it':'תאריך הקנייה',
+'Price you paid per share ($)':'המחיר ששילמתם למניה ($)',
+'Take the money from my cash':'לקחת את הכסף מהמזומן שלי',
+'Leave this off if you paid with money from outside the site: the cost is then added to your account as a deposit on that day, so your cash stays the same.':'השאירו את זה כבוי אם שילמתם בכסף מחוץ לאתר: העלות תתווסף לחשבון כהפקדה באותו יום, כך שהמזומן שלכם לא ישתנה.',
+'Add to portfolio':'הוספה לתיק',
+'Getting the exchange rate...':'מביא את שער הדולר...',
+'Could not get the exchange rate for that date.':'לא הצלחנו להביא את שער הדולר לתאריך הזה.',
+'Could not get the exchange rate for that date. Try again.':'לא הצלחנו להביא את שער הדולר לתאריך הזה. נסו שוב.',
+'Total cost in dollars':'עלות כוללת בדולרים',
+'Total cost in shekels':'עלות כוללת בשקלים',
+'Enter the stock symbol, for example AAPL.':'הכניסו את סימול המניה, למשל AAPL.',
+'Enter the date you bought it (today or earlier).':'הכניסו את תאריך הקנייה (היום או לפני כן).',
+'Enter how many shares you bought.':'הכניסו כמה מניות קניתם.',
+'Enter the price you paid per share, in dollars.':'הכניסו את המחיר ששילמתם למניה, בדולרים.',
+'Added earlier purchase':'קנייה קודמת שנוספה',
 'You bought':'קנית','You sold':'מכרת','Language':'שפה'
 };
 const HE_TYPE = {'market':'שוק','limit':'לימיט','stop':'סטופ','stop-limit':'סטופ-לימיט','trailing stop':'סטופ נגרר','limit (take profit)':'לימיט (מימוש רווח)','stop-loss':'סטופ-לוס','take-profit':'מימוש רווח'};
 const HE_SIDE = {buy:'קנייה', sell:'מכירה', bought:'נקנו', sold:'נמכרו'};
 // patterns: {} any value, {T} order type name, {S} side word. Hebrew uses {0},{1},... in order of appearance
 const HE_PAT = [
+["Filled in with that day's closing price ({}). Change it to what you really paid.",'מילאנו את מחיר הסגירה של אותו יום ({0}). שנו אותו למחיר ששילמתם בפועל.'],
+["Money for {} bought earlier",'כסף עבור {0} שנקנתה בעבר'],
+["Added {} {} bought {} at {}: {} ({}).",'נוספו {0} מניות {1} שנקנו ב-{2} במחיר {3}: {4} ({5}).'],
 ['· score {}','· ציון {0}'],['Score {}','ציון {0}'],
 ['Best scores of {} popular US and Israeli stocks, checked at {}. Tap one for details. Not advice.','הציונים הטובים ביותר מתוך {0} מניות פופולריות בארה״ב ובישראל, נבדק ב-{1}. לחצו על אחת לפרטים. לא ייעוץ.'],
 ['Picked from the best scores of {} popular US and Israeli stocks, checked at {}. Not advice.','נבחרה מתוך הציונים הטובים ביותר של {0} מניות פופולריות בארה״ב ובישראל, נבדק ב-{1}. לא ייעוץ.'],
@@ -1900,6 +1946,63 @@ $('#themeBtn').addEventListener('click', () => {
 });
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (theme === 'auto' && cur) showRange(); });
 applyTheme(false);
+
+const fDayY = t => new Date(t+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+/* ---------- add a stock bought earlier ---------- */
+let impTimer = null, impSeq = 0;
+function impRead(){
+  return {sym: $('#impSym').value.trim().toUpperCase(), date: $('#impDate').value, qty: parseFloat($('#impQty').value), px: parseFloat($('#impPx').value), pay: $('#impPay').checked};
+}
+async function impPreview(){
+  const f = impRead(), seq = ++impSeq, out = $('#impSumm');
+  if (!f.date) { out.innerHTML = ''; return; }
+  out.innerHTML = '<div><span class="mute">Getting the exchange rate...</span><span></span></div>';
+  let fx; try { fx = await fxRate(f.date); } catch(e) { if (seq === impSeq) out.innerHTML = '<div><span class="down">Could not get the exchange rate for that date.</span><span></span></div>'; return; }
+  if (seq !== impSeq) return;
+  const rows = [['USD/ILS rate', `${fx.rate.toFixed(4)} <span class="mute small">(${esc(fDayY(fx.date))})</span>`]];
+  if (f.qty > 0 && f.px > 0) { const usd = f.qty*f.px; rows.push(['Total cost in dollars', fUSD(usd)], ['Total cost in shekels', fILS(usd*fx.rate)]); }
+  out.innerHTML = rows.map(([a,b]) => `<div><span class="mute">${a}</span><span>${b}</span></div>`).join('');
+}
+async function impFillPrice(){
+  const f = impRead(); if (!f.sym || !f.date || $('#impPx').dataset.touched) return;
+  try { const c = await closeOn(f.sym, f.date); if (!$('#impPx').dataset.touched && impRead().sym === f.sym) { $('#impPx').value = c.price.toFixed(2); $('#impPxHint').textContent = `Filled in with that day's closing price (${money(c.price)}). Change it to what you really paid.`; impPreview(); } }
+  catch(e) { $('#impPxHint').textContent = ''; }
+}
+['impSym','impDate','impQty','impPx','impPay'].forEach(id => ['input','change'].forEach(ev => $('#'+id).addEventListener(ev, () => {
+  if (ev === 'input') $('#impMsg').textContent = '';
+  if (id === 'impPx' && ev === 'input') $('#impPx').dataset.touched = '1';
+  clearTimeout(impTimer); impTimer = setTimeout(() => { impPreview(); if (id === 'impSym' || id === 'impDate') impFillPrice(); }, 400);
+})));
+$('#impDate').max = today();
+$('#impGo').addEventListener('click', async () => {
+  const f = impRead(), msg = $('#impMsg');
+  const bad = t => { msg.innerHTML = `<span class="down">${esc(t)}</span>`; };
+  if (!f.sym) return bad('Enter the stock symbol, for example AAPL.');
+  if (!f.date || f.date > today()) return bad('Enter the date you bought it (today or earlier).');
+  if (!(f.qty > 0)) return bad('Enter how many shares you bought.');
+  if (!(f.px > 0)) return bad('Enter the price you paid per share, in dollars.');
+  const usd = f.qty * f.px;
+  if (f.pay && usd > availCash() + 1e-9) return bad(`Not enough free cash (you have ${fUSD(availCash())}).`);
+  $('#impGo').disabled = true; msg.textContent = '';
+  try {
+    try { const m = await quote(f.sym); if (!m.regularMarketPrice) throw 0; S.names[f.sym] ||= m.longName || m.shortName || f.sym; }
+    catch(e) { return bad(`Could not find a stock called ${f.sym}.`); }
+    let fx; try { fx = await fxRate(f.date); } catch(e) { return bad('Could not get the exchange rate for that date. Try again.'); }
+    if (!f.pay) {
+      // the money for an outside purchase is added as a deposit on the same day, so cash does not change
+      await ensureCashLog();
+      S.cash = round(S.cash + usd, 4);
+      (S.cashLog ||= []).push({id:uid(), type:'deposit', date:f.date, usd:round(usd,4), rate:fx.rate, ils:round(usd*fx.rate,4), note:`Money for ${f.sym} bought earlier`, at:new Date().toISOString()});
+    }
+    const st = (S.cashLog||[]).find(c => c.type === 'start'); if (st && st.date > f.date) st.date = f.date;
+    const keepFee = S.settings.fee; S.settings.fee = 0;
+    try { execTrade({sym:f.sym, side:'buy', qty:f.qty, px:f.px, date:f.date, rate:fx.rate, orderType:'market', note:'Added earlier purchase'}); }
+    finally { S.settings.fee = keepFee; }
+    save(); renderHeader(); renderPortfolio(true);
+    msg.innerHTML = `<span class="up">Added ${esc(fNum(f.qty,6))} ${esc(f.sym)} bought ${esc(fDayY(f.date))} at ${esc(money(f.px))}: ${esc(fUSD(usd))} (${esc(fILS(usd*fx.rate))}).</span>`;
+    $('#impSym').value = ''; $('#impQty').value = ''; $('#impPx').value = ''; delete $('#impPx').dataset.touched; $('#impPxHint').textContent = ''; $('#impSumm').innerHTML = '';
+  } finally { $('#impGo').disabled = false; }
+});
 
 /* ---------- views ---------- */
 function view(v){
