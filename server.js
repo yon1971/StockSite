@@ -181,7 +181,7 @@ async function getCrumb() {
 const cache = new Map();
 async function yahoo(u, retry = true) {
   const hit = cache.get(u);
-  if (hit && Date.now() - hit.t < (u.startsWith('v10/') || u.includes('range=2y') ? 15 * 60e3 : 30000)) return hit;
+  if (hit && Date.now() - hit.t < (u.startsWith('v10/') || u.includes('range=2y') || u.includes('range=1y') ? 15 * 60e3 : 30000)) return hit;
   let url = 'https://query1.finance.yahoo.com/' + u;
   const needsCrumb = u.startsWith('v10/');
   if (needsCrumb) {
@@ -195,7 +195,7 @@ async function yahoo(u, retry = true) {
   }
   const out = { t: Date.now(), body: Buffer.from(await r.arrayBuffer()) };
   cache.set(u, out);
-  if (cache.size > 500) cache.delete(cache.keys().next().value);
+  if (cache.size > 900) cache.delete(cache.keys().next().value);
   return out;
 }
 
