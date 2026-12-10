@@ -2054,9 +2054,9 @@ $('#impGo').addEventListener('click', async () => {
 
 /* ---------- market tables ---------- */
 const MK_LISTS = {
-  ndx: 'AAPL MSFT NVDA AMZN META GOOGL GOOG AVGO TSLA COST NFLX PLTR ASML AMD TMUS CSCO AZN LIN INTU PEP ISRG TXN QCOM BKNG ADBE AMGN SHOP AMAT PDD HON GILD ARM CMCSA PANW ADP MU APP LRCX KLAC VRTX MELI SBUX CRWD INTC ADI MSTR CEG ORLY MDLZ DASH CTAS ABNB MAR SNPS CDNS FTNT REGN PYPL MRVL CSX WDAY ROP AXON ADSK NXPI PCAR AEP CHTR MNST FAST TTWO PAYX KDP ROST EA EXC CPRT FANG DDOG XEL BKR CCEP VRSK ZS IDXX CTSH TEAM ODFL KHC GEHC CSGP TTD LULU DXCM WBD CDW ON BIIB GFS MDB TRI',
+  ndx: 'AAPL MSFT NVDA AMZN META GOOGL GOOG AVGO TSLA COST NFLX PLTR ASML AMD TMUS CSCO AZN LIN INTU PEP ISRG TXN QCOM BKNG ADBE AMGN SHOP AMAT PDD HON GILD ARM CMCSA PANW ADP MU APP LRCX KLAC VRTX MELI SBUX CRWD INTC ADI MSTR CEG ORLY MDLZ DASH CTAS ABNB MAR SNPS CDNS FTNT REGN PYPL MRVL CSX WDAY ROP AXON ADSK NXPI PCAR AEP CHTR MNST FAST TTWO PAYX KDP ROST EXC CPRT FANG DDOG XEL BKR CCEP VRSK ZS IDXX CTSH TEAM ODFL KHC GEHC CSGP TTD LULU DXCM CDW ON BIIB GFS MDB TRI',
   dow: 'AAPL AMGN AMZN AXP BA CAT CRM CSCO CVX DIS GS HD HON IBM JNJ JPM KO MCD MMM MRK MSFT NKE NVDA PG SHW TRV UNH V VZ WMT',
-  isr: 'TEVA CHKP NICE WIX MNDY CYBR ESLT ICL TSEM NVMI CAMT GLBE FVRR SEDG INMD LMND CEVA ORA PLTK SPNS'
+  isr: 'TEVA CHKP NICE WIX MNDY CYBR ESLT ICL TSEM NVMI CAMT GLBE FVRR SEDG INMD LMND CEVA ORA PLTK'
 };
 const MK_DAYS = {'1w':7, '1m':30, '3m':91, '6m':182, '1y':365};
 const mkData = {};   // sym -> {t:[sec], c:[close], name, at}
@@ -2074,8 +2074,9 @@ async function mkLoad(sym, force){
     const res = j?.chart?.result?.[0]; if (!res) throw new Error('no data');
     const ts = res.timestamp || [], cl = res.indicators?.quote?.[0]?.close || [], t = [], c = [];
     ts.forEach((x,i) => { if (cl[i] != null) { t.push(x); c.push(cl[i]); } });
-    if (res.meta?.regularMarketPrice && c.length) c[c.length-1] = res.meta.regularMarketPrice;
-    mkData[sym] = {t, c, name: res.meta?.shortName || res.meta?.longName || S.names[sym] || '', at: Date.now()};
+    if (!t.length || Date.now()/1000 - t[t.length-1] > 10*86400) throw new Error('old data');   // no longer traded
+    if (res.meta?.regularMarketPrice) c[c.length-1] = res.meta.regularMarketPrice;
+    mkData[sym] = {t, c, name: (res.meta?.shortName || res.meta?.longName || S.names[sym] || '').replace(/[\s,-]+$/,''), at: Date.now()};
   } catch(e) { mkData[sym] = {t:[], c:[], name:S.names[sym]||'', at:Date.now(), err:true}; }
 }
 function mkRow(sym){
