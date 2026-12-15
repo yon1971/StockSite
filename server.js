@@ -186,6 +186,7 @@ async function tryCrumb() {
       const r = await fetch(`https://${h}.finance.yahoo.com/v1/test/getcrumb`, { headers: { 'User-Agent': UA, Cookie: cookie } });
       const t = (await r.text()).trim();
       if (r.ok && t && !t.includes('<') && t.length < 40) return t;
+      console.log('yahoo getcrumb', h, r.status, JSON.stringify(t.slice(0, 80)));
     } catch (e) {}
   }
   return null;
