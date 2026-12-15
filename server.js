@@ -199,6 +199,23 @@ async function yahoo(u, retry = true) {
   return out;
 }
 
+/* ---------- next earnings date from Nasdaq's public calendar ---------- */
+const earnCache = new Map();
+const MON = {Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
+async function nasdaqEarnings(sym) {
+  const hit = earnCache.get(sym);
+  if (hit && Date.now() - hit.t < 12 * 3600e3) return hit.v;
+  const r = await fetch(`https://api.nasdaq.com/api/analyst/${encodeURIComponent(sym)}/earnings-date`, { headers: { 'User-Agent': UA, Accept: 'application/json, text/plain, */*', 'Accept-Language': 'en-US,en;q=0.9', Origin: 'https://www.nasdaq.com', Referer: 'https://www.nasdaq.com/' } });
+  if (!r.ok) throw new Error('Nasdaq answered ' + r.status);
+  const j = await r.json();
+  const text = String(j?.data?.announcement || '');
+  const m = text.match(/([A-Z][a-z]{2})[a-z]*\.? (\d{1,2}), (\d{4})/);
+  const v = m && MON[m[1]] ? { date: `${m[3]}-${String(MON[m[1]]).padStart(2, '0')}-${m[2].padStart(2, '0')}`, text } : { date: null, text };
+  earnCache.set(sym, { t: Date.now(), v });
+  if (earnCache.size > 1000) earnCache.delete(earnCache.keys().next().value);
+  return v;
+}
+
 /* ---------- HTTP ---------- */
 const files = {
   '/': ['index.html', 'text/html; charset=utf-8'],
@@ -231,6 +248,11 @@ http.createServer(async (req, res) => {
       if (!ALLOWED.test(u)) return json(res, 400, { error: 'bad request' });
       const r = await yahoo(u);
       return send(res, 200, 'application/json; charset=utf-8', r.body);
+    }
+    if (url.pathname === '/api/earnings') {
+      const sym = (url.searchParams.get('sym') || '').toUpperCase();
+      if (!/^[A-Z0-9.\-]{1,12}$/.test(sym)) return json(res, 400, { error: 'bad request' });
+      return json(res, 200, await nasdaqEarnings(sym));
     }
     if (url.pathname.startsWith('/api/')) return await handleApi(req, res, url);
     send(res, 404, 'text/plain', 'Not found');

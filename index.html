@@ -974,10 +974,17 @@ function earnFrom(sum){
 }
 function earnDays(e){ return Math.round((Date.parse(e.key) - Date.parse(new Date().toLocaleDateString('en-CA'))) / 864e5); }
 function earnLeft(e){ const n = earnDays(e); return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`; }
+function showEarn(e){ $('#sEarn').innerHTML = e ? `<span class="earnb"><span>Next earnings report:</span> <b>${fDayY(e.key)}</b> <span class="${earnDays(e) <= 7 ? 'warnc' : 'mute'}">${earnLeft(e)}</span>${e.est ? ' <span class="mute">(estimated date)</span>' : ''}</span>` : ''; }
+// second source (web site only): Nasdaq's public earnings calendar, through our server
+async function nasdaqEarn(sym){
+  try { const r = await fetch('/api/earnings?sym=' + encodeURIComponent(sym)); if (!r.ok) return null; const j = await r.json();
+    return j.date && j.date >= new Date().toLocaleDateString('en-CA') ? {key: j.date, est: false} : null; } catch(e) { return null; }
+}
 async function getEarn(sym){
   const c = earnCache[sym]; if (c && Date.now() - c.at < 6*36e5) return c.e;
   let e = null;
   try { e = earnFrom((await yahoo(`v10/finance/quoteSummary/${encodeURIComponent(sym)}?modules=calendarEvents`, 6*36e5))?.quoteSummary?.result?.[0]); } catch(err) {}
+  if (!e) e = await nasdaqEarn(sym);
   earnCache[sym] = {e, at: Date.now()}; return e;
 }
 function earnCell(e){ return e ? `<span>${fDayY(e.key)}</span><br><span class="small ${earnDays(e) <= 7 ? 'warnc' : 'mute'}">${earnLeft(e)}</span>` : '<span class="mute">-</span>'; }
@@ -1278,8 +1285,8 @@ async function research(sym){
     $('#sPrice').textContent = fUSD(A.last);
     $('#sChg').innerHTML = `<span class="${sign(chg)}">${chg>=0?'+':'-'}${fUSD(Math.abs(chg))} (${fPct(chg/prevClose,2)})</span> <span class="mute small">today</span>`;
     $('#sMeta').textContent = `${sym} · ${m.exchangeName || ''} · ${m.currency || 'USD'}`;
-    { const e = earnFrom(sum); if (sum) earnCache[sym] = {e, at: Date.now()};
-      $('#sEarn').innerHTML = e ? `<span class="earnb"><span>Next earnings report:</span> <b>${fDayY(e.key)}</b> <span class="${earnDays(e) <= 7 ? 'warnc' : 'mute'}">${earnLeft(e)}</span>${e.est ? ' <span class="mute">(estimated date)</span>' : ''}</span>` : ''; }
+    { const e = earnFrom(sum); if (e) earnCache[sym] = {e, at: Date.now()};
+      if (!e) { $('#sEarn').innerHTML = ''; getEarn(sym).then(x => { if (x && cur?.sym === sym) showEarn(x); }); } else showEarn(e); }
     if (m.currency && m.currency !== 'USD') $('#sMeta').textContent += ' (prices not in dollars: trading treats them as USD)';
     const pos = Math.max(0, Math.min(100, (A.score+4)/8*100));
     $('#verdict').className = 'verdict ' + A.v.cls;
