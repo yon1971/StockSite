@@ -56,6 +56,9 @@ h3{font-size:15px;margin:0 0 6px}
 .ranges{display:flex;gap:2px;margin-left:auto}
 .ranges button{border:0;background:none;padding:4px 9px;border-radius:5px;cursor:pointer;font-size:13px;color:var(--mute);font-weight:500}
 .ranges button.on{background:var(--ink);color:var(--panel)}
+.warnc{color:#b8740a;font-weight:600}
+.earnb{display:inline-flex;flex-wrap:wrap;gap:0 6px;align-items:baseline;background:var(--soft);border-radius:6px;padding:3px 8px}
+.wlearn br{display:none}.wlearn [data-earn] .small{margin-left:6px}.wlearn{margin-top:2px}
 .mkbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
 .mkbar .ranges{margin-left:0;flex-wrap:wrap}
 #mkList{width:auto;max-width:100%}#mkFind{width:170px}#mkShow{width:auto}
@@ -350,7 +353,7 @@ html[dir=rtl] body{font-family:Geist,system-ui,"Segoe UI","Arial Hebrew",Arial,s
 <body>
 <header><div class="wrap">
   <div class="toprow">
-    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v3.8</span></div>
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTEyMTQiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xNyAyMHYyNiIgc3Ryb2tlPSIjMmZiZjc0IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzIiB5PSIyNiIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIHJ4PSIxLjUiIGZpbGw9IiMyZmJmNzQiLz48cGF0aCBkPSJNMzIgMTR2MjYiIHN0cm9rZT0iI2ZmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEzIiByeD0iMS41IiBmaWxsPSIjZmY2YjRmIi8+PHBhdGggZD0iTTQ3IDEydjI4IiBzdHJva2U9IiMyZmJmNzQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNDMiIHk9IjE1IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgcng9IjEuNSIgZmlsbD0iIzJmYmY3NCIvPjwvZz48cGF0aCBkPSJNMTEgNTIgTDI1IDQ0IEwzNSA0NyBMNTMgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNGYwMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="" width="28" height="28">Paper Trader<span class="ver" title="Site version">v3.9</span></div>
     <button class="themebtn" id="themeBtn" type="button"></button><button class="themebtn langbtn" id="langBtn" type="button" lang="he"></button>
     <div class="acct" id="acctBox" title="Practice account"><label for="acctSel" class="sia">Account</label><select id="acctSel"></select></div>
     <div class="user" id="userBox" hidden><span><span class="sia">Signed in as </span><b id="userName"></b></span><button id="logoutBtn">Log out</button></div>
@@ -405,6 +408,7 @@ html[dir=rtl] body{font-family:Geist,system-ui,"Segoe UI","Arial Hebrew",Arial,s
           <span class="price" id="sPrice"></span>
           <span id="sChg"></span>
           <span class="mute small" id="sMeta"></span>
+          <span class="small" id="sEarn"></span>
           <div class="ranges" id="ranges">
             <button data-r="1mo">1M</button><button data-r="3mo">3M</button><button data-r="6mo" class="on">6M</button><button data-r="1y">1Y</button><button data-r="2y">2Y</button><button data-r="5y">5Y</button>
           </div>
@@ -630,7 +634,7 @@ html[dir=rtl] body{font-family:Geist,system-ui,"Segoe UI","Arial Hebrew",Arial,s
   </div>
 </div>
 <div id="toast" hidden></div>
-<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 3.8 (10 Dec 2026).</span></footer>
+<footer><span id="foot">Virtual money only, not financial advice.</span> <span class="mute">Paper Trader version 3.9 (15 Dec 2026).</span></footer>
 </div>
 
 <script>
@@ -787,12 +791,13 @@ const HE_EXACT = {
 'All your buys ever, in shekels':'כל הקניות שלכם אי פעם, בשקלים',
 'Paid ₪':'שולם ₪',
 'What you paid in shekels, at the dollar rate of each buy day':'כמה שילמתם בשקלים, לפי שער הדולר בכל יום קנייה',
-'Watchlist & alerts':'מעקב והתראות','Total cash in':'סך הכסף שהוכנס','Market':'שוק','How stocks did over time':'איך המניות הלכו לאורך זמן','Pick a group of stocks and a time period. Press a column title to sort by it, for example by how much each stock gained or lost. Press a stock to open it on the Research tab.':'בחרו קבוצת מניות ותקופת זמן. לחצו על כותרת עמודה כדי למיין לפיה, למשל לפי כמה כל מניה עלתה או ירדה. לחצו על מניה כדי לפתוח אותה בלשונית המחקר.','Nasdaq-100':'נאסד"ק 100','Dow Jones 30':'דאו ג\'ונס 30','Israeli companies on US exchanges':'חברות ישראליות בבורסות בארה"ב','My stocks and watchlist':'המניות שלי ורשימת המעקב','Week':'שבוע','Month':'חודש','3 months':'3 חודשים','6 months':'6 חודשים','This year':'מתחילת השנה','Year':'שנה','Find a stock':'חיפוש מניה','All stocks':'כל המניות','Only gainers':'רק מניות שעלו','Only losers':'רק מניות שירדו','Refresh':'רענון','Prices come from Yahoo Finance and use daily closing prices. The lists of stocks in each group are fixed in the site and can be a little out of date when an index changes.':'המחירים מגיעים מ-Yahoo Finance ומבוססים על מחירי סגירה יומיים. רשימות המניות בכל קבוצה קבועות באתר ועלולות להיות מעט לא מעודכנות כשמדד משתנה.','You have no stocks or watchlist items yet.':'עדיין אין לך מניות או פריטים ברשימת המעקב.','Average change':'שינוי ממוצע','No data for':'אין נתונים עבור','Name':'שם','Change %':'שינוי %','Change $':'שינוי $','Trend':'מגמה','From the period high':'מהשיא בתקופה','No stocks match.':'אין מניות מתאימות.','You bought':'קנית','You sold':'מכרת','Language':'שפה'
+'Watchlist & alerts':'מעקב והתראות','Total cash in':'סך הכסף שהוכנס','Next earnings report:':'הדוח הכספי הבא:','Next earnings:':'הדוח הבא:','Next earnings':'הדוח הבא','Next earnings report date':'תאריך הדוח הכספי הבא','(estimated date)':'(תאריך משוער)','tomorrow':'מחר','today':'היום','Market':'שוק','How stocks did over time':'איך המניות הלכו לאורך זמן','Pick a group of stocks and a time period. Press a column title to sort by it, for example by how much each stock gained or lost. Press a stock to open it on the Research tab.':'בחרו קבוצת מניות ותקופת זמן. לחצו על כותרת עמודה כדי למיין לפיה, למשל לפי כמה כל מניה עלתה או ירדה. לחצו על מניה כדי לפתוח אותה בלשונית המחקר.','Nasdaq-100':'נאסד"ק 100','Dow Jones 30':'דאו ג\'ונס 30','Israeli companies on US exchanges':'חברות ישראליות בבורסות בארה"ב','My stocks and watchlist':'המניות שלי ורשימת המעקב','Week':'שבוע','Month':'חודש','3 months':'3 חודשים','6 months':'6 חודשים','This year':'מתחילת השנה','Year':'שנה','Find a stock':'חיפוש מניה','All stocks':'כל המניות','Only gainers':'רק מניות שעלו','Only losers':'רק מניות שירדו','Refresh':'רענון','Prices come from Yahoo Finance and use daily closing prices. The lists of stocks in each group are fixed in the site and can be a little out of date when an index changes.':'המחירים מגיעים מ-Yahoo Finance ומבוססים על מחירי סגירה יומיים. רשימות המניות בכל קבוצה קבועות באתר ועלולות להיות מעט לא מעודכנות כשמדד משתנה.','You have no stocks or watchlist items yet.':'עדיין אין לך מניות או פריטים ברשימת המעקב.','Average change':'שינוי ממוצע','No data for':'אין נתונים עבור','Name':'שם','Change %':'שינוי %','Change $':'שינוי $','Trend':'מגמה','From the period high':'מהשיא בתקופה','No stocks match.':'אין מניות מתאימות.','You bought':'קנית','You sold':'מכרת','Language':'שפה'
 };
 const HE_TYPE = {'market':'שוק','limit':'לימיט','stop':'סטופ','stop-limit':'סטופ-לימיט','trailing stop':'סטופ נגרר','limit (take profit)':'לימיט (מימוש רווח)','stop-loss':'סטופ-לוס','take-profit':'מימוש רווח'};
 const HE_SIDE = {buy:'קנייה', sell:'מכירה', bought:'נקנו', sold:'נמכרו'};
 // patterns: {} any value, {T} order type name, {S} side word. Hebrew uses {0},{1},... in order of appearance
 const HE_PAT = [
+['in {} days','בעוד {0} ימים'],
 ['Loading prices: {} of {}','טוען מחירים: {0} מתוך {1}'],['{} went up','{0} עלו'],['{} went down','{0} ירדו'],
 ['· paid {} · {}','· שולם {0} · {1}'],
 ['{} at the rate of each day','{0} לפי השער בכל יום'],
@@ -955,6 +960,35 @@ const sign = n => n>0 ? 'up' : n<0 ? 'down' : '';
 const signed = (n, f) => `<span class="${sign(n)}">${n>0?'+':''}${f(n)}</span>`;
 const today = () => new Date().toLocaleDateString('en-CA');
 const raw = x => x && typeof x === 'object' ? x.raw : x;
+/* next earnings report: date (US Eastern day) and days left */
+const earnCache = {};   // sym -> {e:{key, est}|null, at}
+function earnFrom(sum){
+  const ce = sum?.calendarEvents?.earnings; if (!ce) return null;
+  const today = new Date().toLocaleDateString('en-CA');
+  for (const x of ce.earningsDate || []) {
+    const t = raw(x); if (!t) continue;
+    const key = new Date(t*1000).toLocaleDateString('en-CA', {timeZone:'America/New_York'});
+    if (key >= today) return {key, est: !!raw(ce.isEarningsDateEstimate)};
+  }
+  return null;
+}
+function earnDays(e){ return Math.round((Date.parse(e.key) - Date.parse(new Date().toLocaleDateString('en-CA'))) / 864e5); }
+function earnLeft(e){ const n = earnDays(e); return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`; }
+async function getEarn(sym){
+  const c = earnCache[sym]; if (c && Date.now() - c.at < 6*36e5) return c.e;
+  let e = null;
+  try { e = earnFrom((await yahoo(`v10/finance/quoteSummary/${encodeURIComponent(sym)}?modules=calendarEvents`, 6*36e5))?.quoteSummary?.result?.[0]); } catch(err) {}
+  earnCache[sym] = {e, at: Date.now()}; return e;
+}
+function earnCell(e){ return e ? `<span>${fDayY(e.key)}</span><br><span class="small ${earnDays(e) <= 7 ? 'warnc' : 'mute'}">${earnLeft(e)}</span>` : '<span class="mute">-</span>'; }
+// fill every [data-earn] cell on the page (portfolio, watchlist)
+async function fillEarn(root){
+  const els = [...root.querySelectorAll('[data-earn]')];
+  for (const sym of [...new Set(els.map(x => x.dataset.earn))]) {
+    const e = await getEarn(sym);
+    root.querySelectorAll(`[data-earn="${CSS.escape(sym)}"]`).forEach(x => x.innerHTML = earnCell(e));
+  }
+}
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 const round = (n, d=6) => Math.round(n * 10**d) / 10**d;
 
@@ -1244,6 +1278,8 @@ async function research(sym){
     $('#sPrice').textContent = fUSD(A.last);
     $('#sChg').innerHTML = `<span class="${sign(chg)}">${chg>=0?'+':'-'}${fUSD(Math.abs(chg))} (${fPct(chg/prevClose,2)})</span> <span class="mute small">today</span>`;
     $('#sMeta').textContent = `${sym} · ${m.exchangeName || ''} · ${m.currency || 'USD'}`;
+    { const e = earnFrom(sum); if (sum) earnCache[sym] = {e, at: Date.now()};
+      $('#sEarn').innerHTML = e ? `<span class="earnb"><span>Next earnings report:</span> <b>${fDayY(e.key)}</b> <span class="${earnDays(e) <= 7 ? 'warnc' : 'mute'}">${earnLeft(e)}</span>${e.est ? ' <span class="mute">(estimated date)</span>' : ''}</span>` : ''; }
     if (m.currency && m.currency !== 'USD') $('#sMeta').textContent += ' (prices not in dollars: trading treats them as USD)';
     const pos = Math.max(0, Math.min(100, (A.score+4)/8*100));
     $('#verdict').className = 'verdict ' + A.v.cls;
@@ -1722,9 +1758,10 @@ async function renderPortfolio(fetchPrices){
     ['Unrealized (still held)', signed(uU, fUSD), `${signed(uI, fILS)} · after tax ${fUSD(uU - Math.max(0,uU)*tr)}`]
   ].map(([a,b,c])=>`<div class="tot"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('');
   $('#alloc').innerHTML = rows.map((x,i)=>`<i title="${esc(x.s)}" style="width:${x.val/(tv+S.cash)*100}%;background:${COLORS[i%COLORS.length]}"></i>`).join('') + `<i title="Cash" style="width:${S.cash/(tv+S.cash||1)*100}%;background:var(--line)"></i>`;
-  $('#pTable').innerHTML = rows.length ? `<thead><tr><th>Stock</th><th class="n">Shares</th><th class="n">Avg cost</th><th class="n" title="What you paid in shekels, at the dollar rate of each buy day">Paid ₪</th><th class="n">Price</th><th class="n" title="The change on the last trading day before the latest one (weekends and holidays are skipped)">Prev. day</th><th class="n">Today</th><th class="n">Value</th><th class="n">Profit $</th><th class="n">Profit ₪</th><th class="n">% of account</th></tr></thead><tbody>` +
-    rows.map((x,i)=>`<tr><td><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${COLORS[i%COLORS.length]};margin-right:6px"></i><a data-s="${esc(x.s)}">${esc(x.s)}</a> <span class="mute small">${esc((S.names[x.s]||'').slice(0,22))}</span></td><td class="n">${fNum(x.q,4)}</td><td class="n">${fUSD(x.cost/x.q)}</td><td class="n" title="${esc(S.lots[x.s].map(l=>`${fDayY(l.date)}: ${fUSD(l.qty*l.price)} × ${(+l.rate).toFixed(4)} = ${fILS(l.qty*l.price*l.rate)}`).join('\n'))}">${fILS(x.costI)}</td><td class="n">${x.p!=null?fUSD(x.p):'-'}</td><td class="n ${x.yday==null?'mute':sign(x.yday)}" title="${x.ydate?'Change on '+esc(fDay(x.ydate)):''}">${x.yday==null?'-':fPct(x.yday,2)}</td><td class="n ${sign(x.day)}">${fPct(x.day,2)}</td><td class="n">${fUSD(x.val)}</td><td class="n">${signed(x.val-x.cost, fUSD)} <span class="small ${sign(x.val-x.cost)}">${fPct((x.val-x.cost)/x.cost)}</span></td><td class="n">${x.valI!=null?signed(x.valI-x.costI, fILS):'-'}</td><td class="n">${((x.val/(net||1))*100).toFixed(1)}%</td></tr>`).join('') + '</tbody>'
+  $('#pTable').innerHTML = rows.length ? `<thead><tr><th>Stock</th><th class="n">Shares</th><th class="n">Avg cost</th><th class="n" title="What you paid in shekels, at the dollar rate of each buy day">Paid ₪</th><th class="n">Price</th><th class="n" title="The change on the last trading day before the latest one (weekends and holidays are skipped)">Prev. day</th><th class="n">Today</th><th class="n" title="Next earnings report date">Next earnings</th><th class="n">Value</th><th class="n">Profit $</th><th class="n">Profit ₪</th><th class="n">% of account</th></tr></thead><tbody>` +
+    rows.map((x,i)=>`<tr><td><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${COLORS[i%COLORS.length]};margin-right:6px"></i><a data-s="${esc(x.s)}">${esc(x.s)}</a> <span class="mute small">${esc((S.names[x.s]||'').slice(0,22))}</span></td><td class="n">${fNum(x.q,4)}</td><td class="n">${fUSD(x.cost/x.q)}</td><td class="n" title="${esc(S.lots[x.s].map(l=>`${fDayY(l.date)}: ${fUSD(l.qty*l.price)} × ${(+l.rate).toFixed(4)} = ${fILS(l.qty*l.price*l.rate)}`).join('\n'))}">${fILS(x.costI)}</td><td class="n">${x.p!=null?fUSD(x.p):'-'}</td><td class="n ${x.yday==null?'mute':sign(x.yday)}" title="${x.ydate?'Change on '+esc(fDay(x.ydate)):''}">${x.yday==null?'-':fPct(x.yday,2)}</td><td class="n ${sign(x.day)}">${fPct(x.day,2)}</td><td class="n" data-earn="${esc(x.s)}">${earnCache[x.s] ? earnCell(earnCache[x.s].e) : '…'}</td><td class="n">${fUSD(x.val)}</td><td class="n">${signed(x.val-x.cost, fUSD)} <span class="small ${sign(x.val-x.cost)}">${fPct((x.val-x.cost)/x.cost)}</span></td><td class="n">${x.valI!=null?signed(x.valI-x.costI, fILS):'-'}</td><td class="n">${((x.val/(net||1))*100).toFixed(1)}%</td></tr>`).join('') + '</tbody>'
     : '<tr><td class="empty">No stocks yet. Search for a stock on the Research tab and buy some virtual shares.</td></tr>';
+  fillEarn($('#pTable'));
   const by = {}; S.trades.filter(t=>t.type==='sell').forEach(t => { const b = by[t.symbol] ||= {n:0, u:0, i:0, au:0, ai:0, proceeds:0}; b.n++; b.u+=t.profitUsd; b.i+=t.profitIls; b.au+=t.afterTaxUsd; b.ai+=t.afterTaxIls; b.proceeds+=t.usd; });
   const bk = Object.keys(by).sort((a,b)=>by[b].u-by[a].u);
   $('#pBySym').innerHTML = bk.length ? `<thead><tr><th>Stock</th><th class="n">Sales</th><th class="n">Profit $</th><th class="n">Profit ₪</th><th class="n">After tax $</th><th class="n">After tax ₪</th></tr></thead><tbody>` +
@@ -1907,10 +1944,11 @@ async function renderWatchPanel(){
           <select id="aDir" class="inp"><option value="below">drops below</option><option value="above">rises above</option></select>
           <span class="small">$</span><input id="aPrice" class="inp" type="number" min="0" step="0.01" value="${pr.p ? (pr.p*0.95).toFixed(2) : ''}">
           <button class="btn2" data-asave="${esc(s)}">Save alert</button> <button class="btn2" data-acancel="1">Cancel</button></td></tr>` : '';
-      return `<tr><td><a data-s="${esc(s)}">${esc(s)}</a> <span class="mute small">${esc((S.names[s]||'').slice(0,22))}</span></td><td class="n">${pr.p?fUSD(pr.p):'-'}</td>` +
+      return `<tr><td><a data-s="${esc(s)}">${esc(s)}</a> <span class="mute small">${esc((S.names[s]||'').slice(0,22))}</span><div class="small wlearn"><span class="mute">Next earnings:</span> <span data-earn="${esc(s)}">${earnCache[s] ? earnCell(earnCache[s].e) : '…'}</span></div></td><td class="n">${pr.p?fUSD(pr.p):'-'}</td>` +
         `<td class="n ${yd==null?'mute':sign(yd)}" title="${pr.prevDate?'Change on '+esc(fDay(pr.prevDate)):''}">${yd==null?'-':fPct(yd,2)}</td><td class="n ${day==null?'mute':sign(day)}">${day==null?'-':fPct(day,2)}</td>` +
         `<td${al?'':' class="noal"'}>${al || '<span class="mute small">none</span>'}</td><td class="acbtns"><button class="btn2" data-aadd="${esc(s)}">+ Alert</button> <button class="btn2" data-wrm="${esc(s)}" title="Remove from watchlist">Remove</button></td></tr>` + form;
     }).join('') + '</tbody>' : '<tr><td class="empty">Your watchlist is empty. Add a stock above.</td></tr>';
+  fillEarn($('#wlTable'));
   const hits = S.alerts.filter(a => a.status === 'hit').sort((a,b) => (b.hitAt||'').localeCompare(a.hitAt||'')).slice(0, 10);
   $('#wlHits').innerHTML = hits.length ? `<b class="small">Alerts that happened</b> <button class="btn2" id="aClear" style="padding:3px 9px;font-size:12px;margin-left:6px">Clear</button><ul class="ahits">` +
     hits.map(a => `<li>${esc(alertText(a))}: happened ${esc(fDay(a.hitDate))}, price ${fUSD(a.hitPrice)}</li>`).join('') + '</ul>' : '';
