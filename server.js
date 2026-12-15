@@ -167,16 +167,49 @@ async function handleApi(req, res, url) {
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const ALLOWED = /^(v8\/finance\/chart\/|v1\/finance\/search\?|v10\/finance\/quoteSummary\/)/;
 let cookie = '', crumb = null, crumbAt = 0;
+const jar = new Map();
+function keep(r) { for (const c of (r.headers.getSetCookie ? r.headers.getSetCookie() : [])) { const kv = c.split(';')[0], i = kv.indexOf('='); if (i > 0) jar.set(kv.slice(0, i), kv.slice(i + 1)); } cookie = [...jar].map(([k, v]) => k + '=' + v).join('; '); }
+// follow redirects by hand so cookies from every hop are kept
+async function getPage(url, opts = {}) {
+  for (let hop = 0; hop < 8; hop++) {
+    const r = await fetch(url, { ...opts, redirect: 'manual', headers: { 'User-Agent': UA, Accept: 'text/html,application/json,*/*', ...(cookie ? { Cookie: cookie } : {}), ...(opts.headers || {}) } });
+    keep(r);
+    const loc = r.headers.get('location');
+    if (r.status >= 300 && r.status < 400 && loc) { url = new URL(loc, url).href; opts = { method: 'GET' }; continue; }
+    return { r, url, text: await r.text() };
+  }
+  throw new Error('too many redirects');
+}
+async function tryCrumb() {
+  for (const h of ['query1', 'query2']) {
+    try {
+      const r = await fetch(`https://${h}.finance.yahoo.com/v1/test/getcrumb`, { headers: { 'User-Agent': UA, Cookie: cookie } });
+      const t = (await r.text()).trim();
+      if (r.ok && t && !t.includes('<') && t.length < 40) return t;
+    } catch (e) {}
+  }
+  return null;
+}
 async function getCrumb() {
+  crumbAt = Date.now();
+  try { await getPage('https://fc.yahoo.com'); } catch (e) {}
+  crumb = await tryCrumb();
+  if (crumb) return console.log('yahoo crumb ok');
+  // Yahoo shows visitors in Europe a consent page before it gives a cookie (the site owner agreed to accept it)
   try {
-    const r = await fetch('https://fc.yahoo.com', { headers: { 'User-Agent': UA }, redirect: 'manual' });
-    const sc = r.headers.getSetCookie ? r.headers.getSetCookie() : [];
-    if (sc.length) cookie = sc.map(c => c.split(';')[0]).join('; ');
-  } catch (e) {}
-  try {
-    const r = await fetch('https://query1.finance.yahoo.com/v1/test/getcrumb', { headers: { 'User-Agent': UA, Cookie: cookie } });
-    crumb = r.ok ? (await r.text()).trim() : null; crumbAt = Date.now();
-  } catch (e) { crumb = null; }
+    const p = await getPage('https://finance.yahoo.com/');
+    const val = n => (p.text.match(new RegExp('name="' + n + '"\\s+value="([^"]*)"')) || [])[1];
+    const csrf = val('csrfToken'), sid = val('sessionId');
+    if (csrf && sid) {
+      const body = new URLSearchParams({ csrfToken: csrf, sessionId: sid, originalDoneUrl: 'https://finance.yahoo.com/', namespace: 'yahoo' });
+      body.append('agree', 'agree'); body.append('agree', 'agree');
+      const action = (p.text.match(/<form[^>]*action="([^"]*)"/) || [])[1];
+      await getPage(new URL(action || ('/v2/collectConsent?sessionId=' + encodeURIComponent(sid)), p.url).href, { method: 'POST', body: body.toString(), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
+      try { await getPage('https://fc.yahoo.com'); } catch (e) {}
+    }
+    crumb = await tryCrumb();
+    console.log('yahoo consent:', p.url.split('?')[0], csrf ? 'form found' : 'no form', crumb ? 'crumb ok' : 'no crumb', 'cookies:', [...jar.keys()].join(','));
+  } catch (e) { console.log('yahoo consent failed', e.message); }
 }
 const cache = new Map();
 async function yahoo(u, retry = true) {
@@ -185,12 +218,12 @@ async function yahoo(u, retry = true) {
   let url = 'https://query1.finance.yahoo.com/' + u;
   const needsCrumb = u.startsWith('v10/');
   if (needsCrumb) {
-    if (!crumb || Date.now() - crumbAt > 6 * 3600e3) await getCrumb();
+    if ((!crumb && Date.now() - crumbAt > 60e3) || Date.now() - crumbAt > 6 * 3600e3) await getCrumb();
     if (crumb) url += (url.includes('?') ? '&' : '?') + 'crumb=' + encodeURIComponent(crumb);
   }
   const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json', ...(cookie ? { Cookie: cookie } : {}) } });
   if (!r.ok) {
-    if (needsCrumb && retry && (r.status === 401 || r.status === 403)) { crumb = null; return yahoo(u, false); }
+    if (needsCrumb && retry && (r.status === 401 || r.status === 403)) { crumb = null; if (Date.now() - crumbAt > 60e3) crumbAt = 0; return yahoo(u, false); }
     throw new Error('Yahoo Finance answered ' + r.status);
   }
   const out = { t: Date.now(), body: Buffer.from(await r.arrayBuffer()) };
