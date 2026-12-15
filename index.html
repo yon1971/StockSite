@@ -791,7 +791,7 @@ const HE_EXACT = {
 'All your buys ever, in shekels':'כל הקניות שלכם אי פעם, בשקלים',
 'Paid ₪':'שולם ₪',
 'What you paid in shekels, at the dollar rate of each buy day':'כמה שילמתם בשקלים, לפי שער הדולר בכל יום קנייה',
-'Watchlist & alerts':'מעקב והתראות','Total cash in':'סך הכסף שהוכנס','Next earnings report:':'הדוח הכספי הבא:','Next earnings:':'הדוח הבא:','Next earnings':'הדוח הבא','Next earnings report date':'תאריך הדוח הכספי הבא','(estimated date)':'(תאריך משוער)','tomorrow':'מחר','today':'היום','Market':'שוק','How stocks did over time':'איך המניות הלכו לאורך זמן','Pick a group of stocks and a time period. Press a column title to sort by it, for example by how much each stock gained or lost. Press a stock to open it on the Research tab.':'בחרו קבוצת מניות ותקופת זמן. לחצו על כותרת עמודה כדי למיין לפיה, למשל לפי כמה כל מניה עלתה או ירדה. לחצו על מניה כדי לפתוח אותה בלשונית המחקר.','Nasdaq-100':'נאסד"ק 100','Dow Jones 30':'דאו ג\'ונס 30','Israeli companies on US exchanges':'חברות ישראליות בבורסות בארה"ב','My stocks and watchlist':'המניות שלי ורשימת המעקב','Week':'שבוע','Month':'חודש','3 months':'3 חודשים','6 months':'6 חודשים','This year':'מתחילת השנה','Year':'שנה','Find a stock':'חיפוש מניה','All stocks':'כל המניות','Only gainers':'רק מניות שעלו','Only losers':'רק מניות שירדו','Refresh':'רענון','Prices come from Yahoo Finance and use daily closing prices. The lists of stocks in each group are fixed in the site and can be a little out of date when an index changes.':'המחירים מגיעים מ-Yahoo Finance ומבוססים על מחירי סגירה יומיים. רשימות המניות בכל קבוצה קבועות באתר ועלולות להיות מעט לא מעודכנות כשמדד משתנה.','You have no stocks or watchlist items yet.':'עדיין אין לך מניות או פריטים ברשימת המעקב.','Average change':'שינוי ממוצע','No data for':'אין נתונים עבור','Name':'שם','Change %':'שינוי %','Change $':'שינוי $','Trend':'מגמה','From the period high':'מהשיא בתקופה','No stocks match.':'אין מניות מתאימות.','You bought':'קנית','You sold':'מכרת','Language':'שפה'
+'Watchlist & alerts':'מעקב והתראות','Total cash in':'סך הכסף שהוכנס','Next earnings report:':'הדוח הכספי הבא:','Not announced':'טרם פורסם','Earnings date not announced':'תאריך הדוח הכספי טרם פורסם','Next earnings:':'הדוח הבא:','Next earnings':'הדוח הבא','Next earnings report date':'תאריך הדוח הכספי הבא','(estimated date)':'(תאריך משוער)','tomorrow':'מחר','today':'היום','Market':'שוק','How stocks did over time':'איך המניות הלכו לאורך זמן','Pick a group of stocks and a time period. Press a column title to sort by it, for example by how much each stock gained or lost. Press a stock to open it on the Research tab.':'בחרו קבוצת מניות ותקופת זמן. לחצו על כותרת עמודה כדי למיין לפיה, למשל לפי כמה כל מניה עלתה או ירדה. לחצו על מניה כדי לפתוח אותה בלשונית המחקר.','Nasdaq-100':'נאסד"ק 100','Dow Jones 30':'דאו ג\'ונס 30','Israeli companies on US exchanges':'חברות ישראליות בבורסות בארה"ב','My stocks and watchlist':'המניות שלי ורשימת המעקב','Week':'שבוע','Month':'חודש','3 months':'3 חודשים','6 months':'6 חודשים','This year':'מתחילת השנה','Year':'שנה','Find a stock':'חיפוש מניה','All stocks':'כל המניות','Only gainers':'רק מניות שעלו','Only losers':'רק מניות שירדו','Refresh':'רענון','Prices come from Yahoo Finance and use daily closing prices. The lists of stocks in each group are fixed in the site and can be a little out of date when an index changes.':'המחירים מגיעים מ-Yahoo Finance ומבוססים על מחירי סגירה יומיים. רשימות המניות בכל קבוצה קבועות באתר ועלולות להיות מעט לא מעודכנות כשמדד משתנה.','You have no stocks or watchlist items yet.':'עדיין אין לך מניות או פריטים ברשימת המעקב.','Average change':'שינוי ממוצע','No data for':'אין נתונים עבור','Name':'שם','Change %':'שינוי %','Change $':'שינוי $','Trend':'מגמה','From the period high':'מהשיא בתקופה','No stocks match.':'אין מניות מתאימות.','You bought':'קנית','You sold':'מכרת','Language':'שפה'
 };
 const HE_TYPE = {'market':'שוק','limit':'לימיט','stop':'סטופ','stop-limit':'סטופ-לימיט','trailing stop':'סטופ נגרר','limit (take profit)':'לימיט (מימוש רווח)','stop-loss':'סטופ-לוס','take-profit':'מימוש רווח'};
 const HE_SIDE = {buy:'קנייה', sell:'מכירה', bought:'נקנו', sold:'נמכרו'};
@@ -974,7 +974,7 @@ function earnFrom(sum){
 }
 function earnDays(e){ return Math.round((Date.parse(e.key) - Date.parse(new Date().toLocaleDateString('en-CA'))) / 864e5); }
 function earnLeft(e){ const n = earnDays(e); return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`; }
-function showEarn(e){ $('#sEarn').innerHTML = e ? `<span class="earnb"><span>Next earnings report:</span> <b>${fDayY(e.key)}</b> <span class="${earnDays(e) <= 7 ? 'warnc' : 'mute'}">${earnLeft(e)}</span>${e.est ? ' <span class="mute">(estimated date)</span>' : ''}</span>` : ''; }
+function showEarn(e){ $('#sEarn').innerHTML = e ? `<span class="earnb"><span>Next earnings report:</span> <b>${fDayY(e.key)}</b> <span class="${earnDays(e) <= 7 ? 'warnc' : 'mute'}">${earnLeft(e)}</span>${e.est ? ' <span class="mute">(estimated date)</span>' : ''}</span>` : '<span class="earnb mute">Earnings date not announced</span>'; }
 // second source (web site only): Nasdaq's public earnings calendar, through our server
 async function nasdaqEarn(sym){
   try { const r = await fetch('/api/earnings?sym=' + encodeURIComponent(sym)); if (!r.ok) return null; const j = await r.json();
@@ -987,7 +987,7 @@ async function getEarn(sym){
   if (!e) e = await nasdaqEarn(sym);
   earnCache[sym] = {e, at: Date.now()}; return e;
 }
-function earnCell(e){ return e ? `<span>${fDayY(e.key)}</span><br><span class="small ${earnDays(e) <= 7 ? 'warnc' : 'mute'}">${earnLeft(e)}</span>` : '<span class="mute">-</span>'; }
+function earnCell(e){ return e ? `<span>${fDayY(e.key)}</span><br><span class="small ${earnDays(e) <= 7 ? 'warnc' : 'mute'}">${earnLeft(e)}</span>` : '<span class="mute small">Not announced</span>'; }
 // fill every [data-earn] cell on the page (portfolio, watchlist)
 async function fillEarn(root){
   const els = [...root.querySelectorAll('[data-earn]')];
@@ -1286,7 +1286,7 @@ async function research(sym){
     $('#sChg').innerHTML = `<span class="${sign(chg)}">${chg>=0?'+':'-'}${fUSD(Math.abs(chg))} (${fPct(chg/prevClose,2)})</span> <span class="mute small">today</span>`;
     $('#sMeta').textContent = `${sym} · ${m.exchangeName || ''} · ${m.currency || 'USD'}`;
     { const e = earnFrom(sum); if (e) earnCache[sym] = {e, at: Date.now()};
-      if (!e) { $('#sEarn').innerHTML = ''; getEarn(sym).then(x => { if (x && cur?.sym === sym) showEarn(x); }); } else showEarn(e); }
+      if (!e) { $('#sEarn').innerHTML = ''; getEarn(sym).then(x => { if (cur?.sym === sym) showEarn(x); }); } else showEarn(e); }
     if (m.currency && m.currency !== 'USD') $('#sMeta').textContent += ' (prices not in dollars: trading treats them as USD)';
     const pos = Math.max(0, Math.min(100, (A.score+4)/8*100));
     $('#verdict').className = 'verdict ' + A.v.cls;
